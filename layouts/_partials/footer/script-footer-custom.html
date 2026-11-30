@@ -20,6 +20,9 @@
   {{ partial "footer/esbuild" (dict "src" "js/diamond/sidebar-recede.js" "load" "defer" "transpile" false) -}}
 {{ end -}}
 {{ partial "footer/esbuild" (dict "src" "js/diamond/email-guard.js" "load" "defer" "transpile" false) -}}
+{{ if .IsHome -}}
+  {{ partial "footer/esbuild" (dict "src" "js/diamond/hero-lattice.js" "load" "defer" "transpile" false) -}}
+{{ end -}}
 {{ if or (.HasShortcode "codes-catalog") (.HasShortcode "documentation-catalog") -}}
   {{ partial "footer/esbuild" (dict "src" "js/diamond/catalog-filter.js" "load" "defer" "transpile" false) -}}
 {{ end -}}

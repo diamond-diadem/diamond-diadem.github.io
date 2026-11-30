@@ -247,6 +247,49 @@ fallback.
 
 **Where in the code.** `.home-hero` in `assets/scss/diamond/_home.scss`.
 
+## The home hero lattice crystallises
+
+**Decision.** The honeycomb behind the home hero is animated, chosen in
+November 2026 among five prototypes (light pulses, lattice vibrations,
+crystallisation, hexagonal flakes, Stone–Wales defects). A patch of the
+lattice melts every 3.5 to 8 seconds, at random: its atoms leave their sites
+and drift as a gas, and the bonds break. Then it grows back from a nucleus,
+each atom flashing as it locks into its site. Every fourth melt takes the
+whole visible lattice and regrows it from three nuclei. It always ends as
+the perfect honeycomb. The cursor acts as heat: moving it pushes atoms aside
+and melts a trail, which recrystallises behind it from its edges inward. A
+click or tap outside links and buttons melts a patch.
+
+The logo stays still. A twist of its hexagon frame around the gem was
+tried and dropped: a second moving element made the hero too busy, and
+turning a flat frame reads as a rotation, not a torsion. The lattice is
+the hero's only motion.
+
+**Why.** The lattice is the site's image of a material. Melting and
+regrowing shows what DIAMOND's users simulate, and it settles back to the
+still lattice, so most of the time the hero looks as it did before.
+
+**Progressive enhancement and accessibility.** The still CSS lattice
+(`.home-hero::after`) is unchanged. It stays for visitors without
+JavaScript, in browsers that cannot intersect two masks, and under
+`prefers-reduced-motion: reduce`. If that setting is turned on while the
+page is open, the animation stops and the CSS lattice returns. The script
+adds a canvas, hidden from assistive technologies, under the same mask. It
+hides the CSS lattice only after its first frame, so nothing flashes. The
+canvas reads `--home-accent`, so it follows the theme toggle. It draws only
+where the mask lets it show, and stops drawing while the crystal is still,
+while the hero is off screen and while the tab is hidden. The cursor
+effects apply only to mouse and pen pointers, so scrolling on touch screens
+is never blocked.
+
+**Custom over Doks.** Doks has no canvas animation, so this is custom.
+
+**Where in the code.** `assets/js/diamond/hero-lattice.js` (timings in
+`RHYTHM`, `MELT`, `HEAT`), loaded on the home page only from
+`footer/script-footer-custom.html`; `.home-hero__lattice` and
+`.home-hero--animated` in `_home.scss`. The script's `MASK` copies the
+mask's stops: change both together.
+
 ## Home services are introduced by a schema, not a paragraph
 
 **Decision.** Each service on the home page (Codes, Data, Workflows, ML

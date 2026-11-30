@@ -418,12 +418,35 @@ h1.page-hero__title {
 
 // The lattice fades to the left as on the header and also toward the page.
 // Browsers unable to intersect two masks skip it; the band remains.
+// hero-lattice.js reads the visible part of this mask as fractions of the
+// box (MASK): change both together.
 @supports (mask-composite: intersect) {
-    .home-hero::after {
-        background-image: var(--home-lattice);
+    .home-hero::after,
+    .home-hero__lattice {
         mask-image: linear-gradient(to right, transparent 40%, #000 95%), linear-gradient(#000 20%, transparent 75%);
         mask-composite: intersect;
     }
+
+    .home-hero::after {
+        background-image: var(--home-lattice);
+    }
+
+    // The animated lattice (hero-lattice.js) replaces the still one once it
+    // has drawn its first frame, so nothing flashes in between
+    .home-hero--animated::after {
+        content: none;
+    }
+}
+
+// Same box as the still lattice; a canvas is not stretched by its offsets
+.home-hero__lattice {
+    position: absolute;
+    top: -$home-header-height;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100% + #{$home-header-height});
+    pointer-events: none;
 }
 
 // On a wide screen the hero fills the first screen, so taller monitors give
