@@ -1,7 +1,8 @@
 {{- /*
   A code page: the content grid of every content page (see
   main/content-page.html), opened by the code's own centred header instead of
-  the page header.
+  the page header. The body opens with what a container is, written once in
+  the headless page codes/what-is-a-container for every code.
 */ -}}
 {{ define "main" }}
 	<div class="content-grid">
@@ -13,6 +14,7 @@
 			<p class="lead">{{ . | safeHTML }}</p>
 			{{ end -}}
 			<div class="article-body">
+				{{ with site.GetPage "/codes/what-is-a-container" }}{{ .Content }}{{ end }}
 				{{ .Content }}
 			</div>
 		</main>

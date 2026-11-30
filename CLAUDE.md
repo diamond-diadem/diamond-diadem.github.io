@@ -59,5 +59,7 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
 - Main menu entries with children (Services) open a two-column panel
   (`header/nav-dropdown.html`); children set `params.icon` and
   `params.description` in `config/_default/menus/`.
+- Every code page opens with the container explainer, the headless bundle
+  `content/codes/what-is-a-container` (rendered by `codes/single.html`).
 - Each `content/codes/<folder>` is a catalog tag (`tag` front matter +
   `icon.svg`, read by `main/code-tags.html`): never hard-code tag names.

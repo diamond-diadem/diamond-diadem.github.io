@@ -1,0 +1,405 @@
+// Home page schemas: small diagrams that take the place of a service's
+// introduction on screen (home/schema-*.html). They are drawn with HTML and
+// CSS only, from the home tokens, so they follow the colour mode and stack
+// into one column on narrow screens, where arrows turn to point down.
+// They have no frame of their own: the section already groups them, and a
+// box around a diagram that holds boxes only adds lines between the reader
+// and what it shows.
+
+$schema-chip-radius: 99rem;
+
+.home-schema {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-family: $font-family-ui;
+    font-size: 0.875rem;
+    line-height: 1.3;
+
+    p {
+        margin: 0;
+    }
+}
+
+// Inside the codes lead and the data aside, the schema is the last block
+.home-codes__lead .home-schema,
+.home-service__aside .home-schema {
+    margin-bottom: 0;
+}
+
+.home-schema__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--home-muted);
+}
+
+// Arrows join the steps: down while the schema is one column, right once its
+// parts sit side by side
+.home-schema__arrow {
+    display: grid;
+    place-items: center;
+    color: var(--home-muted);
+
+    &::after {
+        content: "↓";
+        font-size: 1.125rem;
+        line-height: 1;
+    }
+}
+
+.home-schema__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-schema__chips--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.home-schema__chips--centred {
+    justify-content: center;
+}
+
+.home-schema__chip {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    white-space: nowrap;
+    background-color: var(--home-page);
+    border: 1px solid var(--home-border);
+    border-radius: $schema-chip-radius;
+}
+
+.home-schema__chip-icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+}
+
+.home-schema__chip--problem {
+    color: var(--home-muted);
+    border-style: dashed;
+    border-color: var(--home-border-strong);
+}
+
+.home-schema__chip--result {
+    justify-self: center;
+    font-weight: 600;
+    color: var(--home-accent);
+    border-color: var(--home-accent);
+}
+
+// ---------------------------------------------------------------------------
+// Codes: by hand, then one container
+
+.home-schema--codes {
+    @media (min-width: $home-breakpoint-sm) {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+
+        .home-schema__arrow::after {
+            content: "→";
+        }
+    }
+}
+
+.home-schema__side {
+    display: grid;
+    gap: 0.625rem;
+    justify-items: center;
+    text-align: center;
+}
+
+.home-schema__side .home-schema__chips {
+    justify-content: center;
+}
+
+// The libraries lie askew, the way they pile up when installed by hand
+.home-schema__chips--tangled > :nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.home-schema__chips--tangled > :nth-child(3n) {
+    transform: rotate(4deg);
+}
+
+.home-schema__image {
+    padding: 0.5rem 1rem;
+    font-family: $font-family-monospace;
+    font-weight: 700;
+    background-color: var(--home-accent-soft);
+    border: 2px solid var(--home-accent);
+    border-radius: $home-radius-small;
+}
+
+// ---------------------------------------------------------------------------
+// Data: injection, management and processing, consultation
+
+.home-schema--data {
+    @media (min-width: $home-breakpoint-sm) {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr) auto minmax(0, 1fr);
+        align-items: center;
+
+        .home-schema__arrow::after {
+            content: "→";
+        }
+    }
+}
+
+.home-schema__stage {
+    display: grid;
+    gap: 0.625rem;
+    align-content: center;
+}
+
+.home-schema__stores {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.home-schema__node {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+
+    b {
+        display: block;
+        font-weight: 600;
+    }
+
+    small {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--home-muted);
+    }
+}
+
+// Each store is an icon on a disc, like the FAIR letters; the store holding
+// the searchable values is the filled one
+.home-schema__node-icon {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5rem;
+    color: var(--home-accent);
+    background-color: var(--home-accent-soft);
+    border-radius: 50%;
+}
+
+.home-schema__node--primary .home-schema__node-icon {
+    color: var(--home-on-accent);
+    background-color: var(--home-accent);
+}
+
+// ---------------------------------------------------------------------------
+// Workflows: an AiiDA provenance graph. Shapes follow the legend: data is
+// rounded, a calculation square, the workflow a dashed frame around the
+// calculations it calls.
+
+.home-schema__data {
+    padding: 0.3125rem 0.75rem;
+    background-color: var(--home-page);
+    border: 1px solid var(--home-border-strong);
+    border-radius: $schema-chip-radius;
+}
+
+.home-schema__data--primary {
+    font-weight: 600;
+    color: var(--home-on-accent);
+    background-color: var(--home-accent);
+    border-color: var(--home-accent);
+}
+
+// The link's name (input, return) sits beside its arrow
+.home-schema__arrow--down {
+    display: flex;
+    gap: 0.375rem;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-style: italic;
+
+    &::after {
+        content: "↓";
+    }
+}
+
+.home-schema__workflow {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    border: 1.5px dashed var(--home-border-strong);
+    border-radius: $home-radius-small;
+}
+
+.home-schema__workflow-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--home-muted);
+}
+
+.home-schema__calcs {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $home-breakpoint-sm) {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+.home-schema__calc {
+    position: relative;
+    padding: 0.5rem 0.625rem;
+    text-align: center;
+    background-color: var(--home-accent-soft);
+    border: 1px solid var(--home-accent);
+    border-radius: 0.25rem;
+
+    b {
+        display: block;
+        font-weight: 600;
+    }
+
+    small {
+        display: block;
+        margin-top: 0.125rem;
+        font-size: 0.75rem;
+        color: var(--home-muted);
+    }
+
+    // The workflow calls its calculations one after the other
+    & + &::before {
+        content: "↓";
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        line-height: 1.25rem;
+        color: var(--home-muted);
+
+        @media (min-width: $home-breakpoint-sm) {
+            content: "→";
+            top: 50%;
+            right: 100%;
+            bottom: auto;
+            left: auto;
+            width: 1.25rem;
+            text-align: center;
+            transform: translateY(-50%);
+        }
+    }
+}
+
+.home-schema__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1rem;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--home-muted);
+}
+
+.home-schema__key {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+
+    &::before {
+        content: "";
+        flex-shrink: 0;
+        width: 0.875rem;
+        height: 0.625rem;
+        border: 1px solid var(--home-border-strong);
+    }
+}
+
+.home-schema__key--data::before {
+    border-radius: $schema-chip-radius;
+}
+
+.home-schema__key--calc::before {
+    width: 0.625rem;
+    background-color: var(--home-accent-soft);
+    border-color: var(--home-accent);
+    border-radius: 1px;
+}
+
+.home-schema__key--workflow::before {
+    border-style: dashed;
+    border-radius: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Notebooks: a cell and its plot
+
+.home-schema__cell {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    align-items: start;
+}
+
+.home-schema__prompt {
+    padding: 0.625rem 0.5rem;
+    font-family: $font-family-monospace;
+    font-size: 0.75rem;
+    text-align: right;
+    color: var(--home-accent);
+}
+
+pre.home-schema__code {
+    margin: 0;
+    padding: 0.625rem 0.75rem;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    color: var(--home-text);
+    background-color: var(--home-raised);
+    border: 1px solid var(--home-border);
+    border-radius: $home-radius-small;
+}
+
+.home-schema__plot {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.625rem;
+}
+
+.home-schema__spectrum {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    path {
+        stroke: var(--home-border-strong);
+    }
+
+    path + path {
+        stroke: var(--home-accent);
+    }
+}
+
+.home-schema__plot .home-schema__legend {
+    justify-content: flex-start;
+}
+
+.home-schema__key--measured::before,
+.home-schema__key--denoised::before {
+    height: 0;
+    border-width: 1px 0 0;
+}
+
+.home-schema__key--denoised::before {
+    border-top: 2px solid var(--home-accent);
+}

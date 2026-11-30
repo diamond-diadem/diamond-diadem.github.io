@@ -1,0 +1,36 @@
+{{- /*
+  Data schema: the three stages of the data platform, in columns joined by
+  arrows: where data comes from, where it is kept, what readers do with it.
+  Drawn for the eye only: the section text says the same to screen readers.
+
+  @param {map} . The data "schema" front matter: caption (shown by the
+                 section header) and stages, each with a title and either
+                 items (icon, label) or stores (icon, label, text, primary).
+*/ -}}
+<div class="home-schema home-schema--data" aria-hidden="true">
+  {{- range $i, $stage := .stages }}
+  {{ if $i }}<span class="home-schema__arrow"></span>{{ end }}
+  <div class="home-schema__stage">
+    <p class="home-schema__label">{{ .title }}</p>
+    {{ with .stores }}
+    <div class="home-schema__stores">
+      {{- range . }}
+      <div class="home-schema__node{{ if .primary }} home-schema__node--primary{{ end }}">
+        {{ partial "home/icon.html" (dict "name" .icon "class" "home-schema__node-icon") }}
+        <span><b>{{ .label }}</b>{{ with .text }}<small>{{ . }}</small>{{ end }}</span>
+      </div>
+      {{- end }}
+    </div>
+    {{ end }}
+    {{ with .items }}
+    <ul class="home-schema__chips home-schema__chips--stacked" role="list">
+      {{- range . }}
+      <li class="home-schema__chip">
+        {{ partial "home/icon.html" (dict "name" .icon "class" "home-schema__chip-icon") }}{{ .label }}
+      </li>
+      {{- end }}
+    </ul>
+    {{ end }}
+  </div>
+  {{- end }}
+</div>

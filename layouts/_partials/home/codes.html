@@ -1,5 +1,6 @@
 {{- /*
-  Containerised codes: why they are reproducible (the FAIR principles), then
+  Containerised codes: what a container changes (a schema), why they are
+  reproducible (the FAIR principles), then
   a grid of featured codes, whose names, icons and descriptions come from
   their own pages.
 
@@ -9,7 +10,10 @@
 <section class="home-section home-codes" aria-labelledby="home-codes-title">
   <div class="home-container">
     <div class="home-codes__intro scroll-fade">
-      {{ partial "home/section-header.html" (dict "id" "home-codes-title" "content" .) }}
+      <div class="home-codes__lead">
+        {{ partial "home/section-header.html" (dict "id" "home-codes-title" "content" .) }}
+        {{ with .schema }}{{ partial "home/schema-codes.html" . }}{{ end }}
+      </div>
       {{ with .principles }}
       <div class="home-fair">
         <h3 class="home-fair__title">{{ $.Params.codes.principlesTitle }}</h3>

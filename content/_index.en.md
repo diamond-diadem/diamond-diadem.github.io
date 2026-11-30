@@ -32,7 +32,7 @@ hero:
       title: Containerised codes
       text: Ready-to-run images of the codes you use.
       page: /codes
-    - icon: tabler-icons/outline/book
+    - icon: tabler-icons/outline/database
       title: Databases
       text: Store, link and share your material data.
       page: /data
@@ -40,7 +40,7 @@ hero:
       title: Workflows
       text: Automated, traceable simulation pipelines.
       page: /workflows
-    - icon: tabler-icons/outline/lifebuoy
+    - icon: tabler-icons/outline/notebook
       title: Notebooks
       text: Machine learning applied to materials data.
       page: /notebooks
@@ -76,9 +76,75 @@ codes:
     - /codes/scientific-computing/freefem
     - /codes/visualisation/ovito
     - /codes/visualisation/paraview
+  # Replaces the text above on screen (it stays for screen readers): the
+  # problem a container solves, then what it gives
+  schema:
+    caption: >-
+      No more installing a code and a dozen libraries by hand: you download one file, the container, and it runs the same way on any machine.
+    before:
+      label: Installing by hand
+      items: [gcc 12.2, OpenMPI 4.1, FFTW 3.3, BLAS, Python 3.11, CUDA 12]
+      problem: Version conflicts
+    after:
+      label: One container
+      image: lammps.sif
+      targets:
+        - icon: tabler-icons/outline/device-laptop
+          label: Laptop
+        - icon: tabler-icons/outline/server
+          label: Lab server
+        - icon: tabler-icons/outline/cpu
+          label: Supercomputer
+      result: Same result everywhere
   link:
     label: See all the codes
     page: /codes
+
+data:
+  eyebrow: Data
+  title: A home for your materials data, from raw files to searchable records
+  text: >-
+    The DIAMOND data platform lets PEPR DIADEM projects upload, structure,
+    retrieve and analyse heterogeneous data (experiments and simulations, raw
+    files and manual entries) without needing any database expertise.
+  points:
+    - A database tailored to your project's own data model
+    - Values extracted automatically from the files you upload
+    - Raw files kept in a data lake, ready to download
+  # Replaces the text above on screen (it stays for screen readers): the
+  # three stages of the data platform, as on the Data page
+  schema:
+    caption: >-
+      Results from experiments and simulations are gathered in one place, kept as raw files and extracted values, then searched, filtered and downloaded.
+    stages:
+      - title: Injection
+        items:
+          - icon: tabler-icons/outline/flask
+            label: Experiments
+          - icon: tabler-icons/outline/atom
+            label: Simulations
+          - icon: tabler-icons/outline/forms
+            label: Manual entries
+      - title: Management and processing
+        stores:
+          - icon: tabler-icons/outline/database
+            label: Database
+            text: extracted values
+            primary: true
+          - icon: tabler-icons/outline/archive
+            label: Data lake
+            text: raw files
+      - title: Consultation
+        items:
+          - icon: tabler-icons/outline/search
+            label: Search
+          - icon: tabler-icons/outline/filter
+            label: Filter
+          - icon: tabler-icons/outline/download
+            label: Download
+  link:
+    label: Discover the data platform
+    page: /data
 
 workflows:
   eyebrow: Workflows
@@ -94,6 +160,30 @@ workflows:
   featured:
     - /workflows/saw
     - /workflows/aiida-diffusion-wf
+  # Replaces the text above on screen (it stays for screen readers): the
+  # MOFLearning workflow as an AiiDA provenance graph
+  schema:
+    caption: >-
+      A workflow runs a chain of calculations for you and records every step, so any result can be traced back to its inputs and rerun. Here, the MOFLearning workflow.
+    inputs: [MOF structure, Gas and force field, Run parameters]
+    inputLink: input
+    workflow: WorkChain · AiiDA
+    calculations:
+      - title: Gas insertion
+        text: Monte Carlo · LAMMPS
+      - title: Equilibration
+        text: MD · LAMMPS
+      - title: Production
+        text: MD · LAMMPS
+    returnLink: return
+    outputs:
+      - label: Trajectories
+      - label: Diffusion coefficient
+        primary: true
+    legend:
+      data: Data
+      calculation: Calculation
+      workflow: Workflow
   link:
     label: Explore the workflows
     page: /workflows
@@ -113,6 +203,18 @@ notebooks:
   featured:
     - /notebooks/ml-training
     - /notebooks/raman-denoising
+  # Replaces the text above on screen (it stays for screen readers): a
+  # notebook cell from the Raman denoising pipeline, as it opens
+  schema:
+    caption: >-
+      Jupyter notebooks that run as they are on real materials data, such as this one, where an autoencoder removes the noise from a Raman spectrum.
+    input: "In [3]:"
+    code: |-
+      denoised = autoencoder(noisy)
+      plot(noisy, denoised)
+    output: "Out[3]:"
+    measured: Measured spectrum
+    denoised: Denoised
   link:
     label: Explore the ML notebooks
     page: /notebooks

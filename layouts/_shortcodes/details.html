@@ -1,4 +1,17 @@
-<details{{ with .Get 1 }} {{ . | safeHTML }}{{ end -}}>
-  <summary>{{ with .Get 0 -}}{{ . | markdownify }}{{ else -}}{{ errorf "No summary provided"}}{{ end -}}</summary>
-  {{ with .Inner -}}{{ . | markdownify }}{{ else -}}{{ errorf "No details provided"}}{{ end -}}
-</details>
+{{- /*
+  When nested in another shortcode (e.g. `callout`), its HTML is fed to the
+  Markdown renderer a second time by the parent. A blank line, such as the
+  ones the link render hook leaves around a link, would then end the raw HTML
+  block and wrap what follows in paragraphs, so blank lines are removed in
+  that case, as the callout shortcode does.
+*/ -}}
+{{- $html := printf "<details%s>\n  <summary>%s</summary>\n  %s\n</details>"
+  (cond (ne (.Get 1) nil) (printf " %s" (.Get 1)) "")
+  (.Get 0 | default "" | markdownify)
+  (.Inner | markdownify) -}}
+{{- if not (.Get 0) }}{{ errorf "No summary provided" }}{{ end -}}
+{{- if not .Inner }}{{ errorf "No details provided" }}{{ end -}}
+{{- if .Parent -}}
+  {{- $html = $html | replaceRE `(?:[ \t]*\r?\n){2,}` "\n" -}}
+{{- end -}}
+{{- $html | safeHTML -}}

@@ -229,3 +229,78 @@ reading order the same in the panel and in the drawer.
 `_section-dropdown-navbar.scss` and `nav-disclosure.js` (closing transition).
 The panel is a native `<details>`, so it works without JS; only the closing
 animation and the "close on outside click / Escape / focus out" need it.
+
+## The home hero fills the first screen on wide screens
+
+**Decision.** From `lg` (1000px) up, the hero is at least as tall as the
+screen below the header, minus the air it keeps above itself, capped at 64rem;
+the text and logo are centred in it and the services strip sits at its foot.
+
+**Why.** The hero was sized by its content, which fills a laptop screen but
+leaves it squeezed at the top of a large monitor, with the next section
+showing under it. Filling the screen changes nothing where the content is
+already taller than the screen (laptops, phones, where it is not applied at
+all). The cap stops a portrait or very tall monitor from pulling the text and
+the strip so far apart that they stop reading as one block. `100svh` is used
+where supported, so mobile browser bars are not counted; `100vh` is the
+fallback.
+
+**Where in the code.** `.home-hero` in `assets/scss/diamond/_home.scss`.
+
+## Home services are introduced by a schema, not a paragraph
+
+**Decision.** Each service on the home page (Codes, Data, Workflows, ML
+notebooks) shows a small diagram where its introduction paragraph was,
+chosen in November 2026 among options tried in a prototype:
+
+- Codes: the libraries a code needs when installed by hand, against one
+  container image giving the same result on a laptop, a lab server and a
+  supercomputer.
+- Data: the platform's three stages (injection, management and processing,
+  consultation), from the Data page's architecture. Data has no featured
+  pages, so the schema takes their place beside the introduction.
+- Workflows: the MOFLearning workflow as an AiiDA provenance graph, in AiiDA's
+  own terms: data nodes (rounded) go in, a WorkChain (dashed frame) calls its
+  calculations (square) in turn, and returns new data; a legend names the
+  shapes.
+- ML notebooks: a notebook cell from the Raman denoising pipeline and its
+  plot.
+
+**Why.** The paragraphs restated the section titles at length; a diagram
+shows the same thing faster, and shows what the service does rather than
+claiming it.
+
+**A caption, not a paragraph.** A diagram alone leaves a newcomer guessing
+what it shows, so each one comes with a caption of one or two lines under
+the heading (`schema.caption`), which says what the diagram is about.
+
+**No frames.** The schemas and the FAIR list sit on the page without a card
+of their own. In a card they made each section a row of boxes, with boxes
+(chips, calculations) inside boxes: the section already groups them, so the
+frame only added lines. Frames are kept where they mean something: the
+WorkChain's dashed frame (AiiDA's notation, named in the legend) and the
+notebook's code cell. The links to featured pages stay cards, as cards
+there signal something to click.
+
+**Accessibility and progressive enhancement.** The schemas are HTML and CSS
+only (no script), from the home tokens, so they follow the colour mode. They
+are hidden from assistive technologies, and the paragraph stays in the page
+as visually hidden text, so screen readers and search engines read the prose
+instead of a list of disconnected labels. On a narrow screen every schema
+stacks into one column, its arrows pointing down.
+
+**Where in the code.** `schema` in each section of the home front matter
+(with its `caption`; Data's stages under `stages`),
+`home/schema-<section>.html`, `_home-schemas.scss`; the spectrum is
+`assets/svgs/home/raman-spectrum.svg`.
+
+**Layout.** Every service follows the codes section: the introduction and
+its schema side by side, then the featured pages in a row below, then the
+link. With the schema in the introduction's column and the two featured
+pages beside it, one column was three times the height of the other, and
+centring or top-aligning the short one only moved the empty space around.
+Text and diagram are of similar height, so the columns now balance.
+
+**Band tint.** Services alternate band tint (Data and ML notebooks tinted)
+and side (Workflows mirrored); untinted sections that follow each other
+share a single gap.

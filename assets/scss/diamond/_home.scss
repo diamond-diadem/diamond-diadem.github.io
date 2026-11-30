@@ -1,5 +1,5 @@
 // Home page: a hero continuing the header band, then sections presenting the
-// codes, the workflows, the ML notebooks, the news and the FAQ, closed by a call to contact.
+// codes, the data platform, the workflows, the ML notebooks, the news and the FAQ, closed by a call to contact.
 // Mobile first: the base rules lay everything in one column, wider screens
 // add columns. Every color comes from the tokens below, drawn for each color
 // mode from the same palette as the header, so both modes share one design.
@@ -426,6 +426,32 @@ h1.page-hero__title {
     }
 }
 
+// On a wide screen the hero fills the first screen, so taller monitors give
+// it more air instead of showing the next section under a squeezed opening.
+// Where it already overflows the screen (laptops, phones) this changes
+// nothing. The services strip then ends as far above the fold as the hero
+// starts below the header. Capped so a portrait or very tall monitor does not stretch it
+// past the point where the text and the strip stop reading as one block.
+@media (min-width: $home-breakpoint-lg) {
+    .home-hero {
+        display: flex;
+        flex-direction: column;
+        min-height: min(100vh - #{$home-header-height} - #{$home-hero-space}, 64rem);
+    }
+
+    // Excludes mobile browser bars where supported; 100vh is the fallback
+    @supports (min-height: 100svh) {
+        .home-hero {
+            min-height: min(100svh - #{$home-header-height} - #{$home-hero-space}, 64rem);
+        }
+    }
+
+    .home-hero__layout {
+        flex-grow: 1;
+        align-content: center;
+    }
+}
+
 .home-hero__layout {
     display: grid;
     gap: clamp(2.5rem, 5vw, 3.5rem);
@@ -601,11 +627,17 @@ a.home-shortcut__link {
     }
 }
 
+.home-codes__lead {
+    display: grid;
+    gap: 1.5rem;
+}
+
+// No frame: the FAIR letters already mark each principle, and a box beside
+// the codes schema made the intro a row of boxes
 .home-fair {
-    padding: 1.5rem;
-    background-color: var(--home-raised);
-    border: 1px solid var(--home-border);
-    border-radius: $home-radius;
+    @media (min-width: $home-breakpoint-lg) {
+        padding-top: 0.5rem;
+    }
 }
 
 h3.home-fair__title {
@@ -1044,7 +1076,7 @@ h3.catalog-group__title {
 }
 
 // ---------------------------------------------------------------------------
-// Services (workflows, ML notebooks)
+// Services (data, workflows, ML notebooks)
 
 .home-service__layout {
     display: grid;
@@ -1072,7 +1104,7 @@ h3.catalog-group__title {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
 
-    .home-service--mirrored .home-service__list {
+    .home-service--mirrored .home-service__aside {
         order: -1;
     }
 }
@@ -1102,10 +1134,13 @@ h3.catalog-group__title {
     stroke-width: 3;
 }
 
+// The featured pages sit in a row under the introduction and its schema,
+// as the codes grid does
 .home-service__list {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 1rem;
-    margin: 0;
+    margin: 3rem 0 0;
     padding: 0;
     list-style: none;
 }
@@ -1256,10 +1291,9 @@ h3.catalog-group__title {
 // ---------------------------------------------------------------------------
 // FAQ
 
-// Untinted sections follow one another, so each drops its top padding and
+// Where untinted sections follow one another, each drops its top padding and
 // leaves a single gap (the preceding section's bottom padding) between them
-.home-news,
-.home-faq {
+.home-section:not(.home-section--tinted) + .home-section:not(.home-section--tinted) {
     padding-top: 0;
 }
 

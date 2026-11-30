@@ -1,0 +1,39 @@
+{{- /*
+  Workflows schema: a workflow as AiiDA records it, a provenance graph. Data
+  nodes (rounded) go into a workflow (dashed frame), which calls calculations
+  (square) in turn and returns new data. Drawn for the eye only: the section
+  text says the same to screen readers.
+
+  @param {map} . The workflows "schema" front matter: inputs, inputLink,
+                 workflow, calculations (title, text), returnLink, outputs
+                 (label, primary), legend (data, calculation, workflow).
+*/ -}}
+<div class="home-schema home-schema--workflows" aria-hidden="true">
+  <ul class="home-schema__chips home-schema__chips--centred" role="list">
+    {{- range .inputs }}
+    <li class="home-schema__data">{{ . }}</li>
+    {{- end }}
+  </ul>
+  <span class="home-schema__arrow home-schema__arrow--down">{{ .inputLink }}</span>
+  <div class="home-schema__workflow">
+    <p class="home-schema__workflow-name">{{ .workflow }}</p>
+    <ol class="home-schema__calcs" role="list">
+      {{- range .calculations }}
+      <li class="home-schema__calc"><b>{{ .title }}</b><small>{{ .text }}</small></li>
+      {{- end }}
+    </ol>
+  </div>
+  <span class="home-schema__arrow home-schema__arrow--down">{{ .returnLink }}</span>
+  <ul class="home-schema__chips home-schema__chips--centred" role="list">
+    {{- range .outputs }}
+    <li class="home-schema__data{{ if .primary }} home-schema__data--primary{{ end }}">{{ .label }}</li>
+    {{- end }}
+  </ul>
+  {{ with .legend }}
+  <p class="home-schema__legend">
+    <span class="home-schema__key home-schema__key--data">{{ .data }}</span>
+    <span class="home-schema__key home-schema__key--calc">{{ .calculation }}</span>
+    <span class="home-schema__key home-schema__key--workflow">{{ .workflow }}</span>
+  </p>
+  {{ end }}
+</div>
