@@ -20,7 +20,7 @@ There are several [NEP potentials already published](https://gitlab.com/brucefan
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/gpumd" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/gpumd" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## GPUMD documentation
 

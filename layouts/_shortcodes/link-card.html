@@ -1,5 +1,10 @@
+{{- $href := .Params.href }}
+{{- with $href }}
+  {{- $href = partial "main/resolve-link.html" (dict "page" $.Page "destination" .) }}
+{{- end }}
+
 {{- $card := dict
-  "href" .Params.href
+  "href" $href
   "title" .Params.title
   "description" .Params.description
   "target" .Params.target

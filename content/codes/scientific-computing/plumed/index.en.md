@@ -36,7 +36,7 @@ Additionally, PLUMED supports a scripting interface that enables users to set up
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/plumed" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/plumed" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## PLUMED documentation
 

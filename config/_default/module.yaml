@@ -72,6 +72,11 @@ mounts:
   - source: static/images
     target: assets/images
 
+  # Lets the link render hook and link cards resolve downloadable files, so
+  # their URLs carry the baseURL subpath
+  - source: static/downloads
+    target: assets/downloads
+
   # static
   - source: node_modules/@thulite/doks-core/static
     target: static

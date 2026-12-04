@@ -23,13 +23,13 @@ Certains des codes que nous fournissons prennent en charge la parallélisation e
 
 Il existe deux modes d’utilisation de MPI avec nos conteneurs :
 
-- le [mode embarqué]({{< ref "#embedded_mode" >}}) (`mpirun` exécuté à l’intérieur du conteneur)
+- le [mode embarqué](#embedded_mode) (`mpirun` exécuté à l’intérieur du conteneur)
 
   => fonctionnement garanti
 
   => limité à une seule machine physique (un seul nœud)
 
-- le [mode hybride]({{< ref "#hybrid_mode" >}}) (`mpirun` exécuté à l’extérieur du conteneur)
+- le [mode hybride](#hybrid_mode) (`mpirun` exécuté à l’extérieur du conteneur)
 
   => fonctionne sur plusieurs nœuds
 

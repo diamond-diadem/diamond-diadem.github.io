@@ -41,7 +41,7 @@ This image of **NDM** is built using **MKL** Intel libraries and **GNU** compile
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/ndm" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/ndm" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## NDM documentation
 

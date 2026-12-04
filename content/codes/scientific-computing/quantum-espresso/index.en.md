@@ -29,7 +29,7 @@ The software supports various calculation methods, such as plane-wave DFT, densi
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/quantum-espresso" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/quantum-espresso" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Quantum ESPRESSO documentation
 

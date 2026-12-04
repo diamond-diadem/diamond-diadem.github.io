@@ -27,7 +27,7 @@ Zeo++ is a computational tool designed for the analysis and characterization of 
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/zeo++" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/zeo++" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Zeo++ documentation
 

@@ -35,7 +35,7 @@ As an open-source project, Abinit benefits from an active community of developer
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/abinit" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/abinit" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Abinit documentation
 

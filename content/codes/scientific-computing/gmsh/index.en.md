@@ -31,7 +31,7 @@ Moreover, Gmsh includes a powerful scripting language that allows users to autom
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/gmsh" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/gmsh" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Gmsh documentation
 

@@ -52,7 +52,7 @@ The code combines **massively parallel implementation** with a **versatile user 
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/amitex" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/amitex" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## AMITEX_FFTP documentation
 

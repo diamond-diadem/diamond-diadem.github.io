@@ -405,26 +405,6 @@ hr {
     font-size: inherit;
 }
 
-.officials-banner {
-    content: url(/images/officials/officials-banner-light.png);
-}
-
-@include color-mode(dark) {
-    .officials-banner {
-        content: url(/images/officials/officials-banner-dark.png);
-    }
-}
-
-.section-icon.faq {
-    content: url(/images/sections-icons/light/faq.png);
-}
-
-@include color-mode(dark) {
-    .section-icon.faq {
-        content: url(/images/sections-icons/dark/faq.png);
-    }
-}
-
 @include media-breakpoint-down(xl) {
     .diadem-ga-2025 {
         visibility: hidden;

@@ -20,7 +20,7 @@ Ovito is developed, distributed, and supported by OVITO GmbH, a German startup. 
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/ovito" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/ovito" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Ovito documentation
 

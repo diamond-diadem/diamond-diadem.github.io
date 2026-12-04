@@ -21,13 +21,13 @@ Some of the codes that we provide support distributed-memory parallelization wit
 
 There are two modes of using MPI with our containers:
 
-- the [embedded mode]({{< ref "#embedded_mode" >}}), (`mpirun` inside the container)
+- the [embedded mode](#embedded_mode), (`mpirun` inside the container)
 
   ​	=> guaranteed to work
 
   ​	=> limited to a single physical machine (a single node)
 
-- the [hybrid mode]({{< ref "#hybrid_mode" >}}). (`mpirun` outside the container)
+- the [hybrid mode](#hybrid_mode). (`mpirun` outside the container)
 
   ​	=> works across multiple nodes
 

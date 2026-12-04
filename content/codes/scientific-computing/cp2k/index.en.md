@@ -29,7 +29,7 @@ The software supports various methodologies, including density functional theory
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/cp2k" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/cp2k" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## CP2K documentation
 

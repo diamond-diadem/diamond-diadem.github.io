@@ -44,6 +44,10 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
 - French is the default language at the root, English under `/en/` (no `/fr/`).
   Every page is a pair `name.en.md` + `name.fr.md`: change both. Writing
   conventions per page type: skill `write-content`.
+- Never publish a verbatim `/...` URL: staging lives under a subpath. Internal
+  links go without language prefix through Hugo (Doks' link hook,
+  `main/resolve-link.html` for `link-card`); unresolved ones warn. A new
+  downloads folder outside `static/downloads` needs a mount in `module.yaml`.
 - Root `page.html` and `section.html` render every content page through
   `main/content-page.html`, so title and text keep the same place, size and
   weight in all sections; lists generated from content go in the Markdown as

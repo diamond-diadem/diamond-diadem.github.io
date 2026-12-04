@@ -41,7 +41,7 @@ The [LAMMPS website](https://www.lammps.org/) provides a variety of information 
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/lammps" icon="tabler-icons/outline/package" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/lammps" icon="tabler-icons/outline/package" >}}
 
 ## LAMMPS documentation
 

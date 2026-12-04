@@ -37,7 +37,7 @@ Overall, VMD is a powerful and flexible tool for molecular visualization and ana
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/vmd" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/vmd" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## VMD documentation
 

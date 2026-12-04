@@ -1,0 +1,30 @@
+{{- /*
+Turns a link written in content into the URL to publish. Authors write
+internal targets from the site root, without language prefix; Hugo adds the
+language and the baseURL subpath (staging is served under /website/staging/),
+which a verbatim "/..." would lose.
+
+External URLs and same-page anchors are returned untouched. An internal target
+that is neither a page nor a file raises a build warning.
+
+@param {page} page The page containing the link.
+@param {string} destination The link as written.
+
+@returns {string}
+*/ -}}
+{{- $url := urls.Parse .destination -}}
+{{- $href := .destination -}}
+{{- if and $url.Path (not $url.Scheme) (not $url.Host) -}}
+  {{- with .page.GetPage $url.Path -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $url.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
+    {{- with $url.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else -}}
+    {{- with resources.Get $url.Path -}}
+      {{- $href = .RelPermalink -}}
+    {{- else -}}
+      {{- warnf "Unable to resolve the link %q in %s" $.destination $.page.File.Path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $href -}}

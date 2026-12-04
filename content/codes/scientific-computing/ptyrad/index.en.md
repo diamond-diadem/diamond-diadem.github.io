@@ -39,7 +39,7 @@ PtyRAD also supports hyperparameter tuning and running on multi-GPU. Additional 
 ### Tutorial
 
 {{< link-card title="Learn to use this container image"
-    href="/en/documentation/by-container/ptyrad"
+    href="/documentation/by-container/ptyrad"
     icon="tabler-icons/outline/package" >}}
 
 ### PtyRAD documentation

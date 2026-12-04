@@ -27,7 +27,7 @@ Neper is an advanced software designed for the modeling and simulation of polycr
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/neper" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/neper" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Neper documentation
 

@@ -35,7 +35,7 @@ With an active community and continuous development, FreeFEM remains at the fore
 
 ## Tutorial
 
-{{< link-card title="Learn to use this container image" href="/en/documentation/by-container/freefem" icon="tabler-icons/outline/package" class="mb-0" >}}
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/freefem" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## FreeFEM documentation
 

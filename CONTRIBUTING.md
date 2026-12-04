@@ -102,6 +102,14 @@ For internal links within the website, include only the part of the URL after th
 [ParaView]({{% ref "/codes/visualisation/paraview/" %}})
 ```
 
+In the `href` of a `link-card`, and for downloadable files (in `static/downloads/`), write the path alone, still without the language code:
+
+```markdown
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/abinit" >}}
+```
+
+The build adds the language and the site's base address, and warns about a link it cannot resolve.
+
 ### Opening Links in a New Tab
 
 To open a link in a new tab, use the following HTML syntax, although **this should be avoided** because it breaks the global behavior of the website's links. Use it only when exceptionally needed:

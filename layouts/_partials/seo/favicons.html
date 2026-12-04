@@ -20,14 +20,14 @@
     <link rel="icon" href="{{ $ico.RelPermalink }}" sizes="32x32">
     {{/* SVG favicon */}}
     {{- with $svgIco }}
-      {{- $svg := . | resources.Copy ("/favicon.svg" | relURL) }}
+      {{- $svg := . | resources.Copy "/favicon.svg" }}
       <link rel="icon" href="{{ $svg.RelPermalink }}" {{ .MediaType.Type | printf "type=%q" | safeHTMLAttr }}>
     {{- end }}
     {{/* other favicons */}}
     {{- range $sizes}}
       {{- $iconName := printf "/favicon-%s" .size }}
       {{- with .rel }}{{ $iconName = . }}{{ end }}
-      {{- $img := $favicon.Resize .size | resources.Copy (printf "%s%s" $iconName (path.Ext $favicon.Name) | relURL)  }}
+      {{- $img := $favicon.Resize .size | resources.Copy (printf "%s%s" $iconName (path.Ext $favicon.Name))  }}
       <link
         rel="{{ default `icon` .rel }}"
         href="{{ $img.RelPermalink }}"
@@ -47,12 +47,12 @@
   "lang": "{{ site.Language.Locale | default "en-us" }}",
   "icons": [
     {
-      "src": "/favicon-192x192.png",
+      "src": "favicon-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/favicon-512x512.png",
+      "src": "favicon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

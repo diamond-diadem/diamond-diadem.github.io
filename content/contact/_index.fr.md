@@ -9,5 +9,5 @@ Une question sur un code, une image de conteneur, la documentation ou les
 données matériaux ? Envoyez-nous un message et l’équipe DIAMOND vous répondra.
 
 Vous préférez vous adresser directement à quelqu’un ? Notre
-[page Équipe]({{< relref "/team" >}}) présente chaque membre du projet, son rôle
+[page Équipe]({{% ref "/team" %}}) présente chaque membre du projet, son rôle
 et ses coordonnées, pour que vous puissiez écrire directement à la bonne personne.

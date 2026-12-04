@@ -241,7 +241,7 @@ import Index from 'flexsearch';
 
   function buildIndex() {
     document.querySelector('.search-loading').classList.remove('d-none');
-    fetch("{{ site.LanguagePrefix }}/search-index.json")
+    fetch("{{ "search-index.json" | relLangURL }}")
       .then(function (response) {
         return response.json();
       })
