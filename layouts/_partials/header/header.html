@@ -18,9 +18,12 @@
   {{ end -}}
 
     <!-- Site title -->
-    <a class="navbar-brand me-auto me-lg-3" href="{{ relLangURL "" }}">
-      <span class="brand-mark" aria-hidden="true"></span> {{ .Site.Title }}
-    </a>
+    {{/* The wrapper takes the free room of the row, so that the home link stays no wider than the brand */}}
+    <div class="site-brand d-flex me-auto me-lg-3">
+      <a class="navbar-brand me-0" href="{{ relLangURL "" }}">
+        <span class="brand-mark" aria-hidden="true"></span> {{ .Site.Title }}
+      </a>
+    </div>
 
 
     {{/*  {{ if eq site.Params.doks.multilingualMode true -}}
