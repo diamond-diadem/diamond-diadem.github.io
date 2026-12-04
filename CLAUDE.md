@@ -48,21 +48,8 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
   links go without language prefix through Hugo (Doks' link hook,
   `main/resolve-link.html` for `link-card`); unresolved ones warn. A new
   downloads folder outside `static/downloads` needs a mount in `module.yaml`.
-- Root `page.html` and `section.html` render every content page through
-  `main/content-page.html`, so title and text keep the same place, size and
-  weight in all sections; lists generated from content go in the Markdown as
-  shortcodes (`codes-catalog`, `section-cards`), not in section layouts.
-  Layout: `.content-grid`, statamic.dev's three columns (sidebar, text, rail)
-  under a breadcrumb row, kept empty where a section has no sidebar or a page
-  no trail. Codes pages differ on purpose (`codes/single.html`).
-- Breadcrumb trail: only on pages inside the sections listed under a parent
-  menu entry (Services), from `main/has-breadcrumb-trail.html`.
-- Section sidebar (codes, documentation, notebooks, workflows): built from the
-  section tree (`sidebar/*.html`), shared by desktop and the mobile drawer.
-  `_index` front matter: `sidebar_expanded`, `sidebar_sort: title`.
-- Main menu entries with children (Services) open a two-column panel
-  (`header/nav-dropdown.html`); children set `params.icon` and
-  `params.description` in `config/_default/menus/`.
+- Page layout and navigation (content grid, breadcrumb trail, section
+  sidebar, Services menu panel): skill `site-layout`.
 - Every code page opens with the container explainer, the headless bundle
   `content/codes/what-is-a-container` (rendered by `codes/single.html`).
 - Each `content/codes/<folder>` is a catalog tag (`tag` front matter +

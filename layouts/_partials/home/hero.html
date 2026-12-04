@@ -1,7 +1,8 @@
 {{- /*
   Home page opening: what DIAMOND does, next to the DIAMOND logo, followed
-  by links to its four services. The section draws the header band down
-  behind itself, so the header and the hero read as one.
+  by links down to the home sections presenting its four services. The
+  section draws the header band down behind itself, so the header and the
+  hero read as one.
 
   @param {page} . The home page; texts come from its "hero" front matter.
 */ -}}
@@ -28,7 +29,7 @@
     <li class="home-shortcut">
       {{ partial "home/icon.html" (dict "name" .icon "class" "home-shortcut__icon") }}
       <div>
-        <a class="home-shortcut__link" href="{{ partial "home/page-url.html" .page }}">{{ .title }}</a>
+        <a class="home-shortcut__link" href="#home-{{ .section }}">{{ .title }}</a>
         <p class="home-shortcut__text">{{ .text }}</p>
       </div>
     </li>

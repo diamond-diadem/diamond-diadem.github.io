@@ -19,7 +19,7 @@
 {{- $titleId := printf "home-%s-title" .id -}}
 {{- $schema := printf "home/schema-%s.html" .id -}}
 {{- with .content -}}
-<section class="home-section home-service home-{{ $.id }}{{ if $.tinted }} home-section--tinted{{ end }}{{ if $.mirrored }} home-service--mirrored{{ end }}" aria-labelledby="{{ $titleId }}">
+<section id="home-{{ $.id }}" class="home-section home-service home-{{ $.id }}{{ if $.tinted }} home-section--tinted{{ end }}{{ if $.mirrored }} home-service--mirrored{{ end }}" aria-labelledby="{{ $titleId }}">
   <div class="home-container">
   <div class="home-service__layout">
     <div class="home-service__intro scroll-fade">

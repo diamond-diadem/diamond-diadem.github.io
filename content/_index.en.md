@@ -31,19 +31,19 @@ hero:
     - icon: tabler-icons/outline/box
       title: Containerised codes
       text: Ready-to-run images of the codes you use.
-      page: /codes
-    - icon: tabler-icons/outline/database
-      title: Databases
-      text: Store, link and share your material data.
-      page: /data
+      section: codes
     - icon: tabler-icons/outline/route
       title: Workflows
       text: Automated, traceable simulation pipelines.
-      page: /workflows
+      section: workflows
     - icon: tabler-icons/outline/notebook
       title: Notebooks
       text: Machine learning applied to materials data.
-      page: /notebooks
+      section: notebooks
+    - icon: tabler-icons/outline/database
+      title: Databases
+      text: Store, link and share your material data.
+      section: data
 
 codes:
   eyebrow: Containerised codes
@@ -99,52 +99,6 @@ codes:
   link:
     label: See all the codes
     page: /codes
-
-data:
-  eyebrow: Data
-  title: A home for your materials data, from raw files to searchable records
-  text: >-
-    The DIAMOND data platform lets PEPR DIADEM projects upload, structure,
-    retrieve and analyse heterogeneous data (experiments and simulations, raw
-    files and manual entries) without needing any database expertise.
-  points:
-    - A database tailored to your project's own data model
-    - Values extracted automatically from the files you upload
-    - Raw files kept in a data lake, ready to download
-  # Replaces the text above on screen (it stays for screen readers): the
-  # three stages of the data platform, as on the Data page
-  schema:
-    caption: >-
-      Results from experiments and simulations are gathered in one place, kept as raw files and extracted values, then searched, filtered and downloaded.
-    stages:
-      - title: Injection
-        items:
-          - icon: tabler-icons/outline/flask
-            label: Experiments
-          - icon: tabler-icons/outline/atom
-            label: Simulations
-          - icon: tabler-icons/outline/forms
-            label: Manual entries
-      - title: Management and processing
-        stores:
-          - icon: tabler-icons/outline/database
-            label: Database
-            text: extracted values
-            primary: true
-          - icon: tabler-icons/outline/archive
-            label: Data lake
-            text: raw files
-      - title: Consultation
-        items:
-          - icon: tabler-icons/outline/search
-            label: Search
-          - icon: tabler-icons/outline/filter
-            label: Filter
-          - icon: tabler-icons/outline/download
-            label: Download
-  link:
-    label: Discover the data platform
-    page: /data
 
 workflows:
   eyebrow: Workflows
@@ -218,6 +172,52 @@ notebooks:
   link:
     label: Explore the ML notebooks
     page: /notebooks
+
+data:
+  eyebrow: Data
+  title: A home for your materials data, from raw files to searchable records
+  text: >-
+    The DIAMOND data platform lets PEPR DIADEM projects upload, structure,
+    retrieve and analyse heterogeneous data (experiments and simulations, raw
+    files and manual entries) without needing any database expertise.
+  points:
+    - A database tailored to your project's own data model
+    - Values extracted automatically from the files you upload
+    - Raw files kept in a data lake, ready to download
+  # Replaces the text above on screen (it stays for screen readers): the
+  # three stages of the data platform, as on the Data page
+  schema:
+    caption: >-
+      Results from experiments and simulations are gathered in one place, kept as raw files and extracted values, then searched, filtered and downloaded.
+    stages:
+      - title: Injection
+        items:
+          - icon: tabler-icons/outline/flask
+            label: Experiments
+          - icon: tabler-icons/outline/atom
+            label: Simulations
+          - icon: tabler-icons/outline/forms
+            label: Manual entries
+      - title: Management and processing
+        stores:
+          - icon: tabler-icons/outline/database
+            label: Database
+            text: extracted values
+            primary: true
+          - icon: tabler-icons/outline/archive
+            label: Data lake
+            text: raw files
+      - title: Consultation
+        items:
+          - icon: tabler-icons/outline/search
+            label: Search
+          - icon: tabler-icons/outline/filter
+            label: Filter
+          - icon: tabler-icons/outline/download
+            label: Download
+  link:
+    label: Discover the data platform
+    page: /data
 
 news:
   eyebrow: News

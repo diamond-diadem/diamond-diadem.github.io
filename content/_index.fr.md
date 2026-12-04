@@ -32,19 +32,19 @@ hero:
     - icon: tabler-icons/outline/box
       title: Codes conteneurisés
       text: Des images prêtes à l'emploi des codes que vous utilisez.
-      page: /codes
-    - icon: tabler-icons/outline/database
-      title: Databases
-      text: Stockez, associez et partagez vos données techniques.
-      page: /data
+      section: codes
     - icon: tabler-icons/outline/route
       title: Workflows
       text: Des chaînes de simulation automatisées et traçables.
-      page: /workflows
+      section: workflows
     - icon: tabler-icons/outline/notebook
       title: Notebooks
       text: L'apprentissage automatique appliqué aux données sur les matériaux.
-      page: /notebooks
+      section: notebooks
+    - icon: tabler-icons/outline/database
+      title: Databases
+      text: Stockez, associez et partagez vos données techniques.
+      section: data
 
 codes:
   eyebrow: Codes conteneurisés
@@ -101,53 +101,6 @@ codes:
   link:
     label: Voir tous les codes
     page: /codes
-
-data:
-  eyebrow: Données
-  title: Un espace pour vos données matériaux, des fichiers bruts aux fiches consultables
-  text: >-
-    La plateforme de données DIAMOND permet aux projets du PEPR DIADEM de
-    déposer, structurer, retrouver et analyser des données hétérogènes
-    (expériences et simulations, fichiers bruts et saisies manuelles) sans
-    aucune expertise en bases de données.
-  points:
-    - Une base de données adaptée au modèle de données de votre projet
-    - Des valeurs extraites automatiquement des fichiers déposés
-    - Des fichiers bruts conservés dans un data lake, prêts à télécharger
-  # Remplace le texte ci-dessus à l'écran (il reste pour les lecteurs
-  # d'écran) : les trois étapes de la plateforme, comme sur la page Données
-  schema:
-    caption: >-
-      Les résultats d'expériences et de simulations sont réunis au même endroit, conservés en fichiers bruts et en valeurs extraites, puis recherchés, filtrés et téléchargés.
-    stages:
-      - title: Injection
-        items:
-          - icon: tabler-icons/outline/flask
-            label: Expériences
-          - icon: tabler-icons/outline/atom
-            label: Simulations
-          - icon: tabler-icons/outline/forms
-            label: Saisies manuelles
-      - title: Gestion et traitement
-        stores:
-          - icon: tabler-icons/outline/database
-            label: Base de données
-            text: valeurs extraites
-            primary: true
-          - icon: tabler-icons/outline/archive
-            label: Data lake
-            text: fichiers bruts
-      - title: Consultation
-        items:
-          - icon: tabler-icons/outline/search
-            label: Rechercher
-          - icon: tabler-icons/outline/filter
-            label: Filtrer
-          - icon: tabler-icons/outline/download
-            label: Télécharger
-  link:
-    label: Découvrir la plateforme de données
-    page: /data
 
 workflows:
   eyebrow: Workflows
@@ -221,6 +174,53 @@ notebooks:
   link:
     label: Explorer les notebooks ML
     page: /notebooks
+
+data:
+  eyebrow: Données
+  title: Un espace pour vos données matériaux, des fichiers bruts aux fiches consultables
+  text: >-
+    La plateforme de données DIAMOND permet aux projets du PEPR DIADEM de
+    déposer, structurer, retrouver et analyser des données hétérogènes
+    (expériences et simulations, fichiers bruts et saisies manuelles) sans
+    aucune expertise en bases de données.
+  points:
+    - Une base de données adaptée au modèle de données de votre projet
+    - Des valeurs extraites automatiquement des fichiers déposés
+    - Des fichiers bruts conservés dans un data lake, prêts à télécharger
+  # Remplace le texte ci-dessus à l'écran (il reste pour les lecteurs
+  # d'écran) : les trois étapes de la plateforme, comme sur la page Données
+  schema:
+    caption: >-
+      Les résultats d'expériences et de simulations sont réunis au même endroit, conservés en fichiers bruts et en valeurs extraites, puis recherchés, filtrés et téléchargés.
+    stages:
+      - title: Injection
+        items:
+          - icon: tabler-icons/outline/flask
+            label: Expériences
+          - icon: tabler-icons/outline/atom
+            label: Simulations
+          - icon: tabler-icons/outline/forms
+            label: Saisies manuelles
+      - title: Gestion et traitement
+        stores:
+          - icon: tabler-icons/outline/database
+            label: Base de données
+            text: valeurs extraites
+            primary: true
+          - icon: tabler-icons/outline/archive
+            label: Data lake
+            text: fichiers bruts
+      - title: Consultation
+        items:
+          - icon: tabler-icons/outline/search
+            label: Rechercher
+          - icon: tabler-icons/outline/filter
+            label: Filtrer
+          - icon: tabler-icons/outline/download
+            label: Télécharger
+  link:
+    label: Découvrir la plateforme de données
+    page: /data
 
 news:
   eyebrow: Actualités

@@ -344,6 +344,22 @@ pages beside it, one column was three times the height of the other, and
 centring or top-aligning the short one only moved the empty space around.
 Text and diagram are of similar height, so the columns now balance.
 
-**Band tint.** Services alternate band tint (Data and ML notebooks tinted)
-and side (Workflows mirrored); untinted sections that follow each other
+**Band tint.** Services alternate band tint (Workflows and Data tinted)
+and side (ML notebooks mirrored); untinted sections that follow each other
 share a single gap.
+
+## The home shortcuts scroll down the page
+
+**Decision.** The four shortcuts under the home hero lead to the section of
+the home page presenting each service (`#home-<section>`), not to the
+service's own page; each section's closing link goes there. Databases comes
+last, both among the shortcuts and among the sections, so the two read in the
+same order.
+
+**No script.** They are plain anchors, and the visible scroll is Bootstrap's
+smooth scrolling, already part of the theme: it works without JavaScript, and
+visitors who ask for reduced motion jump straight to the section.
+
+**Where in the code.** `section` of each entry of `hero.services` in the home
+front matter, `home/hero.html`; the ids are set in `home/codes.html` and
+`home/service.html`.
