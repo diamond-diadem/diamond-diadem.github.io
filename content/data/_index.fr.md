@@ -1,5 +1,6 @@
 ---
-title: Base de données
+title: Plateforme de données
+linkTitle: Données
 description: "Architecture de la plateforme de données DIAMOND, injection et consultation des données, et création d'une base de données adaptée à votre projet DIADEM."
 ---
 

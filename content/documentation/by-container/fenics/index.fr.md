@@ -135,7 +135,7 @@ La commande suivante lance la simulation avec l'ensemble simplifié de condition
 apptainer exec fenics.sif python3 demo_poisson_1.py
 ```
 
-Cela crée un fichier de sortie `out_poisson/poisson.xdmf` qui peut être ouvert à l’aide de Paraview. Pour interagir avec ce fichier de sortie à l’aide du [conteneur Paraview](/codes/visualisation/paraview/) hébergé par le projet Diamond :
+Cela crée un fichier de sortie `out_poisson/poisson.xdmf` qui peut être ouvert à l’aide de Paraview. Pour interagir avec ce fichier de sortie à l’aide du [conteneur Paraview](/codes/visualisation/paraview/) hébergé par le projet DIAMOND :
 
 ```shell
 apptainer run paraview.sif out_poisson/poisson.xdmf

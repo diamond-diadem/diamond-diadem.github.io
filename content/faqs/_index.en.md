@@ -1,7 +1,7 @@
 ---
 title: Frequently asked questions
 linkTitle: FAQ
-description: "Answers to the most common questions about DIAMOND: computing resources, container images, Apptainer, visualisation containers and support."
+description: "Answers to the most common questions about DIAMOND: computing resources, container images, Apptainer, visualization containers and support."
 eyebrow: FAQ
 aliases:
   - /documentation/faq/

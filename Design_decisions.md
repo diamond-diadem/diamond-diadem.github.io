@@ -389,13 +389,35 @@ top border and pill buttons, with the diamond mark beside its title.
 "Accept all" and "Decline all" are equal-width buttons side by side;
 "Customize" is a text button under them; the legal details fold into a
 "More details" toggle. The preferences and video dialogs share the card,
-over a blurred veil, with one switch per service.
+over a blurred veil, with one switch per service; the switches start off.
 
 **Why.** The full-width bar of long text and three identical buttons read
 as a foreign pop-up. A corner card leaves the page usable and clear of the
 back-to-top button; equal weight for accepting and refusing is what GDPR
-consent requires; folding the details keeps the first read to one sentence.
+consent requires, and so are switches left off (a pre-ticked box is not
+consent: CJEU, *Planet49*, 2019); folding the details keeps the first read to one sentence.
 
 **Where in the code.** `layouts/_partials/main/consent-*.html`,
 `assets/scss/diamond/_cookies-consent.scss`,
 `assets/js/diamond/cookies-consent.js`; texts in `i18n/*.yaml`.
+
+## Search sits in the small-screen bar; the languages give way on narrow phones
+
+**Decision.** Below the `lg` breakpoint the header bar shows, after the
+brand: a search button, the section menu button (on pages with a section
+sidebar, drawn as a side-panel icon rather than "⋮"), the FR/EN switch and
+the main menu button. The FR/EN switch leaves the bar below 360px, and below
+420px on pages with a section menu; the main menu drawer still offers it,
+next to a second search button.
+
+**Why.** On a documentation site search is the main way to a page, and in
+the drawer it took two taps. The bar is where Doks itself puts it (the
+commented-out `searchToggleMobile` block). Five controls do not fit one row
+on common phones; the language is changed once per visit, search many times,
+so the language is the one to fold away. "⋮" read as a second main menu;
+the side-panel icon says what opens.
+
+**Where in the code.** `layouts/_partials/header/header.html`,
+`header/search-toggle.html` (`data-search-toggle`, read by
+`assets/js/search-modal.js`), `header/drawer-toggle.html` (`sidebar` icon);
+the breakpoints in `assets/scss/common/_custom.scss`.

@@ -20,7 +20,7 @@ team:
   bio_long: |-
     I work with bio-inspired and machine learning algorithms, applying them to materials science, and to other complex systems just for fun.
 
-    - Interests: DFT, MLIPs, nanoparticles and nanoclusters, bio-inspired optimisation.
+    - Interests: DFT, MLIPs, nanoparticles and nanoclusters, bio-inspired optimization.
     - One of my most entertaining papers: [Modeling a Hypothetical Zombie Outbreak Can Save Us from Real-World Monsters](https://link.springer.com/article/10.1007/s00283-019-09893-9).
     - Tutorial notebooks: [in my GitHub repository](https://github.com/jpalastus/Notebooks).
   bio_long_fr: |-
@@ -102,7 +102,7 @@ team:
   bio_short: I am a specialist in materials simulation using high-performance computing.
   bio_short_fr: Je suis spécialiste de la simulation des matériaux par le calcul haute performance.
   bio_long: |-
-    I am a specialist in materials simulation using high-performance computing (HPC). I direct the MEM laboratory (Modelling and Exploration of Materials), whose teams specialise in advanced characterisation and simulation of materials, from the quantum scale up to biology.
+    I am a specialist in materials simulation using high-performance computing (HPC). I direct the MEM laboratory (Modelling and Exploration of Materials), whose teams specialize in advanced characterization and simulation of materials, from the quantum scale up to biology.
 
     - Interests: DFT, HPC, quantum mechanics.
   bio_long_fr: |-
@@ -159,9 +159,9 @@ team:
   project: DIAMOND
   personnel_type: Scientist
   slug: pierre-antoine-bouttier
-  bio_short: I am a research engineer specialised in software engineering and applied mathematics.
+  bio_short: I am a research engineer specialized in software engineering and applied mathematics.
   bio_short_fr: Je suis ingénieur de recherche, spécialisé en génie logiciel et en mathématiques appliquées.
-  bio_long: I am a research engineer specialised in software engineering and applied mathematics, and currently the deputy director of [GRICAD](https://gricad.univ-grenoble-alpes.fr/).
+  bio_long: I am a research engineer specialized in software engineering and applied mathematics, and currently the deputy director of [GRICAD](https://gricad.univ-grenoble-alpes.fr/).
   bio_long_fr: Je suis ingénieur de recherche, spécialisé en génie logiciel et en mathématiques appliquées, et actuellement directeur adjoint de [GRICAD](https://gricad.univ-grenoble-alpes.fr/).
   photo: /images/team/NA.png
   links:
@@ -370,9 +370,9 @@ team:
   personnel_type: Scientist
   slug: cinthya-herrera
   photo: /images/team/ch.png
-  bio_short: I am a research engineer working on standardising databases and workflows.
+  bio_short: I am a research engineer working on standardizing databases and workflows.
   bio_short_fr: Je suis ingénieure de recherche et je travaille sur la standardisation des bases de données et des workflows.
-  bio_long: I am a research engineer working on standardising databases and workflows. I use ontologies to make data and tools speak the same language.
+  bio_long: I am a research engineer working on standardizing databases and workflows. I use ontologies to make data and tools speak the same language.
   bio_long_fr: Je suis ingénieure de recherche et je travaille sur la standardisation des bases de données et des workflows. J’utilise des ontologies pour que les données et les outils parlent le même langage.
   links:
     - label: LinkedIn
@@ -463,9 +463,9 @@ team:
   personnel_type: Scientist
   slug: kaitammar
   photo: /images/team/kai.jpg
-  bio_short: I work on the professionalisation of research codes in materials science.
+  bio_short: I work on the professionalization of research codes in materials science.
   bio_short_fr: Je travaille sur la professionnalisation de codes de recherche en science des matériaux.
-  bio_long: I work on the professionalisation of research codes in materials science, from containerising parallel HPC codes with Apptainer and Guix to porting them to clusters and building them with CMake.
+  bio_long: I work on the professionalization of research codes in materials science, from containerizing parallel HPC codes with Apptainer and Guix to porting them to clusters and building them with CMake.
   bio_long_fr: Je travaille sur la professionnalisation de codes de recherche en science des matériaux, de la conteneurisation de codes parallèles HPC avec Apptainer et Guix à leur portage sur des clusters et leur compilation avec CMake.
   links:
     - label: LinkedIn
@@ -482,7 +482,7 @@ team:
   personnel_type: Scientist
   slug: yaidel
   photo: /images/team/NA.png
-  bio_short: I am a research engineer working on the professionalisation of scientific software, making codes cleaner, more robust and easier to deploy through containerisation.
+  bio_short: I am a research engineer working on the professionalization of scientific software, making codes cleaner, more robust and easier to deploy through containerization.
   bio_short_fr: Je suis ingénieur de recherche et je travaille sur la professionnalisation des logiciels scientifiques, pour rendre les codes plus propres, plus robustes et plus faciles à déployer grâce à la conteneurisation.
   github: yaideltg
 
@@ -502,7 +502,7 @@ team:
     I am a research engineer working on machine learning methods for scientific applications, with a focus on LIBS (Laser-Induced Breakdown Spectroscopy) data within the DIAMOND project.
 
     - Interests: machine learning for science, LIBS spectroscopy, scientific computing.
-    - Background: computer engineering, specialised in AI and data analytics.
+    - Background: computer engineering, specialized in AI and data analytics.
     - Tools: Python, PyTorch, scientific computing.
   bio_long_fr: |-
     Je suis ingénieur de recherche et je travaille sur des méthodes d’apprentissage automatique appliquées aux sciences, en particulier aux données LIBS (spectroscopie sur plasma induit par laser) dans le cadre du projet DIAMOND.

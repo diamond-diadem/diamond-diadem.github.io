@@ -13,7 +13,7 @@ Vous trouverez dans cette rubrique un ensemble de codes au service de vos recher
 
 ## Quels codes ?
 
-Diamond vous met à disposition une trentaine de codes de modélisation et de visualisation, allant de l’échelle électronique à macroscopique. Ces codes ont été choisi en prenant avis d'une  communauté de chercheurs s'intéressant aux matériaux et à l'IA (GDR IAMAT), et a vocation à être complété pour répondre au mieux à vos besoins.  Celui dont vous avez besoin n'y est pas, [dites-le-nous]({{% ref "/contact" %}}) et nous étudierons son ajout.
+DIAMOND vous met à disposition une trentaine de codes de modélisation et de visualisation, allant de l’échelle électronique à macroscopique. Ces codes ont été choisi en prenant avis d'une  communauté de chercheurs s'intéressant aux matériaux et à l'IA (GDR IAMAT), et a vocation à être complété pour répondre au mieux à vos besoins.  Celui dont vous avez besoin n'y est pas, [dites-le-nous]({{% ref "/contact" %}}) et nous étudierons son ajout.
 
 ## Sous quelle forme sont fournis les codes ?
 

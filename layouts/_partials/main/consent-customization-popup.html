@@ -1,6 +1,8 @@
 {{- /*
   Dialog opened from the cookie banner to allow each service on its own.
-  Each service is a switch with its purpose under its name.
+  Each service is a switch with its purpose under its name. The switches
+  start off: under the GDPR a pre-ticked box is not consent, and the
+  dialog only opens from the banner, before any choice was recorded.
 */ -}}
 <div class="cookie-consent consent-overlay popup-customization-overlay" hidden>
   <div class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="cookie-preferences-title" aria-describedby="cookie-preferences-text">
@@ -10,7 +12,7 @@
       <ul class="consent-options" role="list">
         {{- range slice "analytics" "youtube" }}
         <li class="consent-option form-check form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" name="{{ . }}Consent" id="consent-{{ . }}" aria-describedby="consent-{{ . }}-text" checked>
+          <input class="form-check-input" type="checkbox" role="switch" name="{{ . }}Consent" id="consent-{{ . }}" aria-describedby="consent-{{ . }}-text">
           <label class="form-check-label" for="consent-{{ . }}">{{ i18n (printf "consent_%s_label" .) }}</label>
           <span class="consent-option__text" id="consent-{{ . }}-text">{{ i18n (printf "consent_%s_text" .) }}</span>
         </li>

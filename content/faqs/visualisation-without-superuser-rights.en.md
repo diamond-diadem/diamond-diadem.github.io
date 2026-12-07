@@ -1,10 +1,10 @@
 ---
-title: How to run a visualisation container without superuser rights?
+title: How to run a visualization container without superuser rights?
 weight: 60
 ---
 
 If you do not have superuser rights on your machine, you may have problems
-authorising graphical feedback from visualisation containers. To solve this
+authorizing graphical feedback from visualization containers. To solve this
 problem, use the `xhost` command, which adds a hostname to the list of
 machines allowed to connect to X:
 

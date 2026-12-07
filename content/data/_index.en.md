@@ -1,5 +1,6 @@
 ---
-title: Database
+title: Data platform
+linkTitle: Data
 description: "Architecture of the DIAMOND data platform, data injection and consultation, and how to create a database tailored to your DIADEM project."
 ---
 

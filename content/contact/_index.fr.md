@@ -6,7 +6,10 @@ seo:
 ---
 
 Une question sur un code, une image de conteneur, la documentation ou les
-données matériaux ? Envoyez-nous un message et l’équipe DIAMOND vous répondra.
+données matériaux ? Envoyez-nous un message et l’équipe DIAMOND vous répondra
+sous quelques jours ouvrés. L’accompagnement direct est réservé aux membres du
+PEPR DIADEM ; les codes, workflows, notebooks et la documentation sont ouverts
+à tous.
 
 Vous préférez vous adresser directement à quelqu’un ? Notre
 [page Équipe]({{% ref "/team" %}}) présente chaque membre du projet, son rôle

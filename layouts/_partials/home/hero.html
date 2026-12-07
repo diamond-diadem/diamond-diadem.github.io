@@ -1,8 +1,8 @@
 {{- /*
-  Home page opening: what DIAMOND does, next to the DIAMOND logo, followed
-  by links down to the home sections presenting its four services. The
-  section draws the header band down behind itself, so the header and the
-  hero read as one.
+  Home page opening: what DIAMOND does and for whom, next to the DIAMOND
+  logo, followed by links down to the home sections presenting its four
+  services. The section draws the header band down behind itself, so the
+  header and the hero read as one.
 
   @param {page} . The home page; texts come from its "hero" front matter.
 */ -}}
@@ -14,6 +14,7 @@
       <h1 class="home-hero__title" id="home-hero-title">{{ .title | markdownify }}</h1>
       {{ with .text }}<p class="home-hero__text">{{ . | markdownify }}</p>{{ end }}
       {{ partial "home/actions.html" .actions }}
+      {{ with .audience }}<p class="home-hero__audience">{{ . | markdownify }}</p>{{ end }}
     </div>
     {{ with .image }}
     <figure class="home-hero__figure">

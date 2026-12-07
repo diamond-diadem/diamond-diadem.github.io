@@ -1,9 +1,9 @@
 ---
-title: How to run a visualisation container on HPC frontends?
+title: How to run a visualization container on HPC frontends?
 weight: 70
 ---
 
-You can start a visualisation container (Ovito, for example) on the HPC
+You can start a visualization container (Ovito, for example) on the HPC
 frontends. To do this, first connect to the frontends with `X11 forwarding`:
 
 ```bash

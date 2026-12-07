@@ -262,6 +262,21 @@ u {
     margin-left: 0.5rem;
 }
 
+// On narrow phones the bar cannot hold the brand, search, both drawer
+// toggles and the languages on one row; the languages give way, since the
+// main menu drawer repeats them. Without :has() the bar wraps instead.
+@media (max-width: 359.98px) {
+    .switch-language-mobile {
+        display: none;
+    }
+}
+
+@media (max-width: 419.98px) {
+    .site-header:has(#offcanvasNavSection) .switch-language-mobile {
+        display: none;
+    }
+}
+
 th,
 tr {
     border-bottom: solid rgba(150, 150, 150, 1) 1px;

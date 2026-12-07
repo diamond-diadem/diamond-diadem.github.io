@@ -518,6 +518,17 @@ h1.home-hero__title {
     }
 }
 
+// Fine print under the buttons: it answers "is this for me?" without
+// competing with them
+.home-hero__audience {
+    max-width: 40rem;
+    margin: 1.25rem 0 0;
+    font-family: $font-family-ui;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--home-muted);
+}
+
 // The logo sits beside the text once the layout has a second column to give
 // it; below that, a lower row would only repeat the diamond mark already in
 // the header, so it disappears rather than falling into its own row.

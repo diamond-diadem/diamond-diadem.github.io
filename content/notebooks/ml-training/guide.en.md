@@ -3,7 +3,7 @@ title: "Getting started with the ML notebooks for materials science"
 linkTitle: Guide
 weight: 2
 toc: true
-description: "Step-by-step guide to the DIAMOND educational notebooks applying ML to materials data, from data quality to prediction and Bayesian optimisation."
+description: "Step-by-step guide to the DIAMOND educational notebooks applying ML to materials data, from data quality to prediction and Bayesian optimization."
 ---
 
 {{< link-card title="GitLab: ML Training" description="Access the notebooks and instructions" href="https://gricad-gitlab.univ-grenoble-alpes.fr/diamond/jupyter/training-diamond-ag-2026" target="_blank" icon="tabler-icons/outline/brand-gitlab" >}}
@@ -14,16 +14,16 @@ These notebooks are training material (version 1.0). They illustrate a practical
 
 Most notebooks include the explanations and instructions needed to understand and run the proposed workflow. You can follow them as a complete learning path, or open a specific notebook directly when you are interested in a particular step or method.
 
-The overall workflow is illustrated below. The first steps focus on data quality and understanding; the later branches introduce prediction, model reuse, causal discovery and Bayesian optimisation. Blue boxes are the steps of the workflow and yellow boxes are the applications. The diagram also shows an optional data augmentation step, which is not covered in this guide.
+The overall workflow is illustrated below. The first steps focus on data quality and understanding; the later branches introduce prediction, model reuse, causal discovery and Bayesian optimization. Blue boxes are the steps of the workflow and yellow boxes are the applications. The diagram also shows an optional data augmentation step, which is not covered in this guide.
 
-![Overall workflow of the materials ML notebooks, from the dataset to profiling, preprocessing, and then analysis, prediction, causal discovery and Bayesian optimisation](workflow-overview-light.png)
+![Overall workflow of the materials ML notebooks, from the dataset to profiling, preprocessing, and then analysis, prediction, causal discovery and Bayesian optimization](workflow-overview-light.png)
 
 ## A possible learning path
 
 1. **Profile** the data to understand its characteristics and identify possible quality issues.
 2. **Preprocess** the data by identifying missing values, duplicates and outliers, then export a processed dataset.
 3. **Analyse** the structure of the data, or **predict** a material property with a model.
-4. **Go further** with the CdSe nanocrystal case: model exploration, causal discovery and optimisation of experiments.
+4. **Go further** with the CdSe nanocrystal case: model exploration, causal discovery and optimization of experiments.
 
 The notebooks can be followed in this order, but they are also designed to be useful independently. You can jump directly to the notebook that matches the question you want to investigate. The index notebook (`notebooks/index.ipynb`) links to the main notebooks.
 
@@ -138,7 +138,7 @@ Steps:
 5. Run a grid search and compare with the default model.
 6. Export the model.
 
-**Example.** Compare the metrics of the default model and the optimised model to judge whether the grid search brings a noticeable gain on your dataset.
+**Example.** Compare the metrics of the default model and the optimized model to judge whether the grid search brings a noticeable gain on your dataset.
 
 {{< callout context="caution" title="Platform limitation" icon="tabler-icons/outline/alert-triangle" >}}
 
@@ -185,7 +185,7 @@ Loads pre-trained models and offers an interface to explore their predictions.
 
 Steps:
 
-1. Load the data and the two models (random forest, Gaussian process with its normalisations).
+1. Load the data and the two models (random forest, Gaussian process with its normalizations).
 2. Choose the model in the menu.
 3. Set the six synthesis parameters with the sliders or the numeric boxes.
 4. Read the predicted peak, width and intensity, as well as the spectrum reconstructed as a Gaussian curve.
@@ -225,11 +225,11 @@ A graph obtained from observational data is a hypothesis to be checked against d
 
 [View in the repository](https://gricad-gitlab.univ-grenoble-alpes.fr/diamond/jupyter/training-diamond-ag-2026)
 
-### Optimise experiments with Bayesian optimisation
+### Optimize experiments with Bayesian optimization
 
 Notebook: `Bayesian_Optimization_interactive_short.ipynb`
 
-Illustrates the principle of Bayesian optimisation: a Gaussian process proposes the next conditions to test and updates itself with the measurements. It lends itself to teaching as well as to experimentation.
+Illustrates the principle of Bayesian optimization: a Gaussian process proposes the next conditions to test and updates itself with the measurements. It lends itself to teaching as well as to experimentation.
 
 {{< video-file src="/videos/Tuto_IA_Bayesian_Optimization_in_MS_V2.mp4" >}}
 
@@ -240,7 +240,7 @@ Steps:
 1. Choose a CSV file, then select the input variables and the target.
 2. Set, with the sliders, the bounds of each variable: the proposals stay within them.
 3. Train the Gaussian process and examine its predictions with the ±1σ uncertainty band.
-4. Choose the objective (maximise, minimise or reach a value) and adjust the trade-off between exploration and exploitation.
+4. Choose the objective (maximize, minimize or reach a value) and adjust the trade-off between exploration and exploitation.
 5. Request a point, enter the measurement obtained, validate, then repeat.
 6. Follow the history and the convergence curve.
 
@@ -250,6 +250,6 @@ Steps:
 
 Notebook: `Learn_Models_RF_GP.ipynb`
 
-_Explore the learned model_ uses models that have already been trained. If you want to understand how they are built, or rebuild them, this notebook trains a multi-output random forest and a Gaussian process with a Matérn kernel on the CdSe data, then saves the models with their normalisations. It is not required to follow the rest.
+_Explore the learned model_ uses models that have already been trained. If you want to understand how they are built, or rebuild them, this notebook trains a multi-output random forest and a Gaussian process with a Matérn kernel on the CdSe data, then saves the models with their normalizations. It is not required to follow the rest.
 
 [View in the repository](https://gricad-gitlab.univ-grenoble-alpes.fr/diamond/jupyter/training-diamond-ag-2026)

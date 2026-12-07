@@ -3,7 +3,7 @@ title: ParaView
 linkTitle: ParaView
 weight: 2
 description: "ParaView is an open-source high-performance scientific visualization software for simulation data, available as an Apptainer container on DIAMOND."
-tagline: "Large-scale scientific visualisation"
+tagline: "Large-scale scientific visualization"
 scale: macroscopic
 website: "https://www.paraview.org/"
 ---

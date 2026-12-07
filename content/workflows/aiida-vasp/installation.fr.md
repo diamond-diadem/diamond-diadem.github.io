@@ -1,5 +1,5 @@
 ---
-title: "Installation des workflows Diamond AIIDA-VASP"
+title: "Installation des workflows DIAMOND AIIDA-VASP"
 linkTitle: "Installation"
 toc: true
 description: "Installer, configurer et tester les workflows WF1 et WF2 avec AiiDA, VASP et OVITO, puis lancer les premiers exemples."

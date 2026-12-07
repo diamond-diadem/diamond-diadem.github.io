@@ -126,7 +126,7 @@ There are already default values to help you choose your own environment variabl
 bash /tmp/config_env.sh
 ```
 
-This allows you to fully configure your AiiDA environment by customising the default configuration files supplied with the image. This makes it easier to install code, compute machines or set up an ssh connection.
+This allows you to fully configure your AiiDA environment by customizing the default configuration files supplied with the image. This makes it easier to install code, compute machines or set up an ssh connection.
 
 ### Set-up a transparent SSH connection to Gricad clusters
 

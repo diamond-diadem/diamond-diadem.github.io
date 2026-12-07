@@ -23,13 +23,17 @@ hero:
       page: /contact
     - label: Read the docs
       page: /documentation
+  # Who may use what, so that no visitor has to write in to find out
+  audience: >-
+    Codes, workflows, notebooks and documentation are open to everyone.
+    Direct support and the data platform are reserved for PEPR DIADEM members.
   image:
     alt: >-
       DIAMOND logo: a diamond linking accelerated design, databases and AI,
       and codes and workflows
   services:
     - icon: tabler-icons/outline/box
-      title: Containerised codes
+      title: Containerized codes
       text: Ready-to-run images of the codes you use.
       section: codes
     - icon: tabler-icons/outline/route
@@ -37,16 +41,16 @@ hero:
       text: Automated, traceable simulation pipelines.
       section: workflows
     - icon: tabler-icons/outline/notebook
-      title: Notebooks
+      title: ML notebooks
       text: Machine learning applied to materials data.
       section: notebooks
     - icon: tabler-icons/outline/database
-      title: Databases
+      title: Data
       text: Store, link and share your material data.
       section: data
 
 codes:
-  eyebrow: Containerised codes
+  eyebrow: Containerized codes
   title: Containerized, ready-to-use, and reproducible software
   text: >-
     Software covering numerical simulations from the atomic to the macroscopic scale,
@@ -151,7 +155,7 @@ notebooks:
     datasets, and pipelines developed within PEPR DIADEM, published with
     their article and their data.
   points:
-    - A complete path, from data quality to Bayesian optimisation
+    - A complete path, from data quality to Bayesian optimization
     - Notebooks that run as they are and adapt to your data
     - Pipelines reusable on your own measurements
   featured:
@@ -238,7 +242,7 @@ faq:
 contact:
   title: Let us handle the technical side of your research
   text: >-
-    Need a code containerised, a workflow automated or a hand getting started?
+    Need a code containerized, a workflow automated or a hand getting started?
     Our engineers answer every request from PEPR DIADEM members.
   actions:
     - label: Contact the team

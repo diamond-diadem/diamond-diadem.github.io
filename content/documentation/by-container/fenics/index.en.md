@@ -135,7 +135,7 @@ The following command runs the simulation with the simplified set of boundary co
 apptainer exec fenics.sif python3 demo_poisson_1.py
 ```
 
-This creates a `out_poisson/poisson.xdmf` output file that can be opened using Paraview. To interact with this output file using the [Paraview container]({{% ref "/codes/visualisation/paraview/" %}}) hosted by the Diamond project:
+This creates a `out_poisson/poisson.xdmf` output file that can be opened using Paraview. To interact with this output file using the [Paraview container]({{% ref "/codes/visualisation/paraview/" %}}) hosted by the DIAMOND project:
 
 ```shell
 apptainer run paraview.sif out_poisson/poisson.xdmf

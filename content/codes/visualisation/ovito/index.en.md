@@ -3,7 +3,7 @@ title: Ovito
 linkTitle: Ovito
 weight: 1
 description: "OVITO is a visualization and analysis software for atomistic simulation data, available as an Apptainer container on the DIAMOND platform."
-tagline: "Visualise and analyse atomistic data"
+tagline: "Visualize and analyse atomistic data"
 scale: atomic
 website: "https://www.ovito.org/"
 ---

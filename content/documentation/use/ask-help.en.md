@@ -71,7 +71,7 @@ Next, we ask you to describe your request in as much detail as possible:
 
 ### Request a new code/workflow
 
-You can also make a containerisation or packaging request for code/workflow. You will need to select the `code_container_request` template in the "Description" section.
+You can also make a containerization or packaging request for code/workflow. You will need to select the `code_container_request` template in the "Description" section.
 
 Next, we ask you to describe your request in as much detail as possible:
 

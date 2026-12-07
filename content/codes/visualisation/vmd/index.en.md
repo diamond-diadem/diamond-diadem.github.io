@@ -3,7 +3,7 @@ title: VMD
 linkTitle: VMD
 weight: 4
 description: "VMD is a molecular dynamics visualization and analysis software for biological and materials systems, available as a container on DIAMOND."
-tagline: "Molecular visualisation and analysis"
+tagline: "Molecular visualization and analysis"
 scale: atomic
 website: "https://www.ks.uiuc.edu/Research/vmd/"
 ---

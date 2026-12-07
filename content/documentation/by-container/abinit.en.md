@@ -105,7 +105,7 @@ The image's default command is `abinit`; setting `--entrypoint ""` allows runnin
 
 ### Running a sequential computation
 
-The input file `input.abi` allows us to get the pseudo total energy, the bond length, the charge density and the atomisation energy of the $H_2$ molecule following the [official documentation tutorial](https://docs.abinit.org/tutorial/base1/). Once the input files have been extracted, Abinit can be run on a single core as follows:
+The input file `input.abi` allows us to get the pseudo total energy, the bond length, the charge density and the atomization energy of the $H_2$ molecule following the [official documentation tutorial](https://docs.abinit.org/tutorial/base1/). Once the input files have been extracted, Abinit can be run on a single core as follows:
 
 {{< tabs "abinit-sequential" >}}
 {{< tab "Apptainer" >}}

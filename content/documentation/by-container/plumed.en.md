@@ -61,7 +61,7 @@ This can be done with the following command if VMD is installed locally:
 vmd 5-HT1B.pdb 5-HT1B.xtc 
 ```
 
-Alternatively, the [VMD container]({{% ref "/codes/visualisation/vmd" %}}) provided by the Diamond website can be used as follows:
+Alternatively, the [VMD container]({{% ref "/codes/visualisation/vmd" %}}) provided by the DIAMOND website can be used as follows:
 
 ```shell
 apptainer exec vmd.sif vmd 5-HT1B.pdb 5-HT1B.xtc 

@@ -12,9 +12,9 @@ Ce tutoriel explicite les principales commandes permettant d'interagir avec les 
 
 {{< /callout >}}
 
-## Accéder aux paquets Diamond
+## Accéder aux paquets DIAMOND
 
-Il existe deux façons d’accéder aux paquets Guix de Diamond.
+Il existe deux façons d’accéder aux paquets Guix de DIAMOND.
 
 ### Méthode 1 : utiliser la configuration stable du canal
 
@@ -27,15 +27,15 @@ guix time-machine -C channels-stable.scm -- <commande>
 ```
 
 Cela garantit que les bonnes versions de toutes les dépendances sont utilisées.
-Par exemple, après avoir cloné le dépôt, vous pouvez reconstruire l’un des conteneurs Diamond avec :
+Par exemple, après avoir cloné le dépôt, vous pouvez reconstruire l’un des conteneurs DIAMOND avec :
 
 ```bash
 guix time-machine -C channels-stable.scm -- pack -f squashfs -S /bin=bin -S /share=share -m src/manifests/<image>.manifest
 ```
 
-### Méthode 2 : ajouter le canal Guix de Diamond à la configuration de Guix.
+### Méthode 2 : ajouter le canal Guix de DIAMOND à la configuration de Guix.
 
-Vous pouvez également ajouter le canal Guix de Diamond à votre configuration locale Guix. Les paquets Diamond seront alors disponibles aux côtés des paquets GNU Guix standards, sans avoir besoin d’utiliser `guix time-machine`.
+Vous pouvez également ajouter le canal Guix de DIAMOND à votre configuration locale Guix. Les paquets DIAMOND seront alors disponibles aux côtés des paquets GNU Guix standards, sans avoir besoin d’utiliser `guix time-machine`.
 
 Pour ceci, créez le fichier `~/.config/guix/channels.scm` et ajoutez-y le contenu suivant :
 
@@ -53,7 +53,7 @@ Puis mettez à jour votre liste de paquets :
 guix pull
 ```
 
-Cette commande met à jour à la fois les paquets GNU Guix standards et les paquets Diamond.
+Cette commande met à jour à la fois les paquets GNU Guix standards et les paquets DIAMOND.
 
 **Attention**
 
@@ -63,7 +63,7 @@ Cette commande met à jour à la fois les paquets GNU Guix standards et les paqu
 > . "$GUIX_PROFILE/etc/profile"
 > ```
 
-Vous pouvez vérifier que les paquets Diamond sont disponibles avec :
+Vous pouvez vérifier que les paquets DIAMOND sont disponibles avec :
 
 ```bash
 guix search quantum-espresso
@@ -98,7 +98,7 @@ Cette commande démarre un environnement propre contenant tous les paquets list�
 
 ### Utilisation de `guix time-machine`
 
-Certaines applications nécessitent des versions spécifiques de leurs dépendances. Si vous avez mis à jour vos paquets avec `guix pull` vous pouvez disposer de versions plus récentes qui ne sont pas compatibles avec le code que vous souhaitez utiliser. La commande `guix time-machine` permet d’utiliser une ancienne collection de paquets Guix en restaurant l’état précédent des canaux. Diamond fournit le fichier `channels-stable.scm` dans le dépôt [apptainer-singularity-projects](https://gricad-gitlab.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects). Ce fichier fixe des versions compatibles de toutes les dépendances nécessaires. Il permet ainsi d’utiliser les paquets Diamond de manière fiable.
+Certaines applications nécessitent des versions spécifiques de leurs dépendances. Si vous avez mis à jour vos paquets avec `guix pull` vous pouvez disposer de versions plus récentes qui ne sont pas compatibles avec le code que vous souhaitez utiliser. La commande `guix time-machine` permet d’utiliser une ancienne collection de paquets Guix en restaurant l’état précédent des canaux. DIAMOND fournit le fichier `channels-stable.scm` dans le dépôt [apptainer-singularity-projects](https://gricad-gitlab.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects). Ce fichier fixe des versions compatibles de toutes les dépendances nécessaires. Il permet ainsi d’utiliser les paquets DIAMOND de manière fiable.
 
 Par exemple, pour créer un environnement contenant `quantum-espresso` et OpenMPI :
 

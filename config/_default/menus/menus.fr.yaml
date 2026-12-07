@@ -21,14 +21,14 @@ main:
   - name: Données
     pageRef: /data
     parent: services-fr
-    weight: 13
+    weight: 14
     params:
       icon: tabler-icons/outline/database
       description: Stocker, relier et partager vos données matériaux.
   - name: Notebooks ML
     pageRef: /notebooks
     parent: services-fr
-    weight: 14
+    weight: 13
     params:
       icon: tabler-icons/outline/notebook
       description: L'apprentissage automatique appliqué aux données matériaux.
@@ -61,29 +61,29 @@ footer:
     pageRef: /about/onto-viewer
     weight: 13
     parent: footer-about-fr
-  - name: Produits
-    identifier: footer-products-fr
+  - name: Services
+    identifier: footer-services-fr
     weight: 20
   - name: Codes
     pageRef: /codes
     weight: 21
-    parent: footer-products-fr
+    parent: footer-services-fr
   - name: Workflows
     pageRef: /workflows
     weight: 22
-    parent: footer-products-fr
+    parent: footer-services-fr
   - name: Données
     pageRef: /data
-    weight: 23
-    parent: footer-products-fr
+    weight: 24
+    parent: footer-services-fr
   - name: Notebooks ML
     pageRef: /notebooks
-    weight: 24
-    parent: footer-products-fr
+    weight: 23
+    parent: footer-services-fr
   - name: Documentation
     pageRef: /documentation
     weight: 25
-    parent: footer-products-fr
+    parent: footer-services-fr
   - name: Contact
     identifier: footer-contact-fr
     weight: 30

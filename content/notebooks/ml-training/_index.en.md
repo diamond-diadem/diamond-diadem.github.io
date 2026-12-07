@@ -1,7 +1,7 @@
 ---
 title: "ML training notebooks"
 weight: 1
-summary: "A step-by-step path applying ML methods to materials data, from data quality to Bayesian optimisation"
+summary: "A step-by-step path applying ML methods to materials data, from data quality to Bayesian optimization"
 description: "Tutorial to discover some use of ML for material science, using a complete pipeline from raw data to model inference."
 tablerIcon: tabler-icons/outline/notebook
 aliases:

@@ -14,7 +14,7 @@ aliases:
 
 ### Sorbonne Center for Artificial Intelligence SCAI, Espace Forum, 4 Pl. Jussieu, 75005 Paris
 
-## Organisers
+## Organizers
 
 Marianne CLAUSEL and Noël JAKSE
 

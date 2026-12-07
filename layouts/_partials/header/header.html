@@ -33,22 +33,16 @@
       {{ end }}
     {{ end -}}  */}}
 
-    {{/*  <!-- FlexSearch mobile -->
+    <!-- Search (small screens): in the bar, one tap away, where Doks puts it -->
     {{ partial "main/showFlexSearch" . }}
-    {{ $showFlexSearch := .Scratch.Get "showFlexSearch" -}}
-    {{ if $showFlexSearch -}}
-    <button type="button" id="searchToggleMobile" class="btn btn-link nav-link mx-2 d-lg-none" aria-label="Search website">
-      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-        <circle cx="10" cy="10" r="7"></circle>
-        <line x1="21" y1="21" x2="15" y2="15"></line>
-      </svg>
-    </button>
-    {{ end -}}  */}}
+    {{ if .Scratch.Get "showFlexSearch" -}}
+      {{/* Drawn like the drawer toggles beside it: same size, same hover */}}
+      {{ partial "header/search-toggle.html" (dict "id" "searchToggleBar" "class" "drawer-toggle d-lg-none requires-js") }}
+    {{ end -}}
 
     <!-- Section navigation (small screens): a drawer sliding from the left -->
     {{ if partial "main/has-section-sidebar.html" . -}}
-    {{ partial "header/drawer-toggle.html" (dict "target" "offcanvasNavSection" "label" (i18n "section_menu_open") "icon" "dots" "class" "d-lg-none") }}
+    {{ partial "header/drawer-toggle.html" (dict "target" "offcanvasNavSection" "label" (i18n "section_menu_open") "icon" "sidebar" "class" "d-lg-none") }}
     <div class="drawer drawer-start d-lg-none" tabindex="-1" id="offcanvasNavSection">
       {{ if site.Params.doks.headerBar -}}
         <div class="header-bar"></div>

@@ -61,7 +61,7 @@ Si VMD est installé localement, la commande suivante permet de visualiser la tr
 vmd 5-HT1B.pdb 5-HT1B.xtc 
 ```
 
-Si VMD n'est pas installé, le [conteneur VMD](/codes/visualisation/vmd) fourni par le site internet de Diamond peut être utilisé de le manière suivante :
+Si VMD n'est pas installé, le [conteneur VMD](/codes/visualisation/vmd) fourni par le site internet de DIAMOND peut être utilisé de le manière suivante :
 
 ```shell
 apptainer exec vmd.sif vmd 5-HT1B.pdb 5-HT1B.xtc 

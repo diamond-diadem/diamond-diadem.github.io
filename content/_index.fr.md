@@ -24,6 +24,11 @@ hero:
       page: /contact
     - label: Documentation
       page: /documentation
+  # Who may use what, so that no visitor has to write in to find out
+  audience: >-
+    Codes, workflows, notebooks et documentation sont ouverts à tous.
+    L'accompagnement direct et la plateforme de données sont réservés aux
+    membres du PEPR DIADEM.
   image:
     alt: >-
       Logo de DIAMOND : un diamant reliant design accéléré, bases de
@@ -38,11 +43,11 @@ hero:
       text: Des chaînes de simulation automatisées et traçables.
       section: workflows
     - icon: tabler-icons/outline/notebook
-      title: Notebooks
+      title: Notebooks ML
       text: L'apprentissage automatique appliqué aux données sur les matériaux.
       section: notebooks
     - icon: tabler-icons/outline/database
-      title: Databases
+      title: Données
       text: Stockez, associez et partagez vos données techniques.
       section: data
 

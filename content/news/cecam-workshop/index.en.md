@@ -14,7 +14,7 @@ toc: false
 
 [CECAM web page for the event](https://www.cecam.org/workshop-details/machine-learning-interatomic-potentials-and-accessible-databases-1313)
 
-### Organisers
+### Organizers
 
 - **Magali BENOIT** (CEMES, CNRS, Toulouse)
 - **Arthur FRANCE-LANORD** (CNRS)
