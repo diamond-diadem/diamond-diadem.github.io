@@ -48,297 +48,350 @@
     @extend .d-block;
 }
 
-/* Styles de la boîte de dialogue */
-.popup-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 2000;
-    overflow: hidden; /* Empêche tout débordement */
-}
+// ---------------------------------------------------------------------------
+// Cookie consent: a banner card on the first visit, and dialogs to choose
+// service by service or to allow a video. They take the home page's raised
+// cards, pill buttons and colors (the .cookie-consent tokens in
+// _home.scss), so asking for consent looks like the rest of the site
+// rather than a third-party pop-up.
 
-.popup-dialog {
+$consent-gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+$consent-close-size: 2.75rem; // the minimum comfortable touch target
+
+// Above the header, the back-to-top button and the docs sidebar
+$consent-layer: 2000;
+
+.consent-close {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: $surface-raised;
-    padding: 20px;
-    width: 50%;
-    max-height: 85%; /* Limite la hauteur à 80% de la hauteur de l'écran */
-    overflow-y: auto; /* Permet de défiler verticalement si le contenu dépasse */
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-
-    .close-popup {
-        position: absolute;
-        top: 0px;
-        right: 10px;
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-
-        svg {
-            width: 20px;
-            height: 20px;
-        }
-    }
-}
-
-@include color-mode(dark) {
-    .popup-dialog {
-        background: $surface-raised-dark;
-    }
-}
-
-@include media-breakpoint-down(lg) {
-    .popup-dialog {
-        width: 90%;
-    }
-}
-
-.popup-dialog button {
-    display: inline-block;
-    margin: 0 auto 0 auto;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: $consent-close-size;
+    height: $consent-close-size;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--home-muted);
     cursor: pointer;
+    transition:
+        background-color 0.2s ease-out,
+        color 0.2s ease-out;
+
+    svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--home-accent-soft);
+        color: var(--home-accent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--home-accent);
+        outline-offset: 2px;
+    }
 }
 
-.popup-dialog .accept {
-    @extend .btn;
-    @extend .btn-primary;
-    font-size: 110%;
-}
-
-.popup-dialog .decline {
-    @extend .btn;
-    @extend .btn-secondary;
-    font-size: 110%;
-}
-
+// The banner: a card floating over the bottom left corner, clear of the
+// back-to-top button on the right. Phones give it the whole width.
 .cookie-banner {
-    display: none;
     position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background-color: $body-bg;
-    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
-    z-index: 2000;
-    padding: 20px;
-    box-sizing: border-box;
+    z-index: $consent-layer;
+    inset: auto $consent-gap $consent-gap;
+    max-width: 30rem;
+    max-height: calc(100dvh - 2 * #{$consent-gap});
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem clamp(1.25rem, 1rem + 1vw, 1.75rem) 1.25rem;
+    border: 1px solid var(--home-border);
+    border-top: 3px solid var(--home-accent);
+    border-radius: $home-radius;
+    background-color: var(--home-raised);
+    box-shadow:
+        0 1.5rem 3rem -1rem var(--home-shadow),
+        0 0.25rem 0.75rem -0.25rem var(--home-shadow);
+    color: var(--home-text);
+    font-family: $font-family-ui;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    animation: cookie-banner-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
-    .cookie-banner-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        width: 100%;
-
-        p {
-            flex: 1;
-            margin: 0;
-            font-size: 1.1rem;
-            line-height: 1.5;
-            margin-right: 1rem;
-
-            a {
-                text-decoration: underline;
-
-                &:hover {
-                    text-decoration: none;
-                }
-            }
-        }
-    }
-
-    .cookie-banner-actions {
-        display: flex;
-        align-items: right; // Aligner les boutons à droite
-        gap: 0.5rem; // Petit écart entre les boutons
-
-        button {
-            cursor: pointer;
-
-            &.accept-all {
-                @extend .btn;
-                @extend .btn-primary;
-            }
-
-            &.customize {
-                @extend .btn;
-                @extend .btn-primary;
-            }
-
-            &.decline-all {
-                @extend .btn;
-                @extend .btn-primary;
-            }
-        }
-    }
-
-    .close-banner {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-
-        svg {
-            width: 20px;
-            height: 20px;
-        }
+    @include media-breakpoint-up(sm) {
+        right: auto;
     }
 }
 
-@include color-mode(dark) {
-    .cookie-banner {
-        background-color: $body-bg-dark;
-        box-shadow: 0 -2px 5px rgba(255, 255, 255, 0.3);
+@keyframes cookie-banner-in {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
     }
 }
 
-@include media-breakpoint-down(md) {
-    .cookie-banner-actions {
-        flex-wrap: wrap; /* Permet aux boutons de s'adapter à l'espace disponible */
-        justify-content: center;
-        width: 100%;
-
-        button {
-            flex: 0 1 auto; /* Permet de garder les boutons à taille fixe */
-            width: 40%; /* Taille des boutons */
-            margin: 5px; /* Espacement entre les boutons */
-        }
-    }
-}
-
-.popup-customization-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); // fond semi-transparent
+.cookie-banner__title {
     display: flex;
     align-items: center;
-    justify-content: center;
-    z-index: 10000; // au-dessus de tout
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
+    // Clear of the close button sitting in the corner
+    padding-right: $consent-close-size;
+    color: var(--home-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
 
-    .popup-customization-dialog {
-        background-color: $surface-raised;
-        padding: 2rem;
-        border-radius: 16px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+    .brand-mark {
+        flex-shrink: 0;
+        margin: 0;
+    }
+}
+
+.cookie-banner__text {
+    margin: 0;
+    color: var(--home-text);
+}
+
+// A quiet text toggle rather than the boxed panel Doks draws for details.
+// Doks' rules for details, open or not, and its dark mode ones carry an
+// element and an attribute, hence the banner-scoped selector to undo them.
+.cookie-banner details.cookie-banner__details {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--home-muted);
+    font-size: 0.875rem;
+
+    summary {
+        display: inline-flex;
         width: auto;
-        max-width: 90%;
-        position: relative;
+        margin: 0;
+        padding: 0.25rem 0;
+        border: 0;
+        background: none;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--home-accent);
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
 
-        h2 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            margin-top: 0;
+        // A chevron drawn from two borders, turned down once the details open
+        &::after {
+            content: "";
+            position: static;
+            width: 0.4em;
+            height: 0.4em;
+            border-right: 2px solid currentcolor;
+            border-bottom: 2px solid currentcolor;
+            transform: translateY(-0.1em) rotate(45deg);
+            transition: transform 0.2s ease-out;
         }
 
-        .cookie-option {
-            margin-bottom: 1rem;
-
-            label {
-                text-wrap: wrap; // Permet de garder le texte à l'intérieur de la boîte
-                font-size: 1.1rem;
-                cursor: pointer;
-
-                input[type="checkbox"] {
-                    margin-right: 0.5rem;
-                    transform: scale(1.2);
-                }
-            }
+        &::-webkit-details-marker {
+            display: none;
         }
 
-        .cookie-customization-actions {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-
-            button {
-                padding: 0.8rem 1.5rem;
-                border: none;
-                border-radius: 8px;
-                font-size: 1rem;
-                cursor: pointer;
-                transition: background-color 0.2s ease;
-
-                &.validate-preferences {
-                    @extend .btn;
-                    @extend .btn-primary;
-                }
-
-                &.cancel-preferences {
-                    @extend .btn;
-                    @extend .btn-secondary;
-                }
-            }
+        &:focus-visible {
+            border-radius: 2px;
+            outline: 2px solid var(--home-accent);
+            outline-offset: 2px;
         }
+    }
 
-        .close-popup-customization {
-            position: absolute;
-            top: 0px;
-            right: 10px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0;
+    &[open] {
+        padding: 0;
+    }
 
-            svg {
-                width: 20px;
-                height: 20px;
-            }
-        }
+    &[open] > summary {
+        margin-bottom: 0;
+        border: 0;
+    }
+
+    &[open] summary::after {
+        transform: translateY(0.1em) rotate(-135deg);
+    }
+
+    p {
+        margin: 0.5rem 0 0;
+        padding-left: 0.75rem;
+        border-left: 2px solid var(--home-border);
+    }
+
+    a {
+        color: var(--home-accent);
     }
 }
 
+// Accept and decline side by side and equally sized; customizing, a lesser
+// path, comes as a text button. Narrow cards stack all three.
+.cookie-banner__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.cookie-banner__customize {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--home-muted);
+    font-family: $font-family-ui;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--home-border-strong);
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--home-accent);
+        text-decoration-color: currentcolor;
+    }
+
+    &:focus-visible {
+        border-radius: 999px;
+        outline: 2px solid var(--home-accent);
+        outline-offset: 2px;
+    }
+}
+
+// Dialogs: a raised card centered over a veil of the page
+.consent-overlay {
+    position: fixed;
+    z-index: $consent-layer + 1;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: $consent-gap;
+    overflow-y: auto;
+    background-color: rgba($black, 0.55);
+    animation: consent-fade-in 0.25s ease-out both;
+
+    @supports (backdrop-filter: blur(1px)) {
+        background-color: rgba($black, 0.4);
+        backdrop-filter: blur(3px);
+    }
+}
+
+@keyframes consent-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.consent-dialog {
+    position: relative;
+    width: min(100%, 32rem);
+    padding: 2rem clamp(1.25rem, 0.75rem + 2vw, 2rem) 1.5rem;
+    border: 1px solid var(--home-border);
+    border-top: 3px solid var(--home-accent);
+    border-radius: $home-radius;
+    background-color: var(--home-raised);
+    box-shadow: 0 2rem 4rem -1.5rem rgba($black, 0.5);
+    color: var(--home-text);
+    font-family: $font-family-ui;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    animation: cookie-banner-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+h2.consent-dialog__title {
+    margin: 0 0 0.5rem;
+    padding-right: $consent-close-size;
+    color: var(--home-text);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.consent-dialog__text {
+    margin: 0;
+    color: var(--home-muted);
+}
+
+.consent-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+
+    .home-button {
+        flex: 1 1 10rem;
+    }
+}
+
+// Each service on its own tinted row: the switch, its name, and its
+// purpose underneath
+.consent-options {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.consent-option.form-switch {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--home-border);
+    border-radius: $home-radius-small;
+    background-color: var(--home-tinted);
+
+    .form-check-input {
+        float: none;
+        width: 2.25em;
+        height: 1.25em;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .form-check-label {
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .form-check-input:checked {
+        border-color: var(--home-accent);
+        background-color: var(--home-accent);
+    }
+}
+
+// The dark mode accent is a light green: the white knob of a switch turned
+// on would barely show on it, so the knob takes the page's dark instead
 @include color-mode(dark) {
-    .popup-customization-dialog {
-        background-color: $surface-raised-dark;
+    .consent-option.form-switch .form-check-input:checked {
+        --bs-form-switch-bg: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$body-bg-dark}'/></svg>"))};
     }
 }
 
-@include media-breakpoint-only(lg) {
-    .cookie-banner-actions {
-        flex-direction: column;
-        align-items: center; /* Centre les boutons */
-        margin: 0 3%;
-
-        button {
-            width: 100%;
-        }
-    }
+.consent-option__text {
+    grid-column: 2;
+    color: var(--home-muted);
+    font-size: 0.875rem;
 }
 
-@include media-breakpoint-down(lg) {
-    .cookie-banner-content {
-        flex-direction: column; /* Aligne le texte et les boutons verticalement */
-        align-items: center; /* Centre le contenu */
-        text-align: center; /* Centre le texte */
+@media (prefers-reduced-motion: reduce) {
+    .cookie-banner,
+    .consent-overlay,
+    .consent-dialog {
+        animation: none;
     }
 
-    .cookie-banner-actions {
-        margin-right: 3%; /* Espace à droite */
-        justify-content: center; /* Centre les boutons */
-
-        button {
-            margin: 5px 0; /* Espace entre les boutons */
-            width: min-content; /* Ajuste la largeur des boutons */
-            text-wrap: nowrap; /* Empêche le texte de se déformer */
-        }
+    .consent-close,
+    .cookie-banner details.cookie-banner__details summary::after {
+        transition: none;
     }
 }

@@ -8,6 +8,8 @@ chapter_previous: Prev
 cookies_consent: Consentement aux cookies
 edit_page: Edit this page on
 get_started: Example Guide
+written_by: Par
+and: et
 last_updated: Dernière mise à jour le
 read_in: Aussi disponible en
 location: à
@@ -141,3 +143,24 @@ opens_in_new_tab: "s'ouvre dans un nouvel onglet"
 contents: Sommaire
 breadcrumb: Fil d'Ariane
 heading_link: Lien vers cette section
+
+# Consentement aux cookies
+consent_title: Votre vie privée, votre choix
+consent_text: Nous souhaitons utiliser des cookies pour mesurer notre audience (Google Analytics) et lire nos tutoriels vidéo (YouTube).
+consent_details: Plus de détails
+consent_details_text: Les vidéos sont servies depuis <em>youtube-nocookie.com</em>, le mode de confidentialité renforcée de YouTube, mais YouTube peut encore déposer certains cookies pendant leur lecture. Si vous refusez, les tutoriels vidéo restent bloqués ; vous pourrez toutefois les autoriser plus tard, depuis n'importe quelle vidéo. Consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Google</a> pour en savoir plus.
+consent_accept_all: Tout accepter
+consent_decline_all: Tout refuser
+consent_customize: Personnaliser
+consent_close: Fermer
+consent_preferences_title: Vos préférences de cookies
+consent_preferences_text: Choisissez les services autorisés à déposer des cookies. Vous pourrez changer d'avis à tout moment depuis une vidéo.
+consent_analytics_label: Mesure d'audience
+consent_analytics_text: Google Analytics, pour compter les visites et savoir quelles pages sont utiles.
+consent_youtube_label: Tutoriels vidéo
+consent_youtube_text: YouTube, pour lire les tutoriels intégrés à nos pages.
+consent_save: Enregistrer mes choix
+consent_video_title: Regarder cette vidéo ?
+consent_video_text: Pour lire cette vidéo, YouTube doit déposer des cookies. Elle est servie depuis <em>youtube-nocookie.com</em>, son mode de confidentialité renforcée.
+consent_accept: Accepter
+consent_decline: Refuser

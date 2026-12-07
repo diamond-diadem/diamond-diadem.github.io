@@ -1,36 +1,15 @@
-{{ if eq $.Site.Language.Label "FR" }}
-<div class="popup-overlay">
-  <div class="popup-dialog">
-      <p>
-            <strong style="font-size: larger;">Consentement aux cookies YouTube.</strong><br>
-          Pour regarder cette vidéo, vous devez accepter les cookies YouTube (hébergement via <em>youtube-nocookie.com</em> : mode de confidentialité renforcée).
-      </p>
-      <button class="accept">Accepter</button>
-      <button class="decline">Refuser</button>
-      <button class="close-popup" aria-label="Fermer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-      </button>
+{{- /*
+  Dialog asking for the YouTube cookies when a visitor tries to play a
+  tutorial video without having allowed them.
+*/ -}}
+<div class="cookie-consent consent-overlay popup-overlay" hidden>
+  <div class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="video-consent-title" aria-describedby="video-consent-text">
+    <h2 class="consent-dialog__title" id="video-consent-title">{{ i18n "consent_video_title" }}</h2>
+    <p class="consent-dialog__text" id="video-consent-text">{{ i18n "consent_video_text" | safeHTML }}</p>
+    <div class="consent-dialog__actions">
+      <button type="button" class="home-button home-button--primary accept">{{ i18n "consent_accept" }}</button>
+      <button type="button" class="home-button home-button--secondary decline">{{ i18n "consent_decline" }}</button>
+    </div>
+    {{ partial "main/consent-close-button.html" "close-popup" }}
   </div>
 </div>
-{{ end }}
-{{ if eq $.Site.Language.Label "EN" }}
-<div class="popup-overlay">
-  <div class="popup-dialog">
-      <p>
-            <strong style="font-size: larger;">YouTube Cookies Consent.</strong><br>
-          To watch this video, you need to accept YouTube cookies (hosted via <em>youtube-nocookie.com</em>: enhanced privacy mode).
-      </p>
-      <button class="accept">Accept</button>
-      <button class="decline">Decline</button>
-      <button class="close-popup" aria-label="Close">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-      </button>
-  </div>
-</div>
-{{ end }}

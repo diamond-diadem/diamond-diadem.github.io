@@ -9,14 +9,14 @@
   @param {string} alt  Text alternative of the logo.
 */ -}}
 {{- $sources := dict
-  "light" "images/diamond/hero-diamond-light.svg"
-  "dark" "images/diamond/hero-diamond-dark.svg"
+  "light" "images/diamond/logo-diamond-light.svg"
+  "dark" "images/diamond/logo-diamond-dark.svg"
 -}}
 {{- $path := index $sources .mode -}}
 {{- with resources.Get $path -}}
   <img class="home-hero__image home-hero__image--{{ $.mode }}"
     src="{{ .RelPermalink }}"
-    width="500" height="418"
+    width="1365" height="1140"
     alt="{{ $.alt }}"
     {{- if eq $.mode "dark" }} loading="lazy"{{ end }} decoding="async">
 {{- else -}}

@@ -1,48 +1,25 @@
-{{ if eq $.Site.Language.Label "FR" }}
-<div class="cookie-banner" style="display: none;">
-  <div class="cookie-banner-content">
-    <p>
-      <strong style="font-size: larger;">Politique de consentement aux cookies</strong><br>
-      Ce site utilise des cookies pour mesurer l’audience (Google Analytics) et pour lire nos tutoriels vidéo intégrés (YouTube).<br>
-      Les vidéos sont affichées via <em>youtube-nocookie.com</em> (mode de confidentialité renforcée), mais YouTube peut encore déposer certains cookies lors de leur lecture.<br>
-      <strong>Remarque :</strong> si vous refusez, les tutoriels vidéo seront bloqués. Vous pourrez toutefois modifier votre choix au moment de visionner une vidéo.<br>
-      Consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Google</a> pour plus d'information.
-    </p>
-      <div class="cookie-banner-actions">
-        <button class="accept-all">Tout accepter</button>
-        <button class="customize">Personnaliser</button>
-        <button class="decline-all">Tout refuser</button>
-        </div>
-    </div>
-  <button class="close-banner" aria-label="Fermer">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-  </button>
-</div>
-{{ end }}
-{{ if eq $.Site.Language.Label "EN" }}
-<div class="cookie-banner" style="display: none;">
-  <div class="cookie-banner-content">
-    <p>
-      <strong style="font-size: larger;">Cookies consent policy</strong><br>  
-      This site uses cookies to measure audience (Google Analytics) and to display our embedded video tutorials (YouTube).<br>
-      Videos are displayed via <em>youtube-nocookie.com</em> (enhanced privacy mode), but YouTube may still set certain cookies when the videos are played.<br>
-      <strong>Note:</strong> if you refuse, tutorial videos will be blocked. However, you will be able to change your choice later when attempting to watch a video.<br>
-      Please refer to Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> for more information.
-      </p>
-        <div class="cookie-banner-actions">
-            <button class="accept-all">Accept all</button>
-            <button class="customize">Customize</button>
-            <button class="decline-all">Decline all</button>      
-      </div>
+{{- /*
+  First-visit cookie banner: a card floating over the page corner, asking
+  for consent to the audience measurement and the video tutorials. Hidden
+  until the consent script finds no choice recorded yet, so visitors
+  without JavaScript, who load neither service, never see it. Accepting
+  and declining get the same weight, as consent must be as easy to refuse
+  as to give.
+*/ -}}
+<section class="cookie-consent cookie-banner" aria-labelledby="cookie-banner-title" hidden>
+  <p class="cookie-banner__title" id="cookie-banner-title">
+    <span class="brand-mark" aria-hidden="true"></span>
+    {{ i18n "consent_title" }}
+  </p>
+  <p class="cookie-banner__text">{{ i18n "consent_text" }}</p>
+  <details class="cookie-banner__details">
+    <summary>{{ i18n "consent_details" }}</summary>
+    <p>{{ i18n "consent_details_text" | safeHTML }}</p>
+  </details>
+  <div class="cookie-banner__actions">
+    <button type="button" class="home-button home-button--primary accept-all">{{ i18n "consent_accept_all" }}</button>
+    <button type="button" class="home-button home-button--secondary decline-all">{{ i18n "consent_decline_all" }}</button>
+    <button type="button" class="cookie-banner__customize customize">{{ i18n "consent_customize" }}</button>
   </div>
-  <button class="close-banner" aria-label="Close">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-  </button>
-</div>
-{{ end }}
+  {{ partial "main/consent-close-button.html" "close-banner" }}
+</section>

@@ -1,93 +1,26 @@
-{{ if eq $.Site.Language.Label "FR" }}
-<div class="popup-customization-overlay" style="display: none;">
-  <div class="popup-customization-dialog">
-    <h2>Paramétrez vos préférences de cookies</h2>
+{{- /*
+  Dialog opened from the cookie banner to allow each service on its own.
+  Each service is a switch with its purpose under its name.
+*/ -}}
+<div class="cookie-consent consent-overlay popup-customization-overlay" hidden>
+  <div class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="cookie-preferences-title" aria-describedby="cookie-preferences-text">
+    <h2 class="consent-dialog__title" id="cookie-preferences-title">{{ i18n "consent_preferences_title" }}</h2>
+    <p class="consent-dialog__text" id="cookie-preferences-text">{{ i18n "consent_preferences_text" }}</p>
     <form id="cookie-preferences">
-      <div class="cookie-option">
-        <label>
-          <input type="checkbox" name="analyticsConsent" checked>
-          Autoriser les cookies Google Analytics (mesure de l'audience)
-        </label>
-      </div>
-      <div class="cookie-option">
-        <label>
-          <input type="checkbox" name="youtubeConsent" checked>
-          Autoriser les cookies YouTube (lecture de nos tutoriels vidéo)
-        </label>
-      </div>
-      <div class="cookie-customization-actions">
-        <button type="submit" class="validate-preferences">Enregistrer mes choix</button>
-        <button type="button" class="cancel-preferences">Tout refuser</button>
+      <ul class="consent-options" role="list">
+        {{- range slice "analytics" "youtube" }}
+        <li class="consent-option form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" name="{{ . }}Consent" id="consent-{{ . }}" aria-describedby="consent-{{ . }}-text" checked>
+          <label class="form-check-label" for="consent-{{ . }}">{{ i18n (printf "consent_%s_label" .) }}</label>
+          <span class="consent-option__text" id="consent-{{ . }}-text">{{ i18n (printf "consent_%s_text" .) }}</span>
+        </li>
+        {{- end }}
+      </ul>
+      <div class="consent-dialog__actions">
+        <button type="submit" class="home-button home-button--primary validate-preferences">{{ i18n "consent_save" }}</button>
+        <button type="button" class="home-button home-button--secondary cancel-preferences">{{ i18n "consent_decline_all" }}</button>
       </div>
     </form>
-    <button class="close-popup-customization" aria-label="Fermer la fenêtre">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
+    {{ partial "main/consent-close-button.html" "close-popup-customization" }}
   </div>
 </div>
-{{ end }}
-{{ if eq $.Site.Language.Label "EN" }}
-<div class="popup-customization-overlay" style="display: none;">
-  <div class="popup-customization-dialog">
-    <h2>Set your cookie preferences</h2>
-    <form id="cookie-preferences">
-      <div class="cookie-option">
-        <label>
-          <input type="checkbox" name="analyticsConsent" checked>
-          Allow Google Analytics cookies (audience measurement)
-        </label>
-      </div>
-      <div class="cookie-option">
-        <label>
-          <input type="checkbox" name="youtubeConsent" checked>
-          Allow YouTube cookies (watch our video tutorials)
-        </label>
-      </div>
-      <div class="cookie-customization-actions">
-        <button type="submit" class="validate-preferences">Save my choices</button>
-        <button type="button" class="cancel-preferences">Decline all</button>
-      </div>
-    </form>
-    <button class="close-popup-customization" aria-label="Close window">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
-</div>
-{{ end }}
-
-
-{{/*  <div class="popup-customization-overlay" style="display: none;">
-  <div class="popup-customization-dialog">
-    <h2>Paramétrez vos préférences de cookies</h2>
-    <form id="cookie-preferences">
-      <div class="cookie-option">
-        <label>
-          <input type="checkbox" name="analyticsConsent" checked>
-          Autoriser les cookies Google Analytics (mesure de l'audience)
-        </label>
-      </div>
-      <div class="cookie-option">
-        <label>
-          <input type="checkbox" name="youtubeConsent" checked>
-          Autoriser les cookies YouTube (lecture de nos tutoriels vidéo)
-        </label>
-      </div>
-      <div class="cookie-customization-actions">
-        <button type="submit" class="validate-preferences">Enregistrer mes choix</button>
-        <button type="button" class="cancel-preferences">Tout refuser</button>
-      </div>
-    </form>
-    <button class="close-popup-customization" aria-label="Fermer la fenêtre">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
-</div>  */}}

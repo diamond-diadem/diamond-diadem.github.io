@@ -11,9 +11,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const acceptAllButton = document.querySelector('.accept-all');
     const declineAllButton = document.querySelector('.decline-all');
     const customizeButton = document.querySelector('.customize');
-    const acceptPopupButton = popupOverlay?.querySelector('.popup-dialog .accept');
-    const declinePopupButton = popupOverlay?.querySelector('.popup-dialog .decline');
-    const closePopupButton = popupOverlay?.querySelector('.popup-dialog .close-popup');
+    const acceptPopupButton = popupOverlay?.querySelector('.accept');
+    const declinePopupButton = popupOverlay?.querySelector('.decline');
+    const closePopupButton = popupOverlay?.querySelector('.close-popup');
     const validatePreferencesButton = document.querySelector('.validate-preferences');
     const cancelPreferencesButton = document.querySelector('.cancel-preferences');
     const closePopupCustomizationButton = document.querySelector('.close-popup-customization');
@@ -24,6 +24,41 @@ document.addEventListener('DOMContentLoaded', function () {
     const hasAnalyticsConsented = localStorage.getItem('analyticsConsent') === 'true';
 
     // Functions
+
+    // The dialogs are modal: focus moves into them on opening, goes back to
+    // whatever opened them on closing, and Escape or a click on the veil
+    // around them closes them.
+    let dialogOpener = null;
+
+    function openDialog(overlay) {
+        if (!overlay) return;
+        dialogOpener = document.activeElement;
+        overlay.hidden = false;
+        overlay.querySelector('input, button')?.focus();
+    }
+
+    function closeDialog(overlay) {
+        if (!overlay || overlay.hidden) return;
+        overlay.hidden = true;
+        if (dialogOpener?.isConnected) dialogOpener.focus();
+        dialogOpener = null;
+    }
+
+    function hideCookieBanner() {
+        if (cookieBanner) cookieBanner.hidden = true;
+    }
+
+    [popupOverlay, popupCustomization].forEach((overlay) => {
+        overlay?.addEventListener('click', (event) => {
+            if (event.target === overlay) closeDialog(overlay);
+        });
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        closeDialog(popupCustomization);
+        closeDialog(popupOverlay);
+    });
     function loadYouTubeVideo(container, videoId, siteLanguage) {
         if (container.querySelector('iframe')) return;
 
@@ -95,9 +130,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (localStorage.getItem('youtubeConsent') === 'true') {
                 loadYouTubeVideo(container, videoId, language);
             } else if (popupButton && popupButton.dataset.consentBound !== 'true') {
-                popupButton.addEventListener('click', () => {
-                    if (popupOverlay) popupOverlay.style.display = 'block';
-                });
+                popupButton.addEventListener('click', () => openDialog(popupOverlay));
                 popupButton.dataset.consentBound = 'true';
             }
         });
@@ -105,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function showCookieBanner() {
         if (cookieBanner && !hasYouTubeConsented && !hasYouTubeRefused) {
-            cookieBanner.style.display = 'flex';
+            cookieBanner.hidden = false;
         }
     }
 
@@ -115,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
     acceptAllButton?.addEventListener('click', () => {
         localStorage.setItem('analyticsConsent', 'true');
         localStorage.setItem('youtubeConsent', 'true');
-        cookieBanner.style.display = 'none';
+        hideCookieBanner();
         loadGoogleAnalytics();
         initializePlaceholders();
     });
@@ -123,25 +156,20 @@ document.addEventListener('DOMContentLoaded', function () {
     declineAllButton?.addEventListener('click', () => {
         localStorage.setItem('analyticsConsent', 'false');
         localStorage.setItem('youtubeConsent', 'false');
-        cookieBanner.style.display = 'none';
+        hideCookieBanner();
     });
 
-    customizeButton?.addEventListener('click', () => {
-        popupCustomization.style.display = 'flex';
-    });
+    customizeButton?.addEventListener('click', () => openDialog(popupCustomization));
 
-    closeBannerButton?.addEventListener('click', () => {
-        cookieBanner.style.display = 'none';
-    });
+    closeBannerButton?.addEventListener('click', hideCookieBanner);
 
+    // Recorded like the banner's own button: the label promises a refusal
     cancelPreferencesButton?.addEventListener('click', () => {
-        popupCustomization.style.display = 'none';
-        cookieBanner.style.display = 'none';
+        declineAllButton?.click();
+        closeDialog(popupCustomization);
     });
 
-    closePopupCustomizationButton?.addEventListener('click', () => {
-        popupCustomization.style.display = 'none';
-    });
+    closePopupCustomizationButton?.addEventListener('click', () => closeDialog(popupCustomization));
 
     validatePreferencesButton?.addEventListener('click', (e) => {
         e.preventDefault();
@@ -152,8 +180,8 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem('analyticsConsent', analyticsConsent ? 'true' : 'false');
         localStorage.setItem('youtubeConsent', youtubeConsent ? 'true' : 'false');
 
-        popupCustomization.style.display = 'none';
-        cookieBanner.style.display = 'none';
+        closeDialog(popupCustomization);
+        hideCookieBanner();
 
         if (analyticsConsent) loadGoogleAnalytics();
         if (youtubeConsent) initializePlaceholders();
@@ -162,18 +190,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // Actions sur le popup pour cliquer sur la vidéo (popupOverlay)
     acceptPopupButton?.addEventListener('click', () => {
         localStorage.setItem('youtubeConsent', 'true');
-        popupOverlay.style.display = 'none';
+        closeDialog(popupOverlay);
         initializePlaceholders();
     });
 
     declinePopupButton?.addEventListener('click', () => {
         localStorage.setItem('youtubeConsent', 'false');
-        popupOverlay.style.display = 'none';
+        closeDialog(popupOverlay);
     });
 
-    closePopupButton?.addEventListener('click', () => {
-        popupOverlay.style.display = 'none';
-    });
+    closePopupButton?.addEventListener('click', () => closeDialog(popupOverlay));
 
     // Initialisation
     if (hasAnalyticsConsented) loadGoogleAnalytics();

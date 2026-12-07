@@ -34,7 +34,8 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
     .news-list,
     .team-page,
     .team-person,
-    .codes-catalog {
+    .codes-catalog,
+    .cookie-consent {
         --home-page: #{$page};
         --home-text: #{$text};
         --home-muted: #{mix($text, $page, 72%)};
@@ -73,6 +74,8 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
 //
 // Link components are qualified with their element (a.home-*): that matches
 // the weight of the theme's dark mode link color, and coming later they win.
+// Buttons share the look of the links (button.home-button), for actions
+// that stay on the page, such as the cookie choices.
 
 .home-container {
     max-width: $home-container-width;
@@ -184,7 +187,8 @@ a.home-more-link {
     gap: 0.75rem;
 }
 
-a.home-button {
+a.home-button,
+button.home-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -197,6 +201,7 @@ a.home-button {
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
     transition:
         background-color 0.2s ease-out,
         color 0.2s ease-out,
@@ -213,7 +218,8 @@ a.home-button {
     }
 }
 
-a.home-button--primary {
+a.home-button--primary,
+button.home-button--primary {
     background-color: var(--home-accent);
     color: var(--home-on-accent);
 
@@ -224,7 +230,8 @@ a.home-button--primary {
     }
 }
 
-a.home-button--secondary {
+a.home-button--secondary,
+button.home-button--secondary {
     background-color: transparent;
     color: var(--home-accent);
 
@@ -1473,6 +1480,7 @@ h2.home-contact__title {
 // Motion: cards, links and markers hold still for visitors who ask so
 
 @media (prefers-reduced-motion: reduce) {
+    .home-button,
     .home-card,
     .home-card__arrow,
     .home-more-link__icon,

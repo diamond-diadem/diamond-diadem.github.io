@@ -1,5 +1,5 @@
-// Page meta: a discreet line below a page title giving its last update
-// date and, when translated versions exist, links to them. Sized and
+// Page meta: a discreet line below a page title giving its authors, its
+// last update date and, when translated versions exist, links to them. Sized and
 // colored down from body text so it reads as metadata, not content, and
 // set in the headings' typeface so it reads as part of the title block.
 
@@ -33,6 +33,7 @@ $page-meta-separator: 1.5rem;
 
 // Each item is a flex row so its icon, text and pills share one center line
 // whatever the font metrics
+.page-meta__authors,
 .page-meta__updated,
 .page-meta__translations {
     position: relative;
@@ -55,6 +56,32 @@ $page-meta-separator: 1.5rem;
 
 .page-meta__date {
     white-space: nowrap;
+}
+
+// A name is never split over two rows, but a list of names may wrap
+// between them on narrow screens
+.page-meta__author {
+    font-weight: 600;
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: rgba($body-color, 0.3);
+    text-underline-offset: 0.2em;
+    transition:
+        color 0.15s ease-in-out,
+        text-decoration-color 0.15s ease-in-out;
+}
+
+.page-meta__author:hover,
+.page-meta__author:focus-visible {
+    color: var(--bs-link-color);
+    text-decoration-color: currentcolor;
+}
+
+.page-meta__author:focus-visible {
+    outline: 2px solid var(--bs-link-color);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 .page-meta__icon {
@@ -124,12 +151,25 @@ h1:has(+ .page-meta) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .page-meta__author,
     .page-meta__lang {
         transition: none;
     }
 }
 
+// Doks colors every dark mode link green, with an element in its selector:
+// names keep the line's muted color until hovered, as in light mode
 @include color-mode(dark) {
+    .page-meta__author {
+        color: inherit;
+        text-decoration-color: rgba($white, 0.3);
+    }
+
+    .page-meta__author:hover,
+    .page-meta__author:focus-visible {
+        color: var(--bs-link-color);
+    }
+
     .page-meta__lang {
         background-color: rgba($white, 0.08);
     }

@@ -77,6 +77,29 @@ Note that:
 2. The initial state of the page is as [draft](https://gohugo.io/methods/page/draft/), so it won't be visible until this front-matter property is either removed or explicitly turned to `false`.
 3. The `codes/scientific-computing/lammps/index.en.md` structure creates a [Leaf Bundle](https://gohugo.io/content-management/page-bundles/#leaf-bundles), which means that it can hold any other related content of this page like images, documents, etc., alongside the `index.[en|fr].md` files, inside the `lammps` directory. See below how to include images, for example.
 
+### Page Authors
+
+Any page can name its authors with the optional `author` front matter. They are shown under the title, next to the last update date and the language links, as "By …". A page without `author` shows no author at all.
+
+One author:
+
+```yaml
+author: joao-paulo-almeida-de-mendonca
+```
+
+Several authors, shown as "By A, B and C":
+
+```yaml
+author: ["Joao Paulo Almeida de Mendonca", "Jane Doe"]
+```
+
+Each author is a link:
+
+- **A team member** links to their page on the team. Write either their slug or their `name`, both as they appear in `data/team.yaml`. Case, extra spaces and hyphens do not matter, and the page always shows the name as the team data spells it. The slug is the safest choice, because it has no accents or compound names to misspell.
+- **Any other name**, whether a misspelling or someone outside the team, links to the team page, so the link never breaks. The build then prints a warning naming the page, such as `"Jane Doe", author of /news/my-post, matches no team member`. Fix the spelling, or, if the author really is outside the team, add `warning-author-not-in-team` to `ignoreLogs` in `config/_default/hugo.yaml`.
+
+Set `author` in both language versions of the page (`.en.md` and `.fr.md`): each one shows only its own front matter.
+
 ### Syntax References
 
 The full reference of tools, tips, and tweaks for this website come from the theme is uses.
@@ -294,8 +317,9 @@ Create a news post with `hugo new content news/<slug>/index.en.md` (the `news` a
 | `weight`          | Card order, lowest first.                                                                                 |
 | `draft`           | The archetype sets `true`: remove it to publish.                                                          |
 | `toc`             | Keep `false`: news pages have no contents sidebar.                                                        |
+| `author`          | Optional: who wrote the post, linked to the team (see [Page Authors](#page-authors)).                     |
 
-Do not add `tags`, `categories`, `contributors`, `pinned`, `homepage` or `backgroundOpacity`: nothing reads them.
+Do not add `tags`, `categories`, `contributors` (use `author` instead), `pinned`, `homepage` or `backgroundOpacity`: nothing reads them.
 
 ## YouTube Video Integration (Tutorials)
 

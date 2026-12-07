@@ -1,17 +1,31 @@
 {{- /*
-  Small, discreet line below a page's title: when its file was last
-  modified, and, when translated versions exist, links to them. Silent
-  on the date for pages with no real Lastmod, such as content-adapter-
-  generated ones, which report the zero date instead.
+  Small, discreet line below a page's title: who wrote it, when its file
+  was last modified, and, when translated versions exist, links to them.
+  Silent on the authors when the front matter names none, and on the date
+  for pages with no real Lastmod, such as content-adapter-generated ones,
+  which report the zero date instead.
+
+  Authors come from the "author" front matter, a name or a list of names.
 
   @param {page} . The page to describe.
 */ -}}
+{{- $authors := .Params.author -}}
+{{- if and $authors (not (reflect.IsSlice $authors)) }}{{ $authors = slice $authors }}{{ end -}}
 {{- $translations := .Translations -}}
 {{- $hasLastmod := gt .Lastmod.Year 1 -}}
 {{- $languageNames := dict "en" "English" "fr" "Français" -}}
-{{- if or $hasLastmod $translations }}
+{{- if or $authors $hasLastmod $translations }}
 <p class="page-meta">
   <span class="page-meta__items">
+  {{- with $authors }}
+  <span class="page-meta__authors">
+    <svg class="page-meta__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+    <span>{{ i18n "written_by" }} {{ range $i, $author := . }}
+      {{- if $i }}{{ if eq (add $i 1) (len $authors) }} {{ i18n "and" }} {{ else }}, {{ end }}{{ end -}}
+      {{- partial "main/author-link.html" (dict "author" $author "page" $) -}}
+    {{- end }}</span>
+  </span>
+  {{- end }}
   {{- if $hasLastmod }}
   <span class="page-meta__updated">
     <svg class="page-meta__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>

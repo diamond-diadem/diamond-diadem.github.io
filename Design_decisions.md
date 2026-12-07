@@ -363,3 +363,39 @@ visitors who ask for reduced motion jump straight to the section.
 **Where in the code.** `section` of each entry of `hero.services` in the home
 front matter, `home/hero.html`; the ids are set in `home/codes.html` and
 `home/service.html`.
+
+## Authors link to the team, forgiving how their name is written
+
+**Decision.** A page's `author` front matter links to the matching member's
+page, found by name or team slug with case and spacing ignored, and shown
+under the spelling `data/team.yaml` gives. A name that matches no member
+still links, to the team page, and the build warns about it.
+
+**Why.** Linking straight to `/team/<slug>` from the name as typed would
+break on the first misspelling, accent or middle name left out; linking
+everyone to the team page loses the direct route to the person. Resolving at
+build time gets both: a working link whatever happens, and a warning that
+turns a typo into something to fix rather than a silent dead end.
+
+**Where in the code.** `layouts/_partials/main/page-meta.html`,
+`author-link.html`, `team-member-page.html` and `normalize-name.html`, same
+folder; styles in `assets/scss/diamond/_page-meta.scss`.
+
+## Cookie consent asks in a floating card, with refusal as easy as consent
+
+**Decision.** The first-visit banner is a card in the bottom left corner
+(full width on phones), built from the home page's raised card, accent
+top border and pill buttons, with the diamond mark beside its title.
+"Accept all" and "Decline all" are equal-width buttons side by side;
+"Customize" is a text button under them; the legal details fold into a
+"More details" toggle. The preferences and video dialogs share the card,
+over a blurred veil, with one switch per service.
+
+**Why.** The full-width bar of long text and three identical buttons read
+as a foreign pop-up. A corner card leaves the page usable and clear of the
+back-to-top button; equal weight for accepting and refusing is what GDPR
+consent requires; folding the details keeps the first read to one sentence.
+
+**Where in the code.** `layouts/_partials/main/consent-*.html`,
+`assets/scss/diamond/_cookies-consent.scss`,
+`assets/js/diamond/cookies-consent.js`; texts in `i18n/*.yaml`.

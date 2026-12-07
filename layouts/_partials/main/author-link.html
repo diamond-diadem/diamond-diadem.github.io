@@ -1,0 +1,19 @@
+{{- /*
+  An author of a page, linked to who they are. A team member links to
+  their own page, under the name the team data spells correctly. Anyone
+  else, or a name misspelt beyond what team-member-page.html forgives,
+  falls back to the team page, so the link never breaks; the build warns,
+  so the front matter gets fixed. Silence it with
+  `ignoreLogs: [warning-author-not-in-team]` for an author outside the
+  team on purpose.
+
+  @param {string} author The author as written in front matter.
+  @param {page}   page   The page the author wrote, named in the warning.
+*/ -}}
+{{- $member := partial "main/team-member-page.html" .author -}}
+{{- with $member -}}
+  <a class="page-meta__author" href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{- else -}}
+  {{- warnidf "warning-author-not-in-team" "%q, author of %s, matches no team member: linked to the team page" .author .page.Path -}}
+  <a class="page-meta__author" href="{{ with site.GetPage "/team" }}{{ .RelPermalink }}{{ end }}">{{ .author }}</a>
+{{- end -}}

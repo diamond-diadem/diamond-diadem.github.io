@@ -24,7 +24,6 @@
 @import "diamond/custom-alerts";
 @import "diamond/svg-inline";
 @import "diamond/custom-cards";
-@import "diamond/cookies-consent";
 @import "diamond/search-results";
 @import "diamond/email-guard";
 @import "diamond/select-menu";
@@ -38,6 +37,8 @@
 @import "diamond/language-toggle";
 @import "diamond/site-header";
 @import "diamond/home";
+// The consent banner and dialogs are built from the home page's pieces
+@import "diamond/cookies-consent";
 @import "diamond/home-schemas";
 @import "diamond/catalog-filter";
 @import "diamond/faqs";
