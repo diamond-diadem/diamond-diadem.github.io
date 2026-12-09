@@ -272,7 +272,7 @@ $$
 $$
 ```
 
-Math rendering is loaded only on pages that declare `math: true` in front matter. Add that flag when introducing a page with LaTeX content.
+Math rendering is loaded automatically, and only on pages that contain math: no front matter flag is needed.
 
 ## Tutorials with Apptainer and Docker
 

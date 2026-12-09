@@ -27,6 +27,14 @@
   {{ partial "footer/esbuild" (dict "src" "js/diamond/catalog-filter.js" "load" "defer" "transpile" false) -}}
 {{ end -}}
 
+{{- /* Checked here, not in the head: hasMath is set by
+  _markup/render-passthrough.html while the content renders, after the head.
+  `math: true` in front matter forces MathJax on a page whose math does not
+  come from Markdown. */}}
+{{ if or (.Store.Get "hasMath") (.Param "math") -}}
+  {{ partialCached "math.html" . -}}
+{{ end -}}
+
 {{ if site.Params.analytics.enable }}
 <script>
   window.analyticsSettings = {

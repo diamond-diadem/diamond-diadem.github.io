@@ -239,19 +239,41 @@ import Index from 'flexsearch';
     renderRecentSearches();
   }
 
-  function buildIndex() {
-    document.querySelector('.search-loading').classList.remove('d-none');
-    fetch("{{ "search-index.json" | relLangURL }}")
-      .then(function (response) {
-        return response.json();
-      })
-      .then(function (data) {
-        data.forEach(function (item) {
-          index.add(item);
+  let indexLoading = null;
+
+  function buildIndexOnce() {
+    if (!indexLoading) {
+      indexLoading = fetch("{{ "search-index.json" | relLangURL }}")
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          data.forEach(function (item) {
+            index.add(item);
+          });
+          // A query typed while the index was loading found nothing: run it again.
+          if (queryInput.value.trim() !== '') {
+            doSearch();
+          }
         });
-      });
+    }
+    return indexLoading;
   }
 
-  buildIndex();
+  // The index weighs hundreds of kilobytes, so it is fetched when someone is
+  // about to search (pointer over or focus on a search button, modal opening),
+  // not on every page view.
+  function buildIndexWhenSearchIsNear() {
+    document.querySelectorAll('[data-search-toggle]').forEach(function (toggle) {
+      toggle.addEventListener('pointerenter', buildIndexOnce, { once: true });
+      toggle.addEventListener('focus', buildIndexOnce, { once: true });
+    });
+    if (searchModal) {
+      searchModal.addEventListener('show.bs.modal', buildIndexOnce);
+    }
+    queryInput.addEventListener('focus', buildIndexOnce);
+  }
+
+  buildIndexWhenSearchIsNear();
   enableUI();
 })();

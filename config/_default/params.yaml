@@ -121,7 +121,8 @@ seo:
     blogPosting:
       - news
     product: []
-math: true
+# MathJax loads only on pages with math: see layouts/_markup/render-passthrough.html
+math: false
 
 analytics:
   enable: false
