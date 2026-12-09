@@ -82,7 +82,7 @@ apptainer exec wannier90.sif cat $license
 The input files provided in this tutorial are extracted from the Wannier90 [official tutorial 1](https://wannier90.readthedocs.io/en/latest/tutorials/tutorial_1/) (*Gallium Arsenide — MLWFs for the valence bands*). The example computes the four MLWFs spanning the four valence bands of GaAs, and then plots them on a real-space grid. The main input file, `gaas.win`, defines the system and job parameters, including:
 - **Wannier functions**: `num_wann = 4` Wannier functions, optimized for at most `num_iter = 20` iterations.
 - **Unit cell and atoms**: the face-centered cubic primitive cell (given in Bohr).
-- **Starting guess**: `As:sp3` projections, i.e. four sp³-like orbitals centred on As. The official tutorial describes this starting guess as four bond-centred Gaussians.
+- **Starting guess**: `As:sp3` projections, i.e. four sp³-like orbitals centered on As. The official tutorial describes this starting guess as four bond-centered Gaussians.
 - **K-points**: a 2×2×2 Monkhorst-Pack grid (`mp_grid`) and the list of the 8 k-points.
 - **Wavefunction format**: `wvfn_formatted=.true.` reads the Bloch states (`UNK` files) from formatted text files, which ensures the example works on all platforms. The default (unformatted) should be used in production runs.
 - **Plotting**: `wannier_plot = true` asks Wannier90 to write the MLWFs on a real-space grid, in addition to minimizing their spread.

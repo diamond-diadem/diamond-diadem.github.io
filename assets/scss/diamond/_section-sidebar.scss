@@ -246,9 +246,11 @@ details.sidebar-nav__group {
             visibility 0s linear 0.3s;
     }
 
+    // inherit, not visible: inside the closed small-screen drawer, which is
+    // hidden, visible would bring the links back into the tab order
     .sidebar-nav__group[open]::details-content {
         block-size: auto;
-        visibility: visible;
+        visibility: inherit;
         transition-delay: 0s;
     }
 }

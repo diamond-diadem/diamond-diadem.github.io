@@ -13,7 +13,7 @@ xhost +SI:localhost:<username>
 ```
 
 Once you have finished using the container, we recommend that you restore your
-session to its original behaviour with `xhost -SI:localhost:<username>`.
+session to its original behavior with `xhost -SI:localhost:<username>`.
 
 {{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
 So far, this problem has only been reported on sessions based on `wayland`,

@@ -6,6 +6,7 @@ ask_help: Ask for help
 browse: Browse
 chapter_next: Next
 chapter_previous: Prev
+skip_to_content: Skip to content
 cookies_consent: Consent to cookies
 edit_page: Edit this page on
 get_started: Example Guide
@@ -19,6 +20,7 @@ on_this_page: On this page
 reading_time: Estimated reading time
 search_cancel: Cancel
 search_close: to close
+search_modal_close: Close the search
 search_loading: Loading search index…
 search_navigate: to navigate
 search_no_recent: No recent searches

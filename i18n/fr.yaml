@@ -5,6 +5,7 @@ language: fr
 browse: Browse
 chapter_next: Next
 chapter_previous: Prev
+skip_to_content: Aller au contenu
 cookies_consent: Consentement aux cookies
 edit_page: Edit this page on
 get_started: Example Guide
@@ -20,6 +21,7 @@ reading_time: Temps de lecture estimé
 ### Search ###
 search_cancel: Annuler
 search_close: fermer
+search_modal_close: Fermer la recherche
 search_loading: Chargement de l'index de recherche…
 search_navigate: parcourir
 search_no_recent: Pas de recherches récentes

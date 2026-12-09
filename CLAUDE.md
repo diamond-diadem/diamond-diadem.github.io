@@ -51,6 +51,8 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
   downloads folder outside `static/downloads` needs a mount in `module.yaml`.
 - Page layout and navigation (content grid, breadcrumb trail, section
   sidebar, Services menu panel): skill `site-layout`.
+- Each layout's `<main>` carries `id="main-content"`, the skip link's
+  target (`main/page-top.html`, which also places the cookie banner).
 - Every code page opens with the container explainer, the headless bundle
   `content/codes/what-is-a-container` (rendered by `codes/single.html`).
 - Each `content/codes/<folder>` is a catalog tag (`tag` front matter +

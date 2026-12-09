@@ -24,7 +24,7 @@
     {{ end -}}
   {{ end -}}
   <div class="news-article__body article-split">
-   <div class="article-body">
+   <div class="article-body"{{ range $name, $value := partial "main/scroll-spy.html" . }} {{ printf "%s=%q" $name $value | safeHTMLAttr }}{{ end }}>
     {{ .Content }}
     {{ if .Params.tags -}}
     <div class="tag-list-single">

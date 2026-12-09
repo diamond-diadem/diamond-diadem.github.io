@@ -54,8 +54,8 @@ To report a bug or ask for help using the platform's tools, select the `bug_repo
 Next, we ask you to provide as much detail as possible about your problem:
 
 - What code/workflow is affected?
-- What is the expected behaviour?
-- What is the actual behaviour (feel free to provide logs or screenshots)?
+- What is the expected behavior?
+- What is the actual behavior (feel free to provide logs or screenshots)?
 - What steps do you need to take to reproduce the problem?
 - What environment are you working in (OS, Apptainer version, container used, Guix commit, etc.)?
 

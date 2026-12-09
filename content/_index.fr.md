@@ -17,7 +17,7 @@ hero:
   text: >-
     Nous mettons à votre disposition des outils numériques et un soutien technique au
     service de vos recherches en science des matériaux : les codes dont vous avez besoin,
-    prêts à l'emploi ; des «workflows» reproductibles ; une infrastructure pour vous permettre de
+    prêts à l'emploi ; des « workflows » reproductibles ; une infrastructure pour vous permettre de
     collecter, stocker et structurer vos données ; ainsi que la documentation correspondante.
   actions:
     - label: Demander de l'aide

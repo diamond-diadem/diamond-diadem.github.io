@@ -43,6 +43,8 @@
 @import "diamond/catalog-filter";
 @import "diamond/faqs";
 @import "diamond/news-list";
+// Last, so the rings win over the theme's own focus rules
+@import "diamond/focus";
 
 // Right-hand header controls, in reading order: search, color mode, language
 .navbar-actions {
@@ -393,11 +395,12 @@ hr {
     flex-direction: column;
 }
 
-// Blocks fade in as they scroll into view. They only start hidden once JS
-// runs (see .requires-js above), so without it they simply stay visible, and
-// they stay put for visitors who ask for reduced motion.
+// Blocks fade in as they scroll into view. They only start hidden once
+// scroll-fade.js, which reveals them, is running (it sets .scroll-fade-ready),
+// so they stay visible if that script fails to load, and they stay put for
+// visitors who ask for reduced motion.
 @media (prefers-reduced-motion: no-preference) {
-    :root[data-bs-theme] .has-scroll-fade .scroll-fade {
+    .scroll-fade-ready .has-scroll-fade .scroll-fade {
         opacity: 0;
         transform: translateY(20px);
         transition:
@@ -405,7 +408,7 @@ hr {
             transform 0.6s ease-out;
     }
 
-    :root[data-bs-theme] .has-scroll-fade .scroll-fade.in-view {
+    .scroll-fade-ready .has-scroll-fade .scroll-fade.in-view {
         opacity: 1;
         transform: none;
     }

@@ -179,7 +179,7 @@ then the code searches in the directory designated by the environment variable $
 
 For this specific container image, the `$LAMMPS_POTENTIALS` variable points inside the container to `/usr/share/lammps/potentials`. This directory contains the default potenital files included with the version LAMMPS present in the container.
 
-In the (quite rare) case where one has another set of potential they wish to use by default (in `$HOME/Documents/softs/lammps/potentials/` for example), it is however possible to alter this behaviour. This is achievable in two ways :
+In the (quite rare) case where one has another set of potential they wish to use by default (in `$HOME/Documents/softs/lammps/potentials/` for example), it is however possible to alter this behavior. This is achievable in two ways :
 
 - On one hand, we can overwite the content of `/usr/share/lammps/potentials` by mounting another directory from the host machine to this very path (using `--bind`). In such cases, `$LAMMPS_POTENTIALS` still points towards `/usr/share/lammps/potentials` but the content of this directory is overwritten.
 

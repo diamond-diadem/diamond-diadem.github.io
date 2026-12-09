@@ -9,7 +9,7 @@ seo:
     workflow library, and materials simulation software catalog.
 ---
 
-DIAMOND provides about thirty modelling and visualization codes, ranging from the electronic to the macroscopic scale. They were chosen with input from a community of researchers interested in materials and AI. [Tell us]({{% ref "/contact" %}}) if the one you need isn't in the list.
+DIAMOND provides about thirty modeling and visualization codes, ranging from the electronic to the macroscopic scale. They were chosen with input from a community of researchers interested in materials and AI. [Tell us]({{% ref "/contact" %}}) if the one you need isn't in the list.
 
 {{< details "In what form are the codes provided?" >}}
 The codes are provided in containerized form. Why? So that they run identically and reliably on each of your machines (Windows or Linux, desktop computer or supercomputer). A container works like a flash drive with a program already installed on it.

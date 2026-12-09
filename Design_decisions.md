@@ -418,16 +418,27 @@ top border and pill buttons, with the diamond mark beside its title.
 "Customize" is a text button under them; the legal details fold into a
 "More details" toggle. The preferences and video dialogs share the card,
 over a blurred veil, with one switch per service; the switches start off.
+On phones and short screens (below `sm`, or under 40rem high, as a laptop
+zoomed to 200%) the card tightens: smaller title and text, less padding,
+the two choices always side by side. The banner comes first in the page,
+right after the skip link, and while it shows the page's bottom scroll
+padding matches its height. The dialogs keep Tab inside them.
 
 **Why.** The full-width bar of long text and three identical buttons read
 as a foreign pop-up. A corner card leaves the page usable and clear of the
 back-to-top button; equal weight for accepting and refusing is what GDPR
 consent requires, and so are switches left off (a pre-ticked box is not
 consent: CJEU, *Planet49*, 2019); folding the details keeps the first read to one sentence.
+At full size the card covered 36 to 70% of a phone's first screen (320 to
+390px wide); compact, 31 to 49%. Placed last in the page, a keyboard user
+reached it only after the footer while it hid the links they tabbed
+through; first in the page they can answer it at once, and the scroll
+padding makes the browser keep focused links above it (WCAG 2.4.11).
 
 **Where in the code.** `layouts/_partials/main/consent-*.html`,
 `assets/scss/diamond/_cookies-consent.scss`,
-`assets/js/diamond/cookies-consent.js`; texts in `i18n/*.yaml`.
+`assets/js/diamond/cookies-consent.js`, `layouts/_partials/main/page-top.html`;
+texts in `i18n/*.yaml`.
 
 ## Search sits in the small-screen bar; the languages give way on narrow phones
 
@@ -465,3 +476,28 @@ and carries the one action (contact).
 **Where in the code.** `layouts/_shortcodes/code-request.html`,
 `.catalog-request` in `assets/scss/diamond/_home.scss`, texts in
 `i18n/*.yaml` (`code_request_*`).
+
+## Keyboard focus: a skip link, and one ring for every control
+
+**Decision.** Every page opens with a "Skip to content" link (Bootstrap's
+`.visually-hidden-focusable`), shown as a pill over the header's corner
+when focused, leading to `<main id="main-content">`. Every focusable
+control shows the site's ring: a 2px outline in the link color, offset
+2px, Bootstrap buttons, close buttons and text fields included. The search
+modal gives focus back to the button that opened it. ScrollSpy's
+attributes sit on the text of pages showing a contents rail, not on
+`<body>`.
+
+**Why.** Doks has no skip link, and sets `$input-btn-focus-box-shadow:
+none` and `.btn-link:focus { outline: 0 }`: the search and theme buttons,
+the contact form's fields and button showed no focus at all (WCAG 2.4.7).
+Code and documentation pages put a 30-link sidebar before the text, hence
+the skip link. On `<body>`, ScrollSpy added an invisible first tab stop
+(`tabindex="0"`), and on pages without a `#toc` it fell back to the whole
+body and caught every in-page link, the skip link included, scrolling
+without moving focus.
+
+**Where in the code.** `layouts/_partials/main/page-top.html`,
+`assets/scss/diamond/_focus.scss`, `main/scroll-spy.html` and
+`main/has-contents-rail.html`, `assets/js/search-modal.js`.
+

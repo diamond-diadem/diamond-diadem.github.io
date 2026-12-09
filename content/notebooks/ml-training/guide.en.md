@@ -39,7 +39,7 @@ First step: check the quality of the starting dataset.
 
 Notebook: `preprocessing.ipynb`
 
-This notebook helps you spot data quality problems before analysis or modelling.
+This notebook helps you spot data quality problems before analysis or modeling.
 
 ![Box plots of the initial variables, showing the quantile ranges and the points flagged as outliers for each variable](outliers-boxplots-light.png)
 
@@ -79,7 +79,7 @@ Steps:
 
 3. Reduce the dimension with a principal component analysis (PCA): follow the cumulative explained variance and choose the number of components according to a threshold, for example 90 or 95%.
 4. Try a clustering method (K-Means, agglomerative or DBSCAN) and adjust its hyperparameters.
-5. Project the groups, compare their centres, then export the data with a cluster identifier column.
+5. Project the groups, compare their centers, then export the data with a cluster identifier column.
 
 **Example.** Notice that two strongly correlated variables carry almost the same information, then check with PCA whether a few components are enough to represent the dataset.
 
@@ -162,7 +162,7 @@ Steps:
 4. If the dataset contains the target, compare predictions and actual values with the regression metrics.
 5. Save the dataset with the predictions column.
 
-**Example.** Apply a model exported from a modelling notebook to a new batch of samples, checking that its input variables match.
+**Example.** Apply a model exported from a modeling notebook to a new batch of samples, checking that its input variables match.
 
 [View in the repository](https://gricad-gitlab.univ-grenoble-alpes.fr/diamond/jupyter/training-diamond-ag-2026)
 
@@ -213,7 +213,7 @@ Steps:
 3. Subsample the dataset, with a fixed seed for reproducibility.
 4. Set your prior knowledge: a property cannot influence a synthesis parameter, the parameters are assumed independent of each other, and the properties do not influence one another.
 5. Choose the independence test, Fisher Z (linear) or KCI (nonlinear), and run the algorithm with a 0.05 threshold.
-6. Read the graph: the thickness of an edge follows its strength, its colour follows its significance, with the p-value of each link.
+6. Read the graph: the thickness of an edge follows its strength, its color follows its significance, with the p-value of each link.
 
 **Example.** Compare the graphs obtained with Fisher Z and with KCI to see which links depend on the linearity assumption.
 
@@ -233,7 +233,7 @@ Illustrates the principle of Bayesian optimization: a Gaussian process proposes 
 
 {{< video-file src="/videos/Tuto_IA_Bayesian_Optimization_in_MS_V2.mp4" >}}
 
-![Gaussian process prediction over two synthesis parameters, with the predicted mean as a colour map, the uncertainty as dashed contour lines, the training points and the current slider point](bayesian-optimization-uncertainty-light.png)
+![Gaussian process prediction over two synthesis parameters, with the predicted mean as a color map, the uncertainty as dashed contour lines, the training points and the current slider point](bayesian-optimization-uncertainty-light.png)
 
 Steps:
 

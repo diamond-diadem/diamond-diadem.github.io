@@ -8,7 +8,7 @@
     {{ with index (where hugo.Data.team.team "slug" $.Params.slug) 0 }}
       {{ $bio := partial "team/bio.html" (dict "person" . "lang" $.Lang) }}
       {{ $types := partial "team/personnel-types.html" . }}
-      <main class="diamond-content">
+      <main id="main-content" class="diamond-content">
         <div class="col-default-page team-person">
           <a class="team-person__back" href="{{ $.Parent.RelPermalink }}">
             {{- partial "home/icon.html" (dict "name" "tabler-icons/outline/arrow-left" "class" "team-person__back-icon") -}}

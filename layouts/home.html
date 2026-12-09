@@ -2,7 +2,7 @@
 {{ define "page-body-class" }}page-body page-body--flush{{ end }}
 
 {{ define "main" }}
-<main class="diamond-content home-page">
+<main id="main-content" class="diamond-content home-page">
   {{ partial "home/hero.html" . }}
   {{ partial "home/codes.html" . }}
   {{ partial "home/service.html" (dict "content" .Params.workflows "id" "workflows" "defaultIcon" "tabler-icons/outline/route" "tinted" true) }}

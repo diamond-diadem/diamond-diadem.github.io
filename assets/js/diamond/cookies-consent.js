@@ -44,6 +44,19 @@ document.addEventListener('DOMContentLoaded', function () {
         dialogOpener = null;
     }
 
+    // While the banner floats over the bottom of the page, the scroll padding
+    // matches the room it takes, so the browser scrolls whatever gets focus
+    // above it instead of leaving it hidden underneath. The observer also
+    // sees the banner open its details, and close (its size drops to zero).
+    function reserveRoomForBanner() {
+        const room = cookieBanner.hidden ? 0 : window.innerHeight - cookieBanner.getBoundingClientRect().top;
+        document.documentElement.style.scrollPaddingBottom = room > 0 ? `${room}px` : '';
+    }
+
+    if (cookieBanner && 'ResizeObserver' in window) {
+        new ResizeObserver(reserveRoomForBanner).observe(cookieBanner);
+    }
+
     function hideCookieBanner() {
         if (cookieBanner) cookieBanner.hidden = true;
     }
@@ -54,10 +67,28 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    function openOverlay() {
+        return [popupCustomization, popupOverlay].find((overlay) => overlay && !overlay.hidden);
+    }
+
+    // Tab and Shift+Tab go round the dialog instead of onto the page under its veil
+    function keepFocusInside(event, overlay) {
+        const focusables = overlay.querySelectorAll('a[href], button, input');
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const current = document.activeElement;
+
+        if (!overlay.contains(current) || (event.shiftKey ? current === first : current === last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+        }
+    }
+
     document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        closeDialog(popupCustomization);
-        closeDialog(popupOverlay);
+        const overlay = openOverlay();
+        if (!overlay) return;
+        if (event.key === 'Escape') closeDialog(overlay);
+        if (event.key === 'Tab') keepFocusInside(event, overlay);
     });
     function loadYouTubeVideo(container, videoId, siteLanguage) {
         if (container.querySelector('iframe')) return;

@@ -5,7 +5,7 @@
 {{ define "main" }}
   {{ if partial "main/is-feature-enabled.html" "team" }}
     {{ $people := partial "team/ordered-people.html" . }}
-    <main class="diamond-content">
+    <main id="main-content" class="diamond-content">
       <div class="col-default-page team-page">
         {{ partial "main/page-header.html" . }}
         {{ partial "team/filters.html" (partial "team/filter-options.html" $people) }}

@@ -182,7 +182,7 @@ data:
   title: A home for your materials data, from raw files to searchable records
   text: >-
     The DIAMOND data platform lets PEPR DIADEM projects upload, structure,
-    retrieve and analyse heterogeneous data (experiments and simulations, raw
+    retrieve and analyze heterogeneous data (experiments and simulations, raw
     files and manual entries) without needing any database expertise.
   points:
     - A database tailored to your project's own data model

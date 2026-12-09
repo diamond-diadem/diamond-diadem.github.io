@@ -74,6 +74,19 @@ import { Modal } from 'bootstrap';
         }
     });
 
+    // Bootstrap gives focus back only to data-bs-toggle triggers, and these
+    // buttons and Ctrl+K open the modal from script
+    let opener = null;
+
+    searchModal.addEventListener('show.bs.modal', () => {
+        opener = document.activeElement;
+    });
+
+    searchModal.addEventListener('hidden.bs.modal', () => {
+        opener?.focus();
+        opener = null;
+    });
+
     searchModal.addEventListener('shown.bs.modal', () => {
         searchInput.focus();
         triggerSearchRefresh();

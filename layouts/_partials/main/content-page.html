@@ -9,9 +9,9 @@
 <div class="content-grid">
 	{{ partial "main/section-sidebar.html" . }}
 	{{ partial "main/breadcrumb-trail.html" . }}
-	<main class="docs-content diamond-content">
+	<main id="main-content" class="docs-content diamond-content">
 		{{ partial "main/page-header.html" . }}
-		<div class="article-body">
+		<div class="article-body"{{ range $name, $value := partial "main/scroll-spy.html" . }} {{ printf "%s=%q" $name $value | safeHTMLAttr }}{{ end }}>
 			{{ .Content }}
 		</div>
 		{{ if site.Params.doks.editPage -}}

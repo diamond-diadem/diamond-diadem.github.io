@@ -1,0 +1,52 @@
+// Keyboard focus: the skip link, and the rings the theme takes away.
+//
+// Doks sets $input-btn-focus-box-shadow to none and .btn-link:focus to no
+// outline, so Bootstrap buttons, close buttons and fields showed no sign of
+// focus. They get the site's ring back (the one of the menus, drawers and
+// catalog): a 2px outline in the link color, 10:1 on the paper and 7.8:1 on
+// the dark page.
+
+// Above the header, the drawers and the cookie banner
+$skip-link-layer: 2100;
+
+// Hidden until focused (Bootstrap's .visually-hidden-focusable), then a pill
+// over the top left corner of the header, out of the page flow
+.skip-link:focus {
+    position: fixed !important;
+    z-index: $skip-link-layer;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    background-color: $link-color;
+    color: $white;
+    font-family: $font-family-ui;
+    font-weight: 600;
+    text-decoration: none;
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.btn-link:focus-visible,
+.btn-close:focus-visible,
+.form-control:focus-visible {
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+}
+
+@include color-mode(dark) {
+    .skip-link:focus {
+        background-color: $link-color-dark;
+        // The dark page color on sage green: 7.8:1
+        color: $body-bg-dark;
+        outline-color: $link-color-dark;
+    }
+
+    .btn:focus-visible,
+    .btn-link:focus-visible,
+    .btn-close:focus-visible,
+    .form-control:focus-visible {
+        outline-color: $link-color-dark;
+    }
+}

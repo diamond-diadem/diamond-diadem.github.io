@@ -264,6 +264,47 @@ $consent-layer: 2000;
     }
 }
 
+// Phones, and short screens such as a laptop zoomed to 200%: the card keeps
+// all its content but tightens (smaller title and text, less padding, the two
+// choices always side by side), so it leaves more of the first screen to the
+// page: on phones from 320 to 390px wide it covered 36 to 70% of it.
+$consent-compact: "(max-width: #{breakpoint-max(sm)}), (max-height: 40rem)";
+
+@media #{$consent-compact} {
+    .cookie-banner {
+        padding: 1rem 1rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .cookie-banner__title {
+        margin-bottom: 0.35rem;
+        font-size: 1rem;
+
+        .brand-mark {
+            width: 1.6rem;
+            height: 1.3rem;
+        }
+    }
+
+    .cookie-banner .consent-close {
+        top: 0.25rem;
+        right: 0.25rem;
+    }
+
+    .cookie-banner details.cookie-banner__details {
+        margin-top: 0.25rem;
+    }
+
+    .cookie-banner__actions {
+        grid-template-columns: 1fr 1fr;
+        margin-top: 0.75rem;
+
+        .home-button {
+            padding-inline: 0.75em;
+        }
+    }
+}
+
 // Dialogs: a raised card centered over a veil of the page
 .consent-overlay {
     position: fixed;
