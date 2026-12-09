@@ -151,7 +151,7 @@ Cette solution correspond visuellement à la solution analytique calculée plus 
 La présente sous-section examine un ensemble plus complexe de conditions aux limites, tel que défini dans le [tutoriel officiel](https://docs.fenicsproject.org/dolfinx/v0.10.0.post5/python/demos/demo_poisson.html) :
 
 - $g = \sin(5x)$
-- $f = 10 \exp(-((x - 0,5)^2 + (y - 0,5)^2)/0,02)$
+- $f = 10\, e^{-((x - 0,5)^2 + (y - 0,5)^2)/0,02}$
 
 Le fichier d'entrée `demo_poisson_2.py` définissant cette simulation est identique au précédent, à l'exception de la partie qui implémente les expressions des fonctions $g$ et $f$ :
 

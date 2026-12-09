@@ -20,7 +20,9 @@
 h1.page-header__title {
     margin: 0;
     font-size: 2rem;
-    font-size: clamp(2rem, 1.6rem + 1.75vw, 2.875rem);
+    // About 27px on a 360px phone (18 characters a line, not one long word)
+    // up to 46px from about 1100px, as before
+    font-size: clamp(1.625rem, 1.1rem + 2.6vw, 2.875rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;

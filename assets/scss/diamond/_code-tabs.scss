@@ -1,0 +1,152 @@
+// Tabs to a code's own pages, under its header (main/code-tabs.html), drawn
+// after statamic.dev's tabs: small capitals in the interface font, each
+// with its icon, the current one filled with a tint of the link colour. They sit in one rounded tray, centred on a
+// hairline that parts the header from the text. Bootstrap's .nav-pills
+// draws them; only its variables and the tray are the site's.
+
+$code-tabs-tint: rgba($primary, 0.09);
+$code-tabs-tint-dark: rgba($link-color-dark, 0.16);
+
+// The hairline runs out from both sides of the tray; on a narrow screen it
+// shrinks away rather than pushing the tray
+.code-tabs {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    // The header keeps its full margin on codes with one page; here the row
+    // takes part of it, so header and tabs read as one block
+    margin-top: -0.75rem;
+    margin-bottom: 2.25rem;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1 1 0;
+        min-width: 0;
+        border-top: 1px solid var(--bs-border-color);
+    }
+}
+
+.code-tabs__list {
+    --bs-nav-link-padding-x: 1rem;
+    --bs-nav-link-padding-y: 0.5rem;
+    --bs-nav-link-font-weight: 600;
+    --bs-nav-link-color: var(--page-muted);
+    --bs-nav-link-hover-color: var(--bs-body-color);
+    --bs-nav-pills-border-radius: 0.45rem;
+    --bs-nav-pills-link-active-color: var(--bs-body-color);
+    --bs-nav-pills-link-active-bg: #{$code-tabs-tint};
+
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.7rem;
+    background-color: var(--bs-body-bg);
+    font-family: $font-family-ui;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+// Doks sets every .nav-item .nav-link at 1.125rem below lg, for its header
+// menu: the tabs keep the tray's size
+.code-tabs__list .nav-item .code-tabs__link {
+    font-size: inherit;
+}
+
+.code-tabs__link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+
+    // A faint fill answers the pointer, lighter than the current tab's
+    &:not(.active):hover {
+        background-color: rgba($body-color, 0.04);
+    }
+
+    // Bootstrap's focus shadow is turned off by the theme; drawn inside the
+    // pill so the tray does not clip it
+    &:focus-visible {
+        outline: 2px solid $link-color;
+        outline-offset: -2px;
+        box-shadow: none;
+    }
+}
+
+.code-tabs__icon {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    stroke-width: 1.75;
+}
+
+// The current tab's icon takes the link colour, the one accent of the row
+.code-tabs__link.active .code-tabs__icon {
+    color: var(--bs-link-color);
+}
+
+@include color-mode(dark) {
+    .code-tabs__list {
+        --bs-nav-pills-link-active-bg: #{$code-tabs-tint-dark};
+    }
+
+    .code-tabs__link {
+        &:not(.active):hover {
+            background-color: rgba($body-color-dark, 0.06);
+        }
+
+        &:focus-visible {
+            outline-color: $link-color-dark;
+        }
+    }
+}
+
+// On phones the hairlines would be stubs: the tray takes the whole width
+// instead, shared equally by its tabs, set tighter
+@include media-breakpoint-down(sm) {
+    .code-tabs::before,
+    .code-tabs::after {
+        content: none;
+    }
+
+    .code-tabs__list {
+        --bs-nav-link-padding-x: 0.5rem;
+
+        flex: 1 1 auto;
+        letter-spacing: 0.06em;
+    }
+
+    .code-tabs__list .nav-item {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .code-tabs__link {
+        justify-content: center;
+        gap: 0.4rem;
+    }
+}
+
+// The icons only decorate: on the narrowest phones they give their room to
+// the labels (the French ones are the longest), set tighter still
+@media (max-width: 359.98px) {
+    .code-tabs__list {
+        --bs-nav-link-padding-x: 0.375rem;
+
+        letter-spacing: 0.04em;
+    }
+
+    .code-tabs__icon {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .code-tabs__link {
+        transition: none;
+    }
+}

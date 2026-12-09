@@ -11,4 +11,4 @@
     {{- $attrs = printf `%s %s="%s"` $attrs $k (string $v | htmlEscape) -}}
   {{- end -}}
 {{- end -}}
-<h{{ .Level }} id="{{ .Anchor }}"{{ $attrs | safeHTMLAttr }}><a class="heading-anchor heading-anchor--h{{ .Level }}" href="#{{ .Anchor }}" aria-label="{{ T "heading_link" }}"></a>{{ .Text }}</h{{ .Level }}>
+<h{{ .Level }} id="{{ .Anchor }}"{{ $attrs | safeHTMLAttr }}><a class="heading-anchor heading-anchor--h{{ .Level }}" href="#{{ .Anchor }}" aria-label="{{ T "heading_link" }}"></a>{{ partial "main/french-spacing.html" (dict "text" .Text "lang" .Page.Language.Lang) }}</h{{ .Level }}>

@@ -19,7 +19,7 @@
     </p>
     {{ end }}
     {{ printf "<%s class=%q>" $heading "home-card__title" | safeHTML -}}
-      <a class="home-card__link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <a class="home-card__link" href="{{ .RelPermalink }}">{{ partial "main/french-spacing.html" (dict "text" (.Title | htmlEscape) "lang" .Language.Lang) }}</a>
     {{- printf "</%s>" $heading | safeHTML }}
     {{ with .Params.summary }}<p class="home-card__text">{{ replaceRE `\s*<br\s*/?>\s*` " · " . | plainify }}</p>{{ end }}
     {{ if $.featured }}

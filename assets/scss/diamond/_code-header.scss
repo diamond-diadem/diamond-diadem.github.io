@@ -70,7 +70,9 @@
     display: block;
     width: auto;
     max-width: 100%;
-    height: clamp(4.5rem, 20vw, 7rem);
+    // Square emblems look small at a wordmark's height: on phones the box
+    // keeps 5.5rem, enough to outweigh the back link and meta line around it
+    height: clamp(5.5rem, 22vw, 7rem);
     margin-inline: auto;
     object-fit: contain;
 }

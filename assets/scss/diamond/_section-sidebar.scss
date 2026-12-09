@@ -140,7 +140,7 @@ $sidebar-nav-duration: 0.15s;
     border-radius: 0.25rem;
 }
 
-.sidebar-nav__link[aria-current="page"] {
+.sidebar-nav__link[aria-current] {
     color: var(--bs-body-color);
     font-weight: 600;
 }
@@ -223,7 +223,7 @@ details.sidebar-nav__group {
 
     .sidebar-nav__link:hover,
     .sidebar-nav__link:focus-visible,
-    .sidebar-nav__link[aria-current="page"],
+    .sidebar-nav__link[aria-current],
     .sidebar-nav__link--top {
         color: var(--bs-body-color);
     }

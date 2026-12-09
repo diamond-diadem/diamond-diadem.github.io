@@ -2,13 +2,16 @@
   The ancestors of a page as breadcrumb items, from its section down to its
   parent. Overrides the Doks partial: the trail starts at the section, as on
   statamic.dev, not at the home page, and every step takes its page's title,
-  so translated section names show as such.
+  so translated section names show as such. A step with no page of its own
+  (a codes category, `build.render: never`) is named but not linked.
 
   @param {page} . The page whose ancestors are listed.
 */ -}}
 {{ with .Parent -}}
   {{- if not .IsHome -}}
   {{ partial "main/breadcrumb.html" . -}}
-  <li class="breadcrumb-item"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  <li class="breadcrumb-item">
+    {{- if .RelPermalink }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ else }}{{ .LinkTitle }}{{ end -}}
+  </li>
   {{ end -}}
 {{ end -}}

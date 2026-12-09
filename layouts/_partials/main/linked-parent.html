@@ -1,0 +1,15 @@
+{{- /*
+  Returns the nearest ancestor of a page that has a page of its own, skipping
+  those that are not rendered (a codes category, `build.render: never`); the
+  home page and nothing count as none.
+
+  @param {page} . The page.
+  @returns {page|false}
+*/ -}}
+{{- $up := false -}}
+{{- with .Parent -}}
+  {{- if not .IsHome -}}
+    {{- if .RelPermalink }}{{ $up = . }}{{ else }}{{ $up = partial "main/linked-parent.html" . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $up -}}

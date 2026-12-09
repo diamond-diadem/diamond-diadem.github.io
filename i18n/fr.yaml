@@ -12,6 +12,7 @@ get_started: Example Guide
 written_by: Par
 and: et
 last_updated: Dernière mise à jour le
+updated_on: Mis à jour le
 read_in: Aussi disponible en
 location: à
 minute: minutes
@@ -37,6 +38,7 @@ faq: Foire aux questions
 
 ### Sections ###
 section_description: Description
+code_pages: Pages du code
 
 ### Codes catalog ###
 # Physical scales, smallest first, with the typical length each one models

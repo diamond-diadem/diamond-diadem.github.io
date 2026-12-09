@@ -7,7 +7,7 @@
 */ -}}
 {{- $html := printf "<details%s>\n  <summary>%s</summary>\n  %s\n</details>"
   (cond (ne (.Get 1) nil) (printf " %s" (.Get 1)) "")
-  (.Get 0 | default "" | markdownify)
+  (partial "main/french-spacing.html" (dict "text" (.Get 0 | default "" | markdownify) "lang" .Page.Language.Lang))
   (.Inner | markdownify) -}}
 {{- if not (.Get 0) }}{{ errorf "No summary provided" }}{{ end -}}
 {{- if not .Inner }}{{ errorf "No details provided" }}{{ end -}}

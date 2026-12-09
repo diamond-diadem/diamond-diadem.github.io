@@ -1,10 +1,14 @@
 {{- /*
   Renders one sidebar entry for a page inside a section's menu, recursing
-  into the page's own children when it has any (`.IsBranch`). Branches are
-  native disclosures (<details>), open on the path to the current page, so
-  they expand and collapse without JS. A node whose own body has content
-  gets a "Description" entry linking to itself, listed first among its
-  children (see section-page-link.html).
+  into the page's own children when it lists any. Branches are native
+  disclosures (<details>), open on the path to the current page, so they
+  expand and collapse without JS. A node whose own body has content gets a
+  "Description" entry linking to itself, listed first among its children
+  (see section-page-link.html).
+
+  A branch whose children are all `sidebar_hidden` (a code, whose Usage page
+  is reached from the tabs on the code page) is a plain link instead, marked
+  as the current location on any page below it.
 
   @param {page}   page        The page to render.
   @param {string} currentDir  Directory of the page being rendered, for fuzzy active-state matching.
@@ -17,7 +21,9 @@
 {{- $currentPath := .currentPath -}}
 {{- $level := cond (.top | default false) "top" "nested" -}}
 {{- $label := or $page.LinkTitle $page.Title -}}
-{{- if $page.IsBranch -}}
+{{- $children := slice -}}
+{{- if $page.IsBranch }}{{ $children = partial "sidebar/visible-pages" $page }}{{ end -}}
+{{- if $children -}}
   {{- $active := partial "sidebar/is-active" (dict "currentDir" $currentDir "currentPath" $currentPath "candidate" $page) -}}
   <li class="sidebar-nav__item">
     <details class="sidebar-nav__group"{{ if or $active .open }} open{{ end }}>
@@ -27,16 +33,22 @@
       </summary>
       <ul class="sidebar-nav__children">
         {{ partial "sidebar/section-page-link.html" (dict "section" $page "label" (T "section_description") "currentPath" $currentPath) }}
-        {{- range partial "sidebar/visible-pages" $page }}
+        {{- range $children }}
           {{ partial "sidebar/menu-item.html" (dict "page" . "currentDir" $currentDir "currentPath" $currentPath "open" $.open) }}
         {{- end }}
       </ul>
     </details>
   </li>
 {{- else -}}
-  {{- $active := partial "sidebar/is-active" (dict "currentDir" $currentDir "currentPath" $currentPath "candidate" $page "exact" true) -}}
+  {{- $isPage := partial "sidebar/is-active" (dict "currentDir" $currentDir "currentPath" $currentPath "candidate" $page "exact" true) -}}
+  {{- $current := "" -}}
+  {{- if $isPage -}}
+    {{- $current = "page" -}}
+  {{- else if and $page.IsBranch (partial "sidebar/is-active" (dict "currentDir" $currentDir "currentPath" $currentPath "candidate" $page)) -}}
+    {{- $current = "true" -}}
+  {{- end -}}
   <li class="sidebar-nav__item">
-    <a class="sidebar-nav__link sidebar-nav__link--{{ $level }}" href="{{ $page.Permalink }}"{{ if $active }} aria-current="page"{{ end }}>
+    <a class="sidebar-nav__link sidebar-nav__link--{{ $level }}" href="{{ $page.Permalink }}"{{ with $current }} aria-current="{{ . }}"{{ end }}>
       {{- with $page.Params.tablerIcon }}{{ partial "inline-svg" (dict "src" . "class" "svg-inline-sidebar") }}{{ end -}}
       {{- partial "main/code-icon.html" (dict "page" $page "class" "sidebar-icon") -}}
       {{ $label -}}

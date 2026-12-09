@@ -151,7 +151,7 @@ This solution visually corresponds to the analytical solution computed above ($u
 The present subsection considers a more complex set of boundary conditions, as defined in the [original tutorial](https://docs.fenicsproject.org/dolfinx/v0.10.0.post5/python/demos/demo_poisson.html):
 
 - $g = \sin(5x)$
-- $f = 10 \exp(-((x - 0.5)^2 + (y - 0.5)^2)/0.02)$
+- $f = 10\, e^{-((x - 0.5)^2 + (y - 0.5)^2)/0.02}$
 
 The input file `demo_poisson_2.py` defining this simulation is identical to the previous one except for the part that implements $g$ and $f$ functions' expressions:
 

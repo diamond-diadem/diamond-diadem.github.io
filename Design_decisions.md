@@ -171,9 +171,19 @@ the text column leaves beside the text, never into the sidebars.
 **Breadcrumb trail.** Pages inside the Services sections (sections the main
 menu lists under a parent entry; not the sections' own pages, where the trail
 would repeat the title) open with the trail from their section to themselves,
-in the row above the title: small capitals in the interface font, steps
-parted by the chevron the sidebar's branches use. Other pages keep the row
-empty, so the title stays put.
+in the row above the title: the steps' titles in their own case (capital
+first letter, as statamic.dev writes them), in the interface font at the
+sidebar's size, the current page bolder, steps parted by the chevron the
+sidebar's branches use. Other pages keep the row empty, so the title stays
+put. The trail was first set in small capitals, like the sidebar and rail
+labels; on phones, where it wraps over three lines, the capitals read as
+shouting, and they hid the titles' own case (FEniCS, n2p2). A step with no
+page of its own (a codes category) is named, not linked.
+
+Below `md` the trail gives way to one muted link back to the nearest
+ancestor with a page ("‹ FEniCS"), as GOV.UK's breadcrumbs do on small
+screens: the full trail wrapped over three lines there and outweighed the
+page's own title or logo.
 
 **Replaces** "The sidebar flanks the text and steps back while reading": the
 article block centred on the screen, a sidebar up to 22rem wide set 5rem from
@@ -501,3 +511,59 @@ without moving focus.
 `assets/scss/diamond/_focus.scss`, `main/scroll-spy.html` and
 `main/has-contents-rail.html`, `assets/js/search-modal.js`.
 
+
+## A code's own pages are tabs on the code page, not sidebar entries
+
+**Decision.** The codes sidebar lists each code once, as a link to its
+description. A code's own pages (Usage, and any later one) keep the code's
+centred header, and under it tabs (Description, Usage) switch between them,
+drawn after statamic.dev's tabs: small capitals in the interface font,
+each with an icon, the current one filled with a tint of the
+link colour and its icon in that colour. They sit in one rounded tray,
+centred on a hairline that parts the header from the text. On phones the
+tray takes the whole width, its tabs sharing it equally, and below 360px
+the icons give way so the French labels fit. The markup is plain links in
+Bootstrap's `.nav-pills`, styled through its variables, the current one
+marked `aria-current="page"`. A code with a single page shows no tray. In the sidebar, the code stays marked (bold,
+`aria-current="true"`) on its Usage page.
+
+**Why.** When the tutorials moved under their codes, every code became a
+branch of three rows (name, Description, Usage): about 90 rows for 30
+codes, the same two words repeated down the list, and the code names, what
+readers scan for, lost among them. Four options were weighed: only the
+current code unfolded, a Usage link on the code's row, these tabs, and a
+sidebar swapping to the open code's pages. Tabs keep the sidebar a plain
+catalog, put the code's pages where the reader already is once a code is
+chosen, and take more pages (installation, examples) without growing the
+sidebar. They are links, not ARIA tabs, so they work without JS. The page's
+name is added to the logo heading for screen readers, as the header no
+longer shows the tutorial's title. A first version reused Doks' underlined
+`.nav-tabs`: it looked like the Apptainer/Docker tabs in the text below, so
+a page switch and an in-text switch could not be told apart, and the thin
+underline was lost under the large logo.
+
+**Where in the code.** `main/code-tabs.html`, `main/code-of.html`,
+`main/code-header.html`, `main/code-page.html`, `sidebar/menu-item.html`
+(a branch with no listed children is a link), the `cascade` in
+`content/codes/_index.*.md`, `assets/scss/diamond/_code-tabs.scss`.
+
+## Phones: lighter page meta, smaller titles, French spaces that hold
+
+**Decision.** The meta line says "Updated Dec 9, 2026" / "Mis à jour le
+9 déc. 2026" (medium date, in a `<time>`); on phones its labels are kept for
+screen readers only, the calendar and globe icons standing for them, so the
+date and the language pill share one line. Page and hero titles step down
+to about 27px on a 360px phone (up to the same 46px and 52px on desktops).
+Code logos keep at least 5.5rem. French titles, headings, details summaries
+and FAQ questions get a no-break space before ? ! : ; » and after «
+(`main/french-spacing.html`); the body text is left as written, so code
+blocks are never touched.
+
+**Why.** On a phone, "Dernière mise à jour le 9 décembre 2026" took a line
+of its own, titles at 32px held one long word per line, the breadcrumb and
+meta outweighed a square logo, and "Qu'est-ce qu'un conteneur ?" left its
+question mark alone on the second line.
+
+**Where in the code.** `main/page-meta.html`, `_page-meta.scss`,
+`_page-header.scss`, `_home.scss` (`.page-hero__title`),
+`_code-header.scss`, `main/french-spacing.html` and its callers.

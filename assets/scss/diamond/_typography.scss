@@ -38,3 +38,25 @@ h6 {
 .site-footer {
     font-family: $font-family-ui;
 }
+
+// MathJax cannot break a formula: one wider than the column scrolls in its
+// own box rather than widening the page on phones. Inline formulas have no
+// such box, so they are written to fit.
+mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+// The copy MathJax keeps for screen readers is clipped out of sight but still
+// laid out, wider than the formula: held to it, it no longer widens the page
+mjx-assistive-mml {
+    max-width: 100%;
+}
+
+// A bare URL or a file path is one word longer than a phone's line: it may
+// break where it overflows, and only there. Not "anywhere", which would also
+// let table columns shrink to a letter rather than scroll.
+.article-body {
+    overflow-wrap: break-word;
+}

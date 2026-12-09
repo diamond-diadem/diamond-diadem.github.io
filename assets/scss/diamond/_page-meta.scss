@@ -92,9 +92,10 @@ $page-meta-separator: 1.5rem;
     opacity: 0.75;
 }
 
-// Phones: the globe icon and the language pill say "other language" on
-// their own, so the label is kept for screen readers only and the whole
-// meta fits on a single line instead of wrapping into a ragged second row
+// Phones: the calendar beside a date and the globe beside a language pill
+// say "updated" and "other language" on their own, so their labels are kept
+// for screen readers only and the whole meta fits on a single line instead
+// of wrapping into a ragged second row
 @include media-breakpoint-down(sm) {
     .page-meta__label {
         @include visually-hidden;
@@ -103,6 +104,12 @@ $page-meta-separator: 1.5rem;
 
 .page-meta__label {
     margin-right: 0.4em;
+}
+
+// The date reads on from its label as one phrase, spaced by the written
+// space that screen readers also need
+.page-meta__updated .page-meta__label {
+    margin-right: 0;
 }
 
 // The title's own bottom margin would otherwise collapse with page-meta's

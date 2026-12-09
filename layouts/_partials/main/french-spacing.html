@@ -1,0 +1,17 @@
+{{- /*
+  French sets a space before ? ! : ; and » and after «, which must not break:
+  on a narrow screen the sign would otherwise start a line alone ("Qu'est-ce
+  qu'un conteneur" / "?"). The written space becomes a no-break space on
+  French pages; other languages are returned unchanged. Applied to the short
+  lines where an orphan shows (titles, headings, summaries), not to whole
+  pages, whose code blocks must stay as written.
+
+  @param {HTML}   text The text as HTML: escape plain text (a title) first.
+  @param {string} lang The page's language code.
+  @returns {HTML}
+*/ -}}
+{{- $text := .text -}}
+{{- if eq .lang "fr" -}}
+  {{- $text = $text | replaceRE `[ \x{00A0}]+([?!:;»])` "\u00a0$1" | replaceRE `«[ \x{00A0}]+` "«\u00a0" -}}
+{{- end -}}
+{{- return ($text | safeHTML) -}}

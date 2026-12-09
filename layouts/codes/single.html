@@ -1,10 +1,10 @@
 {{- /*
-  A page inside /codes: a code that is a single page, or a sub-page of a code
-  such as its Usage tutorial, which reads like any other content page. Only a
-  code page carries `scale` (its catalog group).
+  A page inside /codes: a code that is a single page, or one of a code's own
+  pages, such as its Usage tutorial, which keeps the code's header and tabs
+  (see main/code-page.html).
 */ -}}
 {{ define "main" }}
-	{{ if .Params.scale }}
+	{{ if partial "main/code-of.html" . }}
 		{{ partial "main/code-page.html" . }}
 	{{ else }}
 		{{ partial "main/content-page.html" . }}

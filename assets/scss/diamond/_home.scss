@@ -364,7 +364,8 @@ a.home-card__link {
 h1.page-hero__title {
     max-width: 20ch;
     margin: 0 0 1rem;
-    font-size: clamp(2rem, 1.5rem + 2.25vw, 3.25rem);
+    // Steps down on phones like the page titles (see _page-header.scss)
+    font-size: clamp(1.75rem, 1.1rem + 2.9vw, 3.25rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;

@@ -4,6 +4,10 @@
   main/has-breadcrumb-trail.html); on the others the content grid keeps its
   row empty, so the title stays put.
 
+  On phones the whole trail would wrap over three lines and outweigh the
+  page's own title: it gives way to one link back to the nearest ancestor
+  with a page, as GOV.UK's breadcrumbs do on small screens.
+
   @param {page} . The page being rendered.
 */ -}}
 {{- if partial "main/has-breadcrumb-trail.html" . -}}
@@ -12,5 +16,11 @@
     {{ partial "main/breadcrumb.html" . -}}
     <li class="breadcrumb-item active" aria-current="page">{{ .LinkTitle }}</li>
   </ol>
+  {{- with partial "main/linked-parent.html" . }}
+  <a class="content-breadcrumb__back" href="{{ .RelPermalink }}">
+    {{- partial "home/icon.html" (dict "name" "tabler-icons/outline/chevron-left" "class" "content-breadcrumb__back-icon") -}}
+    {{ .LinkTitle -}}
+  </a>
+  {{- end }}
 </nav>
 {{- end -}}

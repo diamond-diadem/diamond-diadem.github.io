@@ -1,6 +1,15 @@
 ---
 title: Codes et logiciels
 sidebar_expanded: true
+# A code's own pages (Usage) are reached from the tabs on the code page, so
+# the sidebar lists the code alone; their tab shows a terminal unless they
+# set their own tablerIcon
+cascade:
+  - target:
+      path: "/codes/*/*/**"
+    params:
+      sidebar_hidden: true
+      tablerIcon: tabler-icons/outline/terminal-2
 aliases:
   - /codes/home/
   - /codes/start-here/home/
