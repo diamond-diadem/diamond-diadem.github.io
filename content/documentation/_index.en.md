@@ -15,9 +15,10 @@ Here are the links for quick access to the documentation section for the tools y
 - [Installing Guix]({{% ref "/documentation/install/install-guix/" %}})
 - [Using an Apptainer image]({{% ref "/documentation/use/apptainer-image/" %}})
 - [Using a Guix package]({{% ref "/documentation/use/guix-package/" %}})
+- [Using AiiDA]({{% ref "/documentation/use/aiida" %}})
 - [Frequently asked questions (FAQ)]({{% ref "/faqs" %}})
 - [ML notebooks]({{% ref "/notebooks/ml-training" %}}): ML applied to materials science, from data quality to Bayesian optimization
 
-## Image-specific tutorials
+## Tutorials by code
 
-{{< documentation-catalog >}}
+The tutorial for each code, under *Usage*, is on [its page in Codes]({{% ref "/codes" %}}).

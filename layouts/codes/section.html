@@ -1,0 +1,12 @@
+{{- /*
+  A section inside /codes. A code that has sub-pages (Usage) is a section, and
+  is drawn like a code that is one page (see codes/single.html); the tag
+  sections and the landing page are not.
+*/ -}}
+{{ define "main" }}
+	{{ if .Params.scale }}
+		{{ partial "main/code-page.html" . }}
+	{{ else }}
+		{{ partial "main/content-page.html" . }}
+	{{ end }}
+{{ end }}

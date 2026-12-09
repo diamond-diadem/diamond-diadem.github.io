@@ -16,9 +16,10 @@ Voici les liens pour accéder rapidement à la section de documentation des outi
 - [Installation de Guix](/documentation/install/install-guix/)
 - [Utiliser une image Apptainer](/documentation/use/apptainer-image/)
 - [Utiliser un paquet Guix](/documentation/use/guix-package/)
+- [Utiliser AiiDA]({{% ref "/documentation/use/aiida" %}})
 - [Foire aux questions (FAQ)]({{% ref "/faqs" %}})
 - [Notebooks ML]({{% ref "/notebooks/ml-training" %}}) : le ML appliqué à la science des matériaux, de la qualité des données à l'optimisation bayésienne
 
-## Tutoriels spécifiques par image
+## Tutoriels par code
 
-{{< documentation-catalog >}}
+Le tutoriel de chaque code, sous *Utilisation*, se trouve sur [sa page dans Codes]({{% ref "/codes" %}}).

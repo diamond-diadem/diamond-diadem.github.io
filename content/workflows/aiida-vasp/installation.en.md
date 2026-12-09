@@ -76,7 +76,7 @@ verdi daemon start
 verdi plugin list aiida.workflows
 ```
 
-For sustained use on a cluster, adapt the storage, messaging system, and AiiDA services to your infrastructure. A [DIAMOND tutorial on containerized AiiDA]({{% ref "documentation/by-container/aiida" %}}) provides a starting point for container-based installations.
+For sustained use on a cluster, adapt the storage, messaging system, and AiiDA services to your infrastructure. A [DIAMOND tutorial on containerized AiiDA]({{% ref "/documentation/use/aiida" %}}) provides a starting point for container-based installations.
 
 You need to register the following once:
 

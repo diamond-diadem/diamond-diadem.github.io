@@ -1,23 +1,12 @@
 {{- /*
-  A code page: the content grid of every content page (see
-  main/content-page.html), opened by the code's own centred header instead of
-  the page header. The body opens with what a container is, written once in
-  the headless page codes/what-is-a-container for every code.
+  A page inside /codes: a code that is a single page, or a sub-page of a code
+  such as its Usage tutorial, which reads like any other content page. Only a
+  code page carries `scale` (its catalog group).
 */ -}}
 {{ define "main" }}
-	<div class="content-grid">
-		{{ partial "main/section-sidebar.html" . }}
-		{{ partial "main/breadcrumb-trail.html" . }}
-		<main id="main-content" class="docs-content codes-content diamond-content">
-			{{ partial "main/code-header.html" . }}
-			{{ with .Params.lead -}}
-			<p class="lead">{{ . | safeHTML }}</p>
-			{{ end -}}
-			<div class="article-body"{{ range $name, $value := partial "main/scroll-spy.html" . }} {{ printf "%s=%q" $name $value | safeHTMLAttr }}{{ end }}>
-				{{ with site.GetPage "/codes/what-is-a-container" }}{{ .Content }}{{ end }}
-				{{ .Content }}
-			</div>
-		</main>
-		{{ partial "main/article-rail.html" . }}
-	</div>
+	{{ if .Params.scale }}
+		{{ partial "main/code-page.html" . }}
+	{{ else }}
+		{{ partial "main/content-page.html" . }}
+	{{ end }}
 {{ end }}

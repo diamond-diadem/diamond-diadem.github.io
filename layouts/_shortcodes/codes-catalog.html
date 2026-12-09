@@ -8,7 +8,7 @@
   on its own.
 */ -}}
 {{- $items := slice -}}
-{{- range .Page.RegularPagesRecursive -}}
+{{- range where (where site.Pages "Section" "codes") "Params.scale" "ne" nil -}}
   {{- $items = $items | append (dict
     "page" .
     "tagline" .Params.tagline

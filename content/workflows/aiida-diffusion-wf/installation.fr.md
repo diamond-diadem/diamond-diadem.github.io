@@ -30,7 +30,7 @@ apptainer pull lammps-2Apr2025_serial.sif oras://gricad-registry.univ-grenoble-a
 
 #### Configuration d’AiiDA
 
-Ce workflow utilise le moteur AiiDA, qui permet de soumettre des calculs sur des clusters HPC distants. Pour simplifier l’installation, nous recommandons d’utiliser la version conteneurisée de `aiida-core`. Cela peut être fait en suivant [ce tutoriel](https://diamond-diadem.github.io/documentation/by-container/aiida/) sur le site DIAMOND.
+Ce workflow utilise le moteur AiiDA, qui permet de soumettre des calculs sur des clusters HPC distants. Pour simplifier l’installation, nous recommandons d’utiliser la version conteneurisée de `aiida-core`. Cela peut être fait en suivant [ce tutoriel]({{% ref "/documentation/use/aiida" %}}) sur le site DIAMOND.
 
 Vous devez suivre toutes ces étapes pour pouvoir lancer les workflows fournis ici :
 

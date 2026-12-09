@@ -3,29 +3,20 @@
   logo (see code-header.html): icon.<ext>, plus icon-dark.<ext> when the
   icon needs another version in dark mode.
 
-  A code page holds its own icon. A tutorial shows the icon of the code its
-  `code` front matter names (see tutorial-code.html), or its own when it is
-  a bundle about something that has no code page, such as AiiDA. Codes and tutorials without an icon are reported at build time.
+  A code page holds its own icon, and so does a page about something that has no code page, such as AiiDA. A code without an icon is reported at build time.
 
   Called through partialCached, once per page.
 
   @param {page} . Any page; most have no icon and return an empty dict.
   @returns {dict} "light" and, when there is one, "dark" image resources.
 */ -}}
-{{- $source := . }}
-{{- if .Params.code }}
-  {{- $source = partialCached "main/tutorial-code.html" . . }}
-{{- end }}
-
 {{- $files := dict }}
-{{- with $source }}
-  {{- with .Resources.GetMatch "icon.*" }}{{ $files = merge $files (dict "light" .) }}{{ end }}
-  {{- with .Resources.GetMatch "icon-dark.*" }}{{ $files = merge $files (dict "dark" .) }}{{ end }}
-{{- end }}
+{{- with .Resources.GetMatch "icon.*" }}{{ $files = merge $files (dict "light" .) }}{{ end }}
+{{- with .Resources.GetMatch "icon-dark.*" }}{{ $files = merge $files (dict "dark" .) }}{{ end }}
 
-{{- $needsIcon := and .IsPage (or (eq .Section "codes") .Params.category) }}
+{{- $needsIcon := and (eq .Section "codes") .Params.scale }}
 {{- if and $needsIcon (not $files.light) }}
-  {{- warnf "%s has no icon: add icon.<ext> to its folder (or, for a tutorial, `code: <code folder>` to its front matter)" .File.Path }}
+  {{- warnf "%s has no icon: add icon.<ext> to its folder" .File.Path }}
 {{- end }}
 {{- if and $files.dark (not $files.light) }}
   {{- warnf "%s has an icon-dark file but no icon file for light mode" .File.Path }}

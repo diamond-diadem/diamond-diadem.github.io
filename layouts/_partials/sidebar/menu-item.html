@@ -21,7 +21,10 @@
   {{- $active := partial "sidebar/is-active" (dict "currentDir" $currentDir "currentPath" $currentPath "candidate" $page) -}}
   <li class="sidebar-nav__item">
     <details class="sidebar-nav__group"{{ if or $active .open }} open{{ end }}>
-      <summary class="sidebar-nav__toggle sidebar-nav__toggle--{{ $level }}">{{ $label }}</summary>
+      <summary class="sidebar-nav__toggle sidebar-nav__toggle--{{ $level }}">
+        {{- partial "main/code-icon.html" (dict "page" $page "class" "sidebar-icon") -}}
+        {{ $label -}}
+      </summary>
       <ul class="sidebar-nav__children">
         {{ partial "sidebar/section-page-link.html" (dict "section" $page "label" (T "section_description") "currentPath" $currentPath) }}
         {{- range partial "sidebar/visible-pages" $page }}

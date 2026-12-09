@@ -54,6 +54,6 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
 - Each layout's `<main>` carries `id="main-content"`, the skip link's
   target (`main/page-top.html`, which also places the cookie banner).
 - Every code page opens with the container explainer, the headless bundle
-  `content/codes/what-is-a-container` (rendered by `codes/single.html`).
+  `content/codes/what-is-a-container` (rendered by `main/code-page.html`).
 - Each `content/codes/<folder>` is a catalog tag (`tag` front matter +
   `icon.svg`, read by `main/code-tags.html`): never hard-code tag names.
