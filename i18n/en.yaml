@@ -52,9 +52,16 @@ code_scale_macroscopic_size: "≥ 1 mm"
 catalog_filter_legend: Show
 catalog_filter_empty: Nothing to show with every tag turned off.
 catalog_filter_reset: Show all
+# Search field of the codes catalog
+catalog_search_codes: Search the codes
+catalog_search_placeholder: Search by name or topic
+catalog_search_empty: Nothing matches this search with the tags turned on.
 codes_count:
   one: "{{ .Count }} code"
   other: "{{ .Count }} codes"
+code_request_title: "Not on the list?"
+code_request_text: "Tell us which code you need and we will look into adding it."
+code_request_action: "Suggest a code"
 tutorials_count:
   one: "{{ .Count }} tutorial"
   other: "{{ .Count }} tutorials"

@@ -36,7 +36,8 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
   allowed: `PATH=$PWD/node_modules/.bin:$PATH hugo --gc -d <scratch dir>`
   (`sass` comes from `node_modules/.bin`; without it Hugo silently reuses the
   cached CSS, so add `--ignoreCache` when in doubt). A running `hugo server`
-  holds the build lock: add `--noBuildLock`.
+  holds the build lock: add `--noBuildLock`, and drop `--gc`, which deletes
+  `resources/_gen` images the server still uses (it then fails until restarted).
 - `npm run lint` is **not enforced**: do not reformat files with it.
 
 ## Layout and content

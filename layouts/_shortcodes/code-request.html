@@ -1,0 +1,16 @@
+{{- /*
+  Closing slot of a catalog, for the visitor whose code is not listed: where a code the visitor did not find would
+  stand. It echoes the cells above (same border, same radius) but dashed,
+  which reads as "empty place" without a word, and offers the one way out:
+  the contact page. Texts live in i18n so both languages stay in step.
+  The icon is an inline SVG (no JS, inherits the text color).
+*/ -}}
+{{- $contact := site.GetPage "/contact" -}}
+<aside class="catalog-request" aria-labelledby="catalog-request-title">
+  {{ partial "inline-svg" (dict "src" "tabler-icons/outline/bulb" "class" "catalog-request__icon") }}
+  <div class="catalog-request__body">
+    <h2 class="catalog-request__title" id="catalog-request-title">{{ i18n "code_request_title" }}</h2>
+    <p class="catalog-request__text">{{ i18n "code_request_text" }}</p>
+  </div>
+  <a class="home-button home-button--secondary catalog-request__action" href="{{ $contact.RelPermalink }}">{{ i18n "code_request_action" }}</a>
+</aside>

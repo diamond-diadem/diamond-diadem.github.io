@@ -1,4 +1,5 @@
-// Tag filter of the catalogs (main/catalog-filter.html, catalog-filter.js):
+// Filters of the catalogs (catalog-filter.js): a search field
+// (main/catalog-search.html) and the tag switches (main/catalog-filter.html),
 // one on/off switch per tag under the scale ruler, with the tag's icon, name
 // and count. On, the track takes the accent and the knob slides right; off,
 // the track turns grey and the label mutes, so the state never rests on
@@ -127,14 +128,72 @@ $tag-switch-duration: 0.15s;
     }
 }
 
-.tag-filter__empty {
+// The search field and the switches share one line while it is wide enough;
+// the switches wrap onto more lines as tags are added, and on a narrow
+// screen the field takes a line of its own, full width
+.catalog-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+}
+
+.catalog-search {
+    position: relative;
+    flex: 1 1 100%;
+    font-family: $font-family-ui;
+
+    @media (min-width: $home-breakpoint-md) {
+        flex: 0 1 16rem;
+    }
+}
+
+.catalog-search__icon {
+    position: absolute;
+    top: 50%;
+    left: 0.625rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--home-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.catalog-search__input {
+    width: 100%;
+    padding: 0.375rem 0.625rem 0.375rem 2rem;
+    border: 1px solid var(--home-border-strong); // where color-mix() is unknown
+    // The same 3:1 edge as the off switches, so the field is seen as one
+    border: 1px solid color-mix(in srgb, var(--home-muted) 65%, transparent);
+    border-radius: 0.375rem;
+    background-color: var(--home-raised);
+    color: var(--home-text);
+    font-size: 0.875rem;
+    line-height: 1.4;
+
+    &::placeholder {
+        color: var(--home-muted);
+        opacity: 1; // Firefox fades placeholders, which would break their contrast
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--home-accent);
+        outline-offset: 2px;
+    }
+}
+
+.catalog-tools__empty {
     flex-basis: 100%;
-    margin: 0.25rem 0 0;
+    margin: 0;
     color: var(--home-muted);
     font-size: 0.9375rem;
 }
 
-.tag-filter__reset {
+.catalog-tools__reset {
     padding: 0;
     border: 0;
     background: none;

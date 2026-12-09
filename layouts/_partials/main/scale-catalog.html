@@ -15,19 +15,29 @@
   When the items carry two tags or more, a filter follows the ruler: one
   toggle per tag, all on at first, that shows or hides its cells
   (catalog-filter.js, which also hides the groups left empty and updates
-  their counts). It needs JS, so without it the filter is not shown.
+  their counts). A catalog can also ask for a search field, on the same
+  line before the switches, that keeps the cells matching what is typed, best
+  first. Both need JS, so without it neither is shown.
 
   @param {slice}  items    One dict per cell: "page" (the page the cell
                            links to, whose name and icon it shows), "tagline",
                            "scale" (one of $scales) and "kind" (the id of its
                            tag, such as scientific-computing).
   @param {string} countKey i18n key counting the items of a group, such as "codes_count".
+  @param {string} [searchLabel] i18n key naming what the search field looks
+                           through, such as "catalog_search_codes"; without
+                           it the catalog has no search field.
+  @param {int}     [level]  Heading level of the group titles (default 3, under a page
+                           section heading); their cells go one level deeper. The codes
+                           page has no section heading above the catalog, so it passes 2.
 */ -}}
+{{- $level := .level | default 3 -}}
 {{- $scales := slice "electronic" "atomic" "mesoscopic" "microstructure" "macroscopic" -}}
 {{- $tags := partialCached "main/code-tags.html" site site.Language.Lang -}}
 {{- $tagIds := slice -}}
 {{- range $tags }}{{ $tagIds = $tagIds | append .id }}{{ end -}}
 {{- $countKey := .countKey -}}
+{{- $searchLabel := .searchLabel -}}
 {{- $items := slice -}}
 {{- range .items -}}
   {{- $path := .page.File.Path -}}
@@ -67,8 +77,21 @@
   {{- range $tag := $tags }}
     {{- with where $items "kind" $tag.id }}{{ $usedTags = $usedTags | append (merge $tag (dict "count" (len .))) }}{{ end }}
   {{- end }}
-  {{- if ge (len $usedTags) 2 }}
-  {{ partial "main/catalog-filter.html" (dict "tags" $usedTags) }}
+  {{- $hasTagFilter := ge (len $usedTags) 2 }}
+  {{- if or $hasTagFilter $searchLabel }}
+  <div class="catalog-tools">
+    {{- with $searchLabel }}
+    {{ partial "main/catalog-search.html" (dict "id" (printf "catalog-search-%s" $countKey) "label" (i18n .)) }}
+    {{- end }}
+    {{- if $hasTagFilter }}
+    {{ partial "main/catalog-filter.html" (dict "tags" $usedTags) }}
+    {{- end }}
+    <p class="catalog-tools__empty requires-js" data-filter-empty hidden>
+      {{ i18n (cond (ne $searchLabel nil) "catalog_search_empty" "catalog_filter_empty") }}
+      <button class="catalog-tools__reset" type="button" data-filter-reset>{{ i18n "catalog_filter_reset" }}</button>
+    </p>
+    <p class="visually-hidden" data-filter-status aria-live="polite"></p>
+  </div>
   {{- end }}
   </div>
 
@@ -79,7 +102,7 @@
   {{- /* One or two cells take half the width, so two short groups share a row */}}
   <section class="catalog-group{{ if le (len .) 2 }} catalog-group--small{{ end }}" id="scale-{{ $scale }}" aria-labelledby="scale-{{ $scale }}-title">
     <header class="catalog-group__head">
-      <h3 class="catalog-group__title" id="scale-{{ $scale }}-title">{{ i18n (printf "code_scale_%s" $scale) }}</h3>
+      <h{{ $level }} class="catalog-group__title" id="scale-{{ $scale }}-title">{{ i18n (printf "code_scale_%s" $scale) }}</h{{ $level }}>
       <span class="scale-steps" aria-hidden="true">
         {{- range $step, $_ := $scales }}<span class="scale-steps__dot{{ if eq $step $index }} is-current{{ end }}"></span>{{ end -}}
       </span>
@@ -94,6 +117,7 @@
           "tag" .kind
           "label" $tag.name
           "labelIcon" $tag.icon
+          "level" (add $level 1)
         ) }}
       {{- end }}
     </ul>

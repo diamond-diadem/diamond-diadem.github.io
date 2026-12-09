@@ -53,9 +53,16 @@ code_scale_macroscopic_size: "≥ 1 mm"
 catalog_filter_legend: Afficher
 catalog_filter_empty: Rien à afficher quand toutes les étiquettes sont désactivées.
 catalog_filter_reset: Tout afficher
+# Champ de recherche du catalogue des codes
+catalog_search_codes: Rechercher dans les codes
+catalog_search_placeholder: Chercher un nom ou un thème
+catalog_search_empty: Rien ne correspond à cette recherche avec les étiquettes activées.
 codes_count:
   one: "{{ .Count }} code"
   other: "{{ .Count }} codes"
+code_request_title: "Pas dans la liste ?"
+code_request_text: "Dites-nous de quel code vous avez besoin et nous étudierons son ajout."
+code_request_action: "Proposer un code"
 tutorials_count:
   one: "{{ .Count }} tutoriel"
   other: "{{ .Count }} tutoriels"

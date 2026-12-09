@@ -35,6 +35,7 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
     .team-page,
     .team-person,
     .codes-catalog,
+    .catalog-request,
     .cookie-consent {
         --home-page: #{$page};
         --home-text: #{$text};
@@ -817,6 +818,42 @@ $scale-line: 2px;
     margin-block: 3.5rem 2rem;
 }
 
+// Closing slot of a catalog (code-request shortcode), for the code not found: dashed like an empty
+// cell, so it reads as "your code would go here". One row on wide screens,
+// stacked on phones. Text and icon use --home-text and --home-accent, which
+// keep AA contrast on the page color.
+.catalog-request {
+    display: grid;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    margin-block: 1rem 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1.5px dashed var(--home-border-strong);
+    border-radius: $home-radius;
+    font-family: $font-family-ui;
+
+    @media (min-width: $home-breakpoint-md) {
+        grid-template-columns: auto 1fr auto;
+    }
+}
+
+.catalog-request__icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--home-accent);
+}
+
+.catalog-request__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+    color: var(--home-text);
+}
+
+.catalog-request__text {
+    margin: 0;
+    color: var(--home-muted);
+}
+
 .catalog-head {
     display: grid;
     gap: 1.25rem;
@@ -993,6 +1030,7 @@ a.scale-ruler__link {
     margin-bottom: 1rem;
 }
 
+h2.catalog-group__title,
 h3.catalog-group__title {
     margin: 0;
     font-size: 1.25rem;

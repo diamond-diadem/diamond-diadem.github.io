@@ -9,11 +9,13 @@
   @param {string}   [tag]       Id of the cell's tag, for the catalog filter.
   @param {string}   [label]     The label at the foot of the cell.
   @param {resource} [labelIcon] SVG icon of the label.
+  @param {int}      [level]     Heading level of the name (default 4).
 */ -}}
 <li class="home-card home-card--cell codes-card"{{ with .tag }} data-tag="{{ . }}"{{ end }}>
   <span class="home-code__logo">{{ partial "main/code-icon.html" (dict "page" .page "class" "home-code__icon") }}</span>
   <div class="codes-card__body">
-    <h4 class="home-card__title"><a class="home-card__link" href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a></h4>
+    {{ $level := .level | default 4 -}}
+    <h{{ $level }} class="home-card__title"><a class="home-card__link" href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a></h{{ $level }}>
     {{- with .text }}
     <p class="home-card__text">{{ . }}</p>
     {{- end }}

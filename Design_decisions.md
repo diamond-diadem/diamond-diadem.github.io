@@ -205,7 +205,35 @@ would scale better.
 
 **Where in the code.** `main/catalog-filter.html`, `_catalog-filter.scss`,
 `catalog-filter.js`. Without JS the filter is not shown and everything is
-listed.
+listed. Groups left with one or two cells take half the width, as when built.
+
+## The codes catalog has a forgiving, ranked search before the switches
+
+**Decision.** On the codes page only, a search field (16rem, magnifier
+icon, the switches' 3:1 edge) opens the filter line, before "Show" and the
+tag switches; on a narrow screen it takes a line of its own, full width.
+Typing keeps the cards whose name or one-line description match, combined
+with the switches, and ranks them: whole name, start of the name, a word of
+the name, a piece of the name, a word of the description, the start of one,
+then a typo of a word. The best matches come first inside each group, and
+groups are ordered by their best match, back to scale order once cleared.
+Accents and case are ignored, Escape clears, and one "Show all" resets
+both search and switches.
+
+**Why.** Exact matches must lead, but people misspell code names and type
+words halfway, so looser matches follow rather than being dropped. They are
+capped so they do not flood the list: one letter only looks at names, a
+piece of a description word never counts, and typos need four letters (one
+edit; two from eight letters). Leading with the field keeps it in place as
+tags are added, since the switches wrap after it. The DOM nodes are moved,
+not just painted in order, so keyboard and screen-reader order match.
+Doks' FlexSearch was not reused: it powers the site-wide search modal,
+and ranking a few dozen visible cards this way needs no index.
+
+**Where in the code.** `main/catalog-search.html`, asked for by
+`codes-catalog.html` through `searchLabel` in `main/scale-catalog.html`;
+`catalog-filter.js` (filtering, ordering), `catalog-search-rank.js`
+(ranking), `_catalog-filter.scss`. Without JS the field is not shown.
 
 ## The Services menu opens a panel of two columns, after statamic.com
 
@@ -421,3 +449,19 @@ the side-panel icon says what opens.
 `header/search-toggle.html` (`data-search-toggle`, read by
 `assets/js/search-modal.js`), `header/drawer-toggle.html` (`sidebar` icon);
 the breakpoints in `assets/scss/common/_custom.scss`.
+
+## Codes page: lead, folded explanations, catalog, then a "not on the list?" slot
+
+**Decision.** The page opens with one lead paragraph, then two folded
+`details` (container form, how to use), then the catalog, closed by a
+dashed band (`code-request` shortcode) inviting the visitor to suggest a missing code.
+
+**Why.** Someone looking for a code should reach the cards after one
+paragraph; the explanations stay one click away for newcomers. The request
+is not a sentence buried in the lead: it sits where the search ends, dashed
+like an empty cell of the catalog, so it reads as "your code would go here"
+and carries the one action (contact).
+
+**Where in the code.** `layouts/_shortcodes/code-request.html`,
+`.catalog-request` in `assets/scss/diamond/_home.scss`, texts in
+`i18n/*.yaml` (`code_request_*`).
