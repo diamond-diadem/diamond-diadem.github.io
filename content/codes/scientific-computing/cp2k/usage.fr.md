@@ -1,21 +1,46 @@
 ---
-title: Comment utiliser l'image Apptainer CP2K
+title: Comment utiliser l'image de conteneur CP2K
 linkTitle: Utilisation
 weight: 2
 aliases:
   - /documentation/by-container/cp2k/
-description: "Tutoriel sur l'utilisation de l'image Apptainer CP2K de DIAMOND : récupération du conteneur et cas d'usage pour les calculs DFT."
+description: "Tutoriel sur l'utilisation de l'image de conteneur CP2K de DIAMOND avec Apptainer ou Docker : récupération du conteneur et cas d'usage pour les calculs DFT."
 ---
 
 {{< callout context="note" title="Prérequis" >}}
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`cp2k.sif`]({{% ref "/codes/scientific-computing/cp2k/" %}})
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation)) ou Docker (voir [le guide d'installation officiel](https://docs.docker.com/engine/install/))
 - Les [fichiers d'entrée](/downloads/cp2k-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/use/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/use/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
+
+{{< callout context="tip" title="Apptainer ou Docker ?" icon="tabler-icons/outline/help-circle" >}}
+
+Chaque commande de cette page est donnée pour Apptainer et pour Docker : choisissez votre outil dans n'importe quel onglet ci-dessous et toute la page suit votre choix. Docker convient pour essayer l'image sur votre propre ordinateur, mais sur les clusters il faut utiliser Apptainer ([pourquoi ?]({{% ref "/faqs" %}}#why-not-docker)).
+
+{{< /callout >}}
+
+## L'image de conteneur
+
+Récupérez l'image de CP2K :
+
+{{< tabs "cp2k-pull" >}}
+{{< tab "Apptainer" >}}
+```bash
+apptainer pull cp2k.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k.sif:latest
+```
+{{< /tab >}}
+{{< tab "Docker" >}}
+```bash
+docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k
+docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k cp2k
+```
+
+La seconde commande donne à l’image le nom court `cp2k`, utilisé dans la suite de ce tutoriel.
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Fichiers d'entrée
 
@@ -35,11 +60,24 @@ tar -xzf cp2k-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer un calcul CP2K parallèle sur `N` cœurs avec Apptainer, dans le cas où le répertoire courant contient l'image `cp2k.sif` ainsi que tous les fichiers d'entrée nécessaires :
+Pour les plus impatients, voici comment lancer un calcul CP2K parallèle sur `N` cœurs, dans le cas où le répertoire courant contient tous les fichiers d'entrée nécessaires :
+
+{{< tabs "cp2k-quickstart" >}}
+{{< tab "Apptainer" >}}
+L'image `cp2k.sif` est supposée se trouver dans le répertoire courant.
 
 ```bash
 apptainer exec cp2k.sif mpirun -np <N> cp2k.psmp Si_bulk8.inp
 ```
+{{< /tab >}}
+{{< tab "Docker" >}}
+```bash
+docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work cp2k mpirun -np <N> cp2k.psmp Si_bulk8.inp
+```
+
+Ici, `-v "$PWD":/work -w /work` rend le répertoire courant accessible dans le conteneur et y lance le calcul, `-u $(id -u):$(id -g)` garantit que les fichiers de sortie vous appartiennent (et non à `root`), et `--rm` supprime le conteneur une fois le calcul terminé. Sur les systèmes utilisant SELinux (Fedora, RHEL…), ajoutez `:z` au volume (`-v "$PWD":/work:z`) si vous obtenez des erreurs « Permission denied ».
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Utilisation détaillée du conteneur CP2K
 
@@ -51,7 +89,9 @@ CP2K est un logiciel open-source parallélisé conçu pour effectuer des simulat
 
 L'exécutable principal de l'image se nomme `cp2k.psmp`. La commande suivante affiche la version de cet exécutable :
 
-```shell
+{{< tabs "cp2k-license" >}}
+{{< tab "Apptainer" >}}
+```bash
 apptainer exec cp2k.sif cp2k.psmp --version
 ```
 
@@ -63,6 +103,22 @@ cp2k_bin=$(apptainer exec cp2k.sif dirname $cp2k_exe)
 cp2k_license=$(apptainer exec cp2k.sif find $cp2k_bin/.. -name "LICENSE")
 apptainer exec cp2k.sif cat $cp2k_license
 ```
+{{< /tab >}}
+{{< tab "Docker" >}}
+```bash
+docker run --rm --entrypoint "" cp2k cp2k.psmp --version
+```
+
+La licence du code peut être affichée depuis l'extérieur du conteneur avec la commande suivante :
+
+```bash
+cp2k_exe=$(docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work cp2k readlink -f /bin/cp2k.psmp)
+cp2k_bin=$(docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work cp2k dirname $cp2k_exe)
+cp2k_license=$(docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work cp2k find $cp2k_bin/.. -name "LICENSE")
+docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work cp2k cat $cp2k_license
+```
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Description de l'exemple
 
@@ -75,19 +131,41 @@ Les fichiers d'entrée fournis dans ce tutoriel sont extraits d'un [exemple](htt
 
 Les autres fichiers d’entrée, `BASIS_SET` et `GTH_POTENTIALS`, contiennent respectivement les paramètres des ensembles de bases et des pseudopotentiels. Notez que ces fichiers sont également présents dans le conteneur, dans le répertoire `/share/cp2k/data`. À titre d’exemple, la commande suivante copie le fichier `BASIS_SET` depuis le conteneur vers le répertoire courant :
 
-```shell
+{{< tabs "cp2k-basisset" >}}
+{{< tab "Apptainer" >}}
+```bash
 apptainer exec cp2k.sif cp /share/cp2k/data/BASIS_SET ./
 ```
+{{< /tab >}}
+{{< tab "Docker" >}}
+```bash
+docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work cp2k cp /share/cp2k/data/BASIS_SET ./
+```
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Exécution de la simulation
 
 La commande suivante lance la simulation CP2K sur deux cœurs à l’aide de la bibliothèque MPI. Le résultat de la simulation est enregistré dans le fichier `Si_bulk8.out`, comme spécifié par l’option `-o`. Notez que cette option ajoute les résultats des exécutions successives à la fin du fichier de sortie `Si_bulk8.out`. Ce fichier doit donc être supprimé avant de lancer un nouveau calcul.
 
-```shell
+{{< tabs "cp2k-run" >}}
+{{< tab "Apptainer" >}}
+```bash
 apptainer exec cp2k.sif mpirun -np 2 cp2k.psmp -o Si_bulk8.out Si_bulk8.inp
 ```
 
 La commande ci-dessus utilise le mode parallèle « embarqué » d'Apptainer. Plus d'informations sur l'utilisation des conteneurs Apptainer en parallèle, y compris sur les clusters, sont disponibles sur [cette page](/documentation/use/apptainer-hpc).
+{{< /tab >}}
+{{< tab "Docker" >}}
+```bash
+docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work cp2k mpirun -np 2 cp2k.psmp -o Si_bulk8.out Si_bulk8.inp
+```
+
+{{< callout context="caution" icon="tabler-icons/outline/alert-triangle" >}}
+Avec Docker, les calculs parallèles sont limités aux cœurs d'une seule machine. Docker n'est pas intégré aux gestionnaires de tâches tels que SLURM ou OAR et ne peut donc pas être utilisé pour des calculs sur clusters : utilisez plutôt Apptainer ([pourquoi ?]({{% ref "/faqs" %}}#why-not-docker)).
+{{< /callout >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Lecture des résultats
 

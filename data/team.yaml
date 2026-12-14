@@ -3,6 +3,9 @@
 # weight (optional): a positive integer placing the member ahead of those
 # without one, lower weights first. Members sharing a weight, and those
 # without one, are sorted alphabetically by name.
+#
+# former_slugs (optional): slugs a member's page had before, which keep
+# redirecting to it so that old links and bookmarks still work.
 
 team:
 - name: Joao Paulo Almeida de Mendonca
@@ -14,6 +17,7 @@ team:
   project: DIAMOND
   personnel_type: Scientist
   slug: joao-paulo-almeida-de-mendonca
+  former_slugs: [joao-paulo-almeida]
   photo: /images/team/jpam.png
   bio_short: I work with bio-inspired and machine learning algorithms, applying them to materials science.
   bio_short_fr: Je travaille avec des algorithmes bio-inspirés et d’apprentissage automatique, que j’applique à la science des matériaux.
@@ -49,6 +53,7 @@ team:
     - Project Coordinator
     - Scientific Lead
   slug: noel-jakse
+  former_slugs: [no-l-jakse]
   photo: /images/team/nj.png
 
 - name: François Willaime
@@ -61,6 +66,7 @@ team:
   personnel_type:
     - Project Coordinator
   slug: francois-willaime
+  former_slugs: [fran-ois-willaime]
   photo: /images/team/NA.png
 
 - name: Marco Saitta
@@ -495,6 +501,7 @@ team:
   project: DIAMOND
   personnel_type: Scientist
   slug: gabriele-cassetta
+  former_slugs: [meisdabosch]
   photo: /images/team/NA.png
   bio_short: I work at the intersection of machine learning and experimental physics, focusing on LIBS data for materials science.
   bio_short_fr: Je travaille à l’intersection de l’apprentissage automatique et de la physique expérimentale, en me concentrant sur les données LIBS pour la science des matériaux.

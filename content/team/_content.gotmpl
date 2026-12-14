@@ -4,7 +4,12 @@
     {{ errorf "Missing slug for team member %q" .name }}
   {{ end }}
   {{ $params := dict "slug" .slug }}
+  {{ $aliases := slice }}
+  {{ range .former_slugs }}
+    {{ $aliases = $aliases | append (printf "/team/%s/" .) }}
+  {{ end }}
   {{ $page := dict
+    "aliases" $aliases
     "kind" "page"
     "params" $params
     "path" .slug
