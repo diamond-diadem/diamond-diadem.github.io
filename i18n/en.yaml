@@ -158,13 +158,13 @@ heading_link: Link to this section
 consent_title: Your privacy, your choice
 consent_text: We would like to use cookies to measure our audience (Google Analytics) and to play our video tutorials (YouTube).
 consent_details: More details
-consent_details_text: Visits are also counted with Umami, which sets no cookies, whatever you choose here. Videos are served from <em>youtube-nocookie.com</em>, YouTube's enhanced privacy mode, but YouTube may still set some cookies while one plays. If you decline, tutorial videos stay blocked; you can still allow them later, from any video. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a> to learn more.
+consent_details_text: Videos are served from <em>youtube-nocookie.com</em>, YouTube's enhanced privacy mode, but YouTube may still set some cookies while one plays. If you decline, tutorial videos stay blocked; you can still allow them later, from any video. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a> to learn more.
 consent_accept_all: Accept all
 consent_decline_all: Decline all
 consent_customize: Customize
 consent_close: Close
 consent_preferences_title: Your cookie preferences
-consent_preferences_text: Choose which services may set cookies. You can change your mind at any time from a video.
+consent_preferences_text: Choose which services may set cookies. You can change your mind at any time from “Cookie preferences”, at the bottom of every page.
 consent_analytics_label: Audience measurement
 consent_analytics_text: Google Analytics, to count visits and see which pages help.
 consent_youtube_label: Video tutorials
@@ -174,3 +174,6 @@ consent_video_title: Watch this video?
 consent_video_text: To play this video, YouTube needs to set cookies. It is served from <em>youtube-nocookie.com</em>, its enhanced privacy mode.
 consent_accept: Accept
 consent_decline: Decline
+consent_preferences_button: Change my cookie preferences
+consent_privacy_link: Read our privacy policy
+contact_form_privacy: How we handle your message is explained in our <a href="%s">privacy policy</a>.

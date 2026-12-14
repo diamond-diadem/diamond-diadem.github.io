@@ -568,18 +568,63 @@ question mark alone on the second line.
 `_page-header.scss`, `_home.scss` (`.page-hero__title`),
 `_code-header.scss`, `main/french-spacing.html` and its callers.
 
-## Audience is measured twice: Umami for everyone, Google Analytics on consent
+## Audience is measured by Google Analytics only, on consent
 
-**Decision.** Production loads Umami (self-hosted, `umami.yaidel.me`) for every
-visitor, and Google Analytics only after consent. Copying an image pull command
-sends `copy_apptainer_pull` or `copy_docker_pull`, with the code's name, to
-both. The banner's details say that Umami counts visits.
+**Decision.** Production loads Google Analytics only after consent. Copying an
+image pull command sends `copy_apptainer_pull` or `copy_docker_pull`, with the
+code's name, as an event. Umami, added in December 2026, was removed the same
+month.
 
-**Why.** Umami sets no cookies, so it also counts visitors who decline; Google
-Analytics keeps the history already collected. A copy shows interest in a code,
-not a download: only the registry sees actual pulls. Doks offers no Umami
-integration, hence the script tag of our own.
+**Why.** A copy shows interest in a code, not a download: only the registry
+sees actual pulls. Umami counted visitors who decline cookies, but it ran on
+a team member's personal server, as the project has none: that put a person,
+rather than the project, between the visitors and any data protection
+request. Bring it back only on a server the project or a partner institution
+operates.
 
 **Where in the code.** `assets/js/clipboard.js`, `config/production/params.yaml`,
-`layouts/_partials/footer/script-footer-custom.html`; banner text in
-`i18n/*.yaml`.
+`assets/js/diamond/cookies-consent.js`.
+
+## Legal pages: a fourth footer column, and consent that can be withdrawn
+
+**Decision.** A "Legal" footer column ("Informations légales") lists the
+legal notice and terms of use (`content/terms.*.md`, one page: French
+practice puts the *mentions légales* beside the terms), the privacy policy
+(`content/privacy.*.md`) and a "Cookie preferences" button, styled as a link,
+that reopens the consent dialog. The privacy policy has the same button
+(`cookie-preferences` shortcode); the banner's details and the contact form
+link to the policy. Reopened, the dialog's switches show the recorded choice;
+withdrawing Google Analytics sets Google's opt-out flag and erases the `_ga`
+cookies at once. The `_ga` cookies last 13 months, not Google's default 2
+years. A choice made in the banner or the dialog is dated
+(`consentRecordedAt`) and forgotten after 6 months, so the banner asks again;
+choices recorded before the date existed are asked again once. For now the publisher and data controller is "the DIAMOND
+project", reached through the contact page or the coordinator's team page:
+no institution or person is named yet (the LCEN expects a legal entity and a
+director of publication; see the decision's open points).
+
+**Why.** The LCEN (art. 6 III) requires every site to name its publisher,
+director of publication and host; the GDPR (art. 13) requires the privacy
+information, and art. 7(3) that consent be as easy to withdraw as to give:
+before, an accepted Google Analytics could not be turned off. The CNIL caps
+audience cookies at 13 months and recommends asking again after about 6,
+for a refusal as for an acceptance. A column of its own keeps legal links out of
+Contact, where they are not looked for, and the footer's auto-fit grid takes
+a fourth column without a breakpoint. The button only exists with JavaScript
+(`requires-js`): without it nothing needing consent loads. Doks has no
+consent management, so this extends ours.
+
+**Open points.** The project has no legal personality: naming a partner
+institution as publisher and controller, and a director of publication, is
+left until the partners agree: see `TODO.md`, "Legal compliance".
+
+**Keep in step.** The policy names every third party and storage key, and
+the retention periods promised there (contact messages 3
+years, Google Analytics 14 months): update it when adding a service, an
+embed, a storage key or changing a retention setting.
+
+**Where in the code.** `content/privacy.*.md`, `content/terms.*.md`,
+`config/_default/menus/menus.*.yaml` (`params.action: cookie-preferences`),
+`layouts/_partials/footer/nav-column.html`,
+`layouts/_shortcodes/cookie-preferences.html`,
+`assets/js/diamond/cookies-consent.js`, `assets/scss/diamond/_site-footer.scss`.

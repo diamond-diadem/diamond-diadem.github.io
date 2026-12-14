@@ -17,7 +17,6 @@ function trackImagePull(codeBlock) {
         event_label: image,
         send_to: window.analyticsSettings?.gaId || undefined
     });
-    window.umami?.track(eventName, { code: image });
 }
 
 (() => {

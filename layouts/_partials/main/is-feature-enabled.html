@@ -2,7 +2,7 @@
   Whether an optional site feature is on. An empty feature name means the
   item does not depend on any feature.
 
-  Context: feature name (string): "", "team" or "news"
+  Context: feature name (string): "", "team", "news" or "cookies"
   Returns: bool
 */}}
 {{- $enabled := true -}}
@@ -10,5 +10,7 @@
   {{- $enabled = ne site.Params.diamond.enableTeamPage false -}}
 {{- else if eq . "news" -}}
   {{- $enabled = gt (len (where site.RegularPages "Section" "news")) 0 -}}
+{{- else if eq . "cookies" -}}
+  {{- $enabled = site.Params.diamond.cookiesConsent -}}
 {{- end -}}
 {{- return $enabled -}}

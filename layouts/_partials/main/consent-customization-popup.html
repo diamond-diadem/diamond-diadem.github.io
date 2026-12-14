@@ -1,8 +1,9 @@
 {{- /*
   Dialog opened from the cookie banner to allow each service on its own.
   Each service is a switch with its purpose under its name. The switches
-  start off: under the GDPR a pre-ticked box is not consent, and the
-  dialog only opens from the banner, before any choice was recorded.
+  start off, as under the GDPR a pre-ticked box is not consent; reopened
+  later from "Cookie preferences", they show the choice already recorded,
+  so that consent can be withdrawn as easily as it was given.
 */ -}}
 <div class="cookie-consent consent-overlay popup-customization-overlay" hidden>
   <div class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="cookie-preferences-title" aria-describedby="cookie-preferences-text">

@@ -1,6 +1,3 @@
 analytics:
   enable: true
   ga_id: "G-1G3K8JZG98"
-  umami:
-    src: "https://umami.yaidel.me/script.js"
-    website_id: "a250cbba-81cf-4e38-bfa7-09f195c3897e"

@@ -15,6 +15,9 @@
   <details class="cookie-banner__details">
     <summary>{{ i18n "consent_details" }}</summary>
     <p>{{ i18n "consent_details_text" | safeHTML }}</p>
+    {{- with site.GetPage "/privacy" }}
+    <p><a href="{{ .RelPermalink }}">{{ i18n "consent_privacy_link" }}</a></p>
+    {{- end }}
   </details>
   <div class="cookie-banner__actions">
     <button type="button" class="home-button home-button--primary accept-all">{{ i18n "consent_accept_all" }}</button>

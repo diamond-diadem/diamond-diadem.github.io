@@ -18,6 +18,40 @@ document.addEventListener('DOMContentLoaded', function () {
     const cancelPreferencesButton = document.querySelector('.cancel-preferences');
     const closePopupCustomizationButton = document.querySelector('.close-popup-customization');
 
+    // 13 months of 30.44 days
+    const GA_COOKIE_LIFETIME_SECONDS = 13 * 30.44 * 24 * 60 * 60;
+
+    // The CNIL recommends asking again after about 6 months, whatever the
+    // answer was, so a choice made in the banner or the preferences dialog
+    // is dated and forgotten once it is older. A video's own Accept/Decline
+    // keeps an existing date, so it never extends the analytics choice made
+    // with it; it dates a first choice only, which would otherwise be
+    // forgotten at the next page.
+    const CHOICE_LIFETIME_MS = 6 * 30.44 * 24 * 60 * 60 * 1000;
+    const CHOICE_DATE_KEY = 'consentRecordedAt';
+
+    function forgetExpiredChoices() {
+        const hasChoice = ['analyticsConsent', 'youtubeConsent'].some((key) => localStorage.getItem(key) !== null);
+        if (!hasChoice) return;
+
+        // A choice recorded before dates were kept counts as expired
+        const recordedAt = Number(localStorage.getItem(CHOICE_DATE_KEY));
+        if (recordedAt && Date.now() - recordedAt < CHOICE_LIFETIME_MS) return;
+
+        ['analyticsConsent', 'youtubeConsent', CHOICE_DATE_KEY].forEach((key) => localStorage.removeItem(key));
+        stopGoogleAnalytics();
+    }
+
+    function dateChoice() {
+        localStorage.setItem(CHOICE_DATE_KEY, String(Date.now()));
+    }
+
+    function dateFirstChoice() {
+        if (!localStorage.getItem(CHOICE_DATE_KEY)) dateChoice();
+    }
+
+    forgetExpiredChoices();
+
     // Consent status
     const hasYouTubeConsented = localStorage.getItem('youtubeConsent') === 'true';
     const hasYouTubeRefused = localStorage.getItem('youtubeConsent') === 'false';
@@ -123,8 +157,49 @@ document.addEventListener('DOMContentLoaded', function () {
         gtag('js', new Date());
         gtag('config', window.analyticsSettings.gaId, {
             // GitHub Pages runs on a public suffix; pin the cookie domain to the current host.
-            cookie_domain: window.location.hostname
+            cookie_domain: window.location.hostname,
+            // The CNIL caps audience cookies at 13 months; Google's default is 2 years.
+            cookie_expires: GA_COOKIE_LIFETIME_SECONDS
         });
+    }
+
+    // Withdrawing consent must take effect at once (GDPR art. 7(3)): the
+    // opt-out flag silences a tag already loaded in this page, and the
+    // cookies it set are erased rather than left to expire.
+    function stopGoogleAnalytics() {
+        const gaId = window.analyticsSettings?.gaId;
+        if (gaId) window[`ga-disable-${gaId}`] = true;
+
+        document.cookie.split(';')
+            .map((cookie) => cookie.split('=')[0].trim())
+            .filter((name) => name === '_ga' || name.startsWith('_ga_'))
+            .forEach((name) => {
+                [window.location.hostname, ''].forEach((domain) => {
+                    const domainAttribute = domain ? `; domain=${domain}` : '';
+                    document.cookie = `${name}=; max-age=0; path=/${domainAttribute}`;
+                });
+            });
+    }
+
+    function recordAnalyticsChoice(allowed) {
+        localStorage.setItem('analyticsConsent', allowed ? 'true' : 'false');
+        if (allowed) {
+            loadGoogleAnalytics();
+        } else {
+            stopGoogleAnalytics();
+        }
+    }
+
+    // The switches show the choice already recorded, so that a visitor coming
+    // back through "Cookie preferences" sees what they agreed to; with no
+    // choice yet they stay off, as a pre-ticked box is not consent.
+    function openPreferences() {
+        const form = document.getElementById('cookie-preferences');
+        if (form) {
+            form.analyticsConsent.checked = localStorage.getItem('analyticsConsent') === 'true';
+            form.youtubeConsent.checked = localStorage.getItem('youtubeConsent') === 'true';
+        }
+        openDialog(popupCustomization);
     }
 
     function adjustFontSize(placeholder) {
@@ -177,20 +252,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Actions sur la bannière
     acceptAllButton?.addEventListener('click', () => {
-        localStorage.setItem('analyticsConsent', 'true');
+        recordAnalyticsChoice(true);
         localStorage.setItem('youtubeConsent', 'true');
+        dateChoice();
         hideCookieBanner();
-        loadGoogleAnalytics();
         initializePlaceholders();
     });
 
     declineAllButton?.addEventListener('click', () => {
-        localStorage.setItem('analyticsConsent', 'false');
+        recordAnalyticsChoice(false);
         localStorage.setItem('youtubeConsent', 'false');
+        dateChoice();
         hideCookieBanner();
     });
 
-    customizeButton?.addEventListener('click', () => openDialog(popupCustomization));
+    customizeButton?.addEventListener('click', openPreferences);
+
+    // "Cookie preferences" in the footer and in the privacy policy
+    document.querySelectorAll('.open-cookie-preferences').forEach((button) => {
+        button.addEventListener('click', openPreferences);
+    });
 
     closeBannerButton?.addEventListener('click', hideCookieBanner);
 
@@ -208,25 +289,27 @@ document.addEventListener('DOMContentLoaded', function () {
         const analyticsConsent = form.analyticsConsent.checked;
         const youtubeConsent = form.youtubeConsent.checked;
 
-        localStorage.setItem('analyticsConsent', analyticsConsent ? 'true' : 'false');
+        recordAnalyticsChoice(analyticsConsent);
         localStorage.setItem('youtubeConsent', youtubeConsent ? 'true' : 'false');
+        dateChoice();
 
         closeDialog(popupCustomization);
         hideCookieBanner();
 
-        if (analyticsConsent) loadGoogleAnalytics();
         if (youtubeConsent) initializePlaceholders();
     });
 
     // Actions sur le popup pour cliquer sur la vidéo (popupOverlay)
     acceptPopupButton?.addEventListener('click', () => {
         localStorage.setItem('youtubeConsent', 'true');
+        dateFirstChoice();
         closeDialog(popupOverlay);
         initializePlaceholders();
     });
 
     declinePopupButton?.addEventListener('click', () => {
         localStorage.setItem('youtubeConsent', 'false');
+        dateFirstChoice();
         closeDialog(popupOverlay);
     });
 

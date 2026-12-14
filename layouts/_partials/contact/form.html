@@ -31,6 +31,9 @@
       <div class="contact-form__consent form-check">
         <input class="form-check-input" type="checkbox" id="gdpr-consent" name="gdpr_consent" required>
         <label class="form-check-label" for="gdpr-consent">{{ i18n "contact_form_consent" }}</label>
+        {{- with site.GetPage "/privacy" }}
+        <p class="form-text">{{ printf (i18n "contact_form_privacy") .RelPermalink | safeHTML }}</p>
+        {{- end }}
       </div>
       <div class="contact-form__actions">
         <div class="cf-turnstile" data-sitekey="0x4AAAAAADrVIyJ51RUnlL-u" data-language="{{ .Lang }}"></div>

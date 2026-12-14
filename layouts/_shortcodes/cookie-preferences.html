@@ -1,0 +1,12 @@
+{{- /*
+  Button reopening the cookie consent dialog, for the privacy policy. It only
+  exists where the consent script runs; without JavaScript nothing is loaded
+  that needs consent, so there is nothing to withdraw.
+
+  Usage: {{< cookie-preferences >}}
+*/ -}}
+{{ if site.Params.diamond.cookiesConsent -}}
+<p class="requires-js">
+  <button type="button" class="home-button home-button--secondary open-cookie-preferences">{{ i18n "consent_preferences_button" }}</button>
+</p>
+{{- end }}

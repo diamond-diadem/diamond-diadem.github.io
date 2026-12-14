@@ -71,8 +71,17 @@ $site-footer-sitemap-basis: 34rem;
     list-style: none;
 }
 
-// Vertical padding keeps each link a comfortable touch target
-.site-footer-links a {
+// Vertical padding keeps each link a comfortable touch target. The button
+// reopening the cookie dialog is dressed as a link: it sits among them.
+.site-footer-link-button {
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: start;
+}
+
+.site-footer-links a,
+.site-footer-link-button {
     display: inline-block;
     padding: 0.3rem 0;
     color: $body-color;
@@ -83,7 +92,9 @@ $site-footer-sitemap-basis: 34rem;
 }
 
 .site-footer-links a:hover,
-.site-footer-links a:focus-visible {
+.site-footer-links a:focus-visible,
+.site-footer-link-button:hover,
+.site-footer-link-button:focus-visible {
     color: $link-color;
     text-decoration: underline;
 }
@@ -95,6 +106,7 @@ $site-footer-sitemap-basis: 34rem;
 
 .site-footer-brand:focus-visible,
 .site-footer-links a:focus-visible,
+.site-footer-link-button:focus-visible,
 .site-footer-logo-link:focus-visible {
     border-radius: 0.25rem;
     outline: 2px solid $link-color;
@@ -167,6 +179,7 @@ $site-footer-sitemap-basis: 34rem;
 
 @media (prefers-reduced-motion: reduce) {
     .site-footer-links a,
+    .site-footer-link-button,
     .site-footer-logo-link {
         transition: none;
     }
@@ -183,7 +196,8 @@ $site-footer-sitemap-basis: 34rem;
     }
 
     .site-footer-brand,
-    .site-footer-links a {
+    .site-footer-links a,
+    .site-footer-link-button {
         color: $body-color-dark;
     }
 
@@ -195,12 +209,15 @@ $site-footer-sitemap-basis: 34rem;
 
     .site-footer-links a:hover,
     .site-footer-links a:focus-visible,
+    .site-footer-link-button:hover,
+    .site-footer-link-button:focus-visible,
     .site-footer-links a[aria-current="page"] {
         color: $link-color-dark;
     }
 
     .site-footer-brand:focus-visible,
     .site-footer-links a:focus-visible,
+    .site-footer-link-button:focus-visible,
     .site-footer-logo-link:focus-visible {
         outline-color: $link-color-dark;
     }

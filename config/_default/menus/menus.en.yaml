@@ -44,7 +44,8 @@ main:
     identifier: about-en
 
 # Footer columns: each top-level entry is a column heading, its children the links.
-# An entry with params.requires is only listed when that feature is enabled.
+# An entry with params.requires is only listed when that feature is enabled;
+# one with params.action: cookie-preferences is a button reopening the consent dialog.
 footer:
   - name: About
     identifier: footer-about-en
@@ -107,3 +108,20 @@ footer:
     parent: footer-contact-en
     params:
       requires: news
+  - name: Legal
+    identifier: footer-legal-en
+    weight: 40
+  - name: Legal notice & terms
+    pageRef: /terms
+    weight: 41
+    parent: footer-legal-en
+  - name: Privacy policy
+    pageRef: /privacy
+    weight: 42
+    parent: footer-legal-en
+  - name: Cookie preferences
+    weight: 43
+    parent: footer-legal-en
+    params:
+      action: cookie-preferences
+      requires: cookies
