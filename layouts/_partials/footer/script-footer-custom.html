@@ -51,6 +51,14 @@
 </script>
 {{ end }}
 
+{{- /* Outside the cookie consent: Umami sets no cookies. data-domains keeps
+  local or mirrored copies of the production build out of the counts. */}}
+{{ if site.Params.analytics.enable -}}
+  {{ with site.Params.analytics.umami -}}
+    <script async src="{{ .src }}" data-website-id="{{ .website_id }}" data-domains="{{ (urls.Parse site.BaseURL).Hostname }}"></script>
+  {{- end }}
+{{- end }}
+
 {{ partial "footer/esbuild" (dict "src" "js/diamond/cookies-consent.js" "transpile" false) -}}
 
 {{ if and (eq .Type "team") (eq .Kind "section") }}

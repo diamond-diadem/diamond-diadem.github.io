@@ -159,7 +159,7 @@ heading_link: Lien vers cette section
 consent_title: Votre vie privée, votre choix
 consent_text: Nous souhaitons utiliser des cookies pour mesurer notre audience (Google Analytics) et lire nos tutoriels vidéo (YouTube).
 consent_details: Plus de détails
-consent_details_text: Les vidéos sont servies depuis <em>youtube-nocookie.com</em>, le mode de confidentialité renforcée de YouTube, mais YouTube peut encore déposer certains cookies pendant leur lecture. Si vous refusez, les tutoriels vidéo restent bloqués ; vous pourrez toutefois les autoriser plus tard, depuis n'importe quelle vidéo. Consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Google</a> pour en savoir plus.
+consent_details_text: Les visites sont aussi comptées avec Umami, qui ne dépose aucun cookie, quel que soit votre choix ici. Les vidéos sont servies depuis <em>youtube-nocookie.com</em>, le mode de confidentialité renforcée de YouTube, mais YouTube peut encore déposer certains cookies pendant leur lecture. Si vous refusez, les tutoriels vidéo restent bloqués ; vous pourrez toutefois les autoriser plus tard, depuis n'importe quelle vidéo. Consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Google</a> pour en savoir plus.
 consent_accept_all: Tout accepter
 consent_decline_all: Tout refuser
 consent_customize: Personnaliser

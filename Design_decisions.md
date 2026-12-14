@@ -567,3 +567,19 @@ question mark alone on the second line.
 **Where in the code.** `main/page-meta.html`, `_page-meta.scss`,
 `_page-header.scss`, `_home.scss` (`.page-hero__title`),
 `_code-header.scss`, `main/french-spacing.html` and its callers.
+
+## Audience is measured twice: Umami for everyone, Google Analytics on consent
+
+**Decision.** Production loads Umami (self-hosted, `umami.yaidel.me`) for every
+visitor, and Google Analytics only after consent. Copying an image pull command
+sends `copy_apptainer_pull` or `copy_docker_pull`, with the code's name, to
+both. The banner's details say that Umami counts visits.
+
+**Why.** Umami sets no cookies, so it also counts visitors who decline; Google
+Analytics keeps the history already collected. A copy shows interest in a code,
+not a download: only the registry sees actual pulls. Doks offers no Umami
+integration, hence the script tag of our own.
+
+**Where in the code.** `assets/js/clipboard.js`, `config/production/params.yaml`,
+`layouts/_partials/footer/script-footer-custom.html`; banner text in
+`i18n/*.yaml`.
