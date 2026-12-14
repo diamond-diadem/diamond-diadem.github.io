@@ -1,0 +1,23 @@
+{{- /*
+  Finds the team member page an author of a page refers to. Front matter
+  is written by hand, so the comparison forgives case and spacing, and an
+  author may be given by name ("Jane Doe") or by team slug ("jane-doe"),
+  the latter being immune to typos in accented or compound names.
+
+  @param {string} . An author as written in front matter.
+  @returns {page} The member's page, or nil when no team member matches.
+*/ -}}
+{{- $wanted := partial "main/normalize-name.html" . -}}
+{{- $memberPage := "" -}}
+{{- range hugo.Data.team.team -}}
+  {{- $fullName := printf "%s %s" (.first_name | default "") (.last_name | default "") -}}
+  {{- $slug := .slug -}}
+  {{- range slice .name $slug $fullName -}}
+    {{- if eq (partial "main/normalize-name.html" .) $wanted -}}
+      {{- $memberPage = site.GetPage (printf "/team/%s" $slug) -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $memberPage }}{{ break }}{{ end -}}
+{{- end -}}
+{{- return $memberPage -}}

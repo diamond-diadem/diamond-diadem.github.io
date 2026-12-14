@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const autoprefixer = require('autoprefixer');
 const purgeCSSPlugin = require('@fullhuman/postcss-purgecss');
+const systemColorScheme = require('./postcss-system-color-scheme');
 
 function collectScssFiles(dir) {
     if (!fs.existsSync(dir)) {
@@ -45,6 +46,7 @@ function buildSafelistFromScss() {
 module.exports = {
     plugins: [
         autoprefixer(),
+        systemColorScheme(),
         purgeCSSPlugin({
             content: ['./hugo_stats.json'],
             extractors: [
@@ -73,6 +75,10 @@ module.exports = {
             ],
             safelist: [
                 'active',
+                'basicLightbox', // basiclightbox.js
+                'basicLightbox--img', // basiclightbox.js
+                'basicLightbox--visible', // basiclightbox.js
+                'basicLightbox__placeholder', // basiclightbox.js
                 'btn-clipboard', // clipboards.js
                 'clipboard', // clipboards.js
                 'disabled',

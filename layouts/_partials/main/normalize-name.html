@@ -1,0 +1,10 @@
+{{- /*
+  A person's name or slug reduced to a comparable form: lower case, with
+  hyphens, underscores and runs of spaces read as a single space, so
+  "Jane  Doe", "jane doe" and "jane-doe" compare equal.
+
+  @param {string} . The name or slug.
+  @returns {string}
+*/ -}}
+{{- $normalized := . | string | lower | replaceRE `[\s_-]+` " " | strings.TrimSpace -}}
+{{- return $normalized -}}

@@ -1,33 +1,30 @@
-.diamond.in-navbar {
+// Home button in the navbar: the favicon diamond, in the variant for the theme
+.brand-mark {
     display: inline-block;
-    height: 55px;
-    aspect-ratio: 300 / 241;
+    width: 2.18rem; // keeps the 729 / 586 ratio of the image
+    height: 1.75rem;
+    margin-right: 0.35rem;
     vertical-align: middle;
+    background: url(images/diamond/diamond-light.svg) center / contain no-repeat;
 }
 
-@include media-breakpoint-down(lg) {
-    .diamond.in-navbar {
-        height: 50px;
-    }
-}
-
-@include media-breakpoint-down(sm) {
-    .diamond.in-navbar {
-        height: 45px;
+@include color-mode(dark) {
+    .brand-mark {
+        background-image: url(images/diamond/diamond-dark.svg);
     }
 }
 
 .logo-diamond {
     display: block;
-    aspect-ratio: 500 / 418;
-    background-image: url(images/diamond/logo-diamond-light-smaller.png);
+    aspect-ratio: 1365 / 1140;
+    background-image: url(images/diamond/logo-diamond-light.svg);
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
 }
 
 .diamond {
-    background-image: url(images/diamond/diamond-light-smaller.png);
+    background-image: url(images/diamond/diamond-light.svg);
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -35,50 +32,10 @@
 
 @include color-mode(dark) {
     .logo-diamond {
-        background-image: url(images/diamond/logo-diamond-dark-smaller.png);
+        background-image: url(images/diamond/logo-diamond-dark.svg);
     }
 
     .diamond {
-        background-image: url(images/diamond/diamond-dark-smaller.png);
+        background-image: url(images/diamond/diamond-dark.svg);
     }
 }
-
-// logo diamond homepage (responsive) //
-.logo-diamond.homepage {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-@include media-breakpoint-up(xl) {
-    .logo-diamond.homepage {
-        width: 38%;
-    }
-}
-@include media-breakpoint-only(lg) {
-    .logo-diamond.homepage {
-        width: 50%;
-    }
-}
-@include media-breakpoint-only(md) {
-    .logo-diamond.homepage {
-        width: 60%;
-    }
-}
-@include media-breakpoint-only(sm) {
-    .logo-diamond.homepage {
-        width: 70%;
-    }
-}
-@include media-breakpoint-down(sm) {
-    .logo-diamond.homepage {
-        width: 90vw;
-        max-width: none;
-        position: relative;
-        left: 50%;
-        transform: translateX(-50%);
-        margin-left: 0;
-        margin-right: 0;
-        display: block;
-    }
-}
-// end //

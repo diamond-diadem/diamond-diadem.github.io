@@ -1,0 +1,188 @@
+// Page meta: a discreet line below a page title giving its authors, its
+// last update date and, when translated versions exist, links to them. Sized and
+// colored down from body text so it reads as metadata, not content, and
+// set in the headings' typeface so it reads as part of the title block.
+
+// The items wrap as the width requires. Each one but the first on a row is
+// preceded by a bullet: every item carries its bullet in the space before
+// it, the row is pulled left by that space, and the line clips what falls
+// outside, so a bullet left at the start of a wrapped row is cut away
+// rather than dangling there.
+$page-meta-separator: 1.5rem;
+
+.page-meta {
+    margin: 0.5rem 0 2rem;
+    font-family: $headings-font-family;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    color: var(--page-muted);
+    // Clip only the left edge: the language pills' focus ring may still
+    // spill over the other three
+    clip-path: inset(-0.5rem -0.5rem -0.5rem 0);
+}
+
+.page-meta__items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.5rem;
+    margin-left: -$page-meta-separator;
+}
+
+// Each item is a flex row so its icon, text and pills share one center line
+// whatever the font metrics
+.page-meta__authors,
+.page-meta__updated,
+.page-meta__translations {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: $page-meta-separator;
+
+    &::before {
+        content: "\2022";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: $page-meta-separator;
+    }
+}
+
+.page-meta__date {
+    white-space: nowrap;
+}
+
+// A name is never split over two rows, but a list of names may wrap
+// between them on narrow screens
+.page-meta__author {
+    font-weight: 600;
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: rgba($body-color, 0.3);
+    text-underline-offset: 0.2em;
+    transition:
+        color 0.15s ease-in-out,
+        text-decoration-color 0.15s ease-in-out;
+}
+
+.page-meta__author:hover,
+.page-meta__author:focus-visible {
+    color: var(--bs-link-color);
+    text-decoration-color: currentcolor;
+}
+
+.page-meta__author:focus-visible {
+    outline: 2px solid var(--bs-link-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.page-meta__icon {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.4em;
+    opacity: 0.75;
+}
+
+// Phones: the calendar beside a date and the globe beside a language pill
+// say "updated" and "other language" on their own, so their labels are kept
+// for screen readers only and the whole meta fits on a single line instead
+// of wrapping into a ragged second row
+@include media-breakpoint-down(sm) {
+    .page-meta__label {
+        @include visually-hidden;
+    }
+}
+
+.page-meta__label {
+    margin-right: 0.4em;
+}
+
+// The date reads on from its label as one phrase, spaced by the written
+// space that screen readers also need
+.page-meta__updated .page-meta__label {
+    margin-right: 0;
+}
+
+// The title's own bottom margin would otherwise collapse with page-meta's
+// top margin, so it is zeroed here and spacing is set on page-meta alone:
+// a tight pairing with the title, well clear of the paragraph that follows
+h1:has(+ .page-meta) {
+    margin-bottom: 0;
+}
+
+// Tinted banner backgrounds (page-hero) need the banner's own muted
+// color to keep contrast, the same way .page-hero__text already does
+.page-hero .page-meta {
+    color: var(--home-muted);
+}
+
+.page-meta__langs {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.page-meta__lang {
+    padding: 0.1rem 0.6rem;
+    border-radius: 50rem;
+    background-color: rgba($body-color, 0.07);
+    color: inherit;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition:
+        color 0.15s ease-in-out,
+        background-color 0.15s ease-in-out;
+}
+
+.page-meta__lang:hover,
+.page-meta__lang:focus-visible {
+    background-color: rgba($body-color, 0.14);
+    color: var(--bs-link-color);
+    text-decoration: none;
+}
+
+.page-meta__lang:focus-visible {
+    outline: 2px solid var(--bs-link-color);
+    outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-meta__author,
+    .page-meta__lang {
+        transition: none;
+    }
+}
+
+// Doks colors every dark mode link green, with an element in its selector:
+// names keep the line's muted color until hovered, as in light mode
+@include color-mode(dark) {
+    .page-meta__author {
+        color: inherit;
+        text-decoration-color: rgba($white, 0.3);
+    }
+
+    .page-meta__author:hover,
+    .page-meta__author:focus-visible {
+        color: var(--bs-link-color);
+    }
+
+    .page-meta__lang {
+        background-color: rgba($white, 0.08);
+    }
+
+    .page-meta__lang:hover,
+    .page-meta__lang:focus-visible {
+        background-color: rgba($white, 0.16);
+    }
+}

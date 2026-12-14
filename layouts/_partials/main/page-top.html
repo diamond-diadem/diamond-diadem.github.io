@@ -1,0 +1,13 @@
+{{- /*
+  What comes first in every page, before the header: the skip link, then the
+  cookie banner and its dialog. A keyboard or screen reader user meets the
+  banner before the page it floats over, and can answer it at once rather
+  than after tabbing through the whole page.
+
+  @param {page} . The current page.
+*/ -}}
+<a class="skip-link visually-hidden-focusable" href="#main-content">{{ i18n "skip_to_content" }}</a>
+{{ if site.Params.diamond.cookiesConsent -}}
+  {{ partial "main/consent-banner.html" . }}
+  {{ partial "main/consent-customization-popup.html" . }}
+{{- end }}

@@ -9,8 +9,6 @@ import { Modal } from 'bootstrap';
 (() => {
     'use strict';
 
-    const searchToggleMobile = document.getElementById('searchToggleMobile');
-    const searchToggleDesktop = document.getElementById('searchToggleDesktop');
     const searchModal = document.getElementById('searchModal');
     const searchForm = document.getElementById('search-form');
     const searchInput = document.getElementById('query');
@@ -24,13 +22,10 @@ import { Modal } from 'bootstrap';
         focus: true
     });
 
-    if (searchToggleMobile) {
-        searchToggleMobile.addEventListener('click', showModalOnClick);
-    }
-
-    if (searchToggleDesktop) {
-        searchToggleDesktop.addEventListener('click', showModalOnClick);
-    }
+    // One button per place search is offered: desktop bar, mobile bar, menu drawer
+    document.querySelectorAll('[data-search-toggle]').forEach((toggle) => {
+        toggle.addEventListener('click', showModalOnClick);
+    });
 
     function showModalOnClick() {
         flexSearchModal.toggle();
@@ -77,6 +72,19 @@ import { Modal } from 'bootstrap';
             removeClass(searchResultSelected, 'selected');
             index = -1;
         }
+    });
+
+    // Bootstrap gives focus back only to data-bs-toggle triggers, and these
+    // buttons and Ctrl+K open the modal from script
+    let opener = null;
+
+    searchModal.addEventListener('show.bs.modal', () => {
+        opener = document.activeElement;
+    });
+
+    searchModal.addEventListener('hidden.bs.modal', () => {
+        opener?.focus();
+        opener = null;
     });
 
     searchModal.addEventListener('shown.bs.modal', () => {

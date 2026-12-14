@@ -1,0 +1,62 @@
+// Body text size, weight and leading, and the interface elements set in the
+// sans-serif. The theme sizes body text at $font-size-base, then $font-size-md from md.
+
+body {
+    font-size: $font-size-base * $body-text-scale;
+    line-height: $body-line-height;
+    font-optical-sizing: auto;
+
+    @include media-breakpoint-up(md) {
+        font-size: $font-size-md * $body-text-scale;
+    }
+}
+
+@include color-mode(dark) {
+    body {
+        font-weight: $font-weight-base-dark;
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.navbar,
+.dropdown-menu,
+.docs-links,
+.docs-toc,
+.toc-mobile,
+.breadcrumb,
+.btn,
+.badge,
+.site-footer {
+    font-family: $font-family-ui;
+}
+
+// MathJax cannot break a formula: one wider than the column scrolls in its
+// own box rather than widening the page on phones. Inline formulas have no
+// such box, so they are written to fit.
+mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+// The copy MathJax keeps for screen readers is clipped out of sight but still
+// laid out, wider than the formula: held to it, it no longer widens the page
+mjx-assistive-mml {
+    max-width: 100%;
+}
+
+// A bare URL or a file path is one word longer than a phone's line: it may
+// break where it overflows, and only there. Not "anywhere", which would also
+// let table columns shrink to a letter rather than scroll.
+.article-body {
+    overflow-wrap: break-word;
+}

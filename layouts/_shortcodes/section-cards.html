@@ -1,0 +1,23 @@
+{{- /*
+  Lists the page's child sections as link cards, in the sidebar's order (see
+  sidebar/visible-pages.html), so both always agree. Renders nothing when
+  there are none.
+
+  Each child section provides its card through front matter:
+    title       Card title.
+    summary     Short text shown under the title.
+    tablerIcon  Card icon, e.g. "tabler-icons/outline/book".
+*/ -}}
+{{- $children := partial "sidebar/visible-pages.html" .Page -}}
+{{- with where $children "Kind" "section" }}
+<div class="card-nav d-flex flex-column">
+  {{- range . }}
+    {{- partial "main/link-card.html" (dict
+      "href" .RelPermalink
+      "title" .Title
+      "description" .RawSummary
+      "icon" .Params.tablerIcon
+    ) }}
+  {{- end }}
+</div>
+{{- end }}

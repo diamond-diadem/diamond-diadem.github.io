@@ -6,13 +6,17 @@ disableHugoGeneratorInject: true
 enableEmoji: true
 enableGitInfo: false
 enableRobotsTXT: true
-languageCode: fr-FR
+locale: fr-FR
 pagination:
   pagerSize: 3
 rssLimit: 10
 summarylength: 150
 defaultContentLanguage: fr
 defaultContentLanguageInSubdir: false
+frontmatter:
+  lastmod:
+    - lastmod
+    - :fileModTime
 copyRight: DIAMOND - PEPR DIADEM
 build:
   buildStats:
@@ -70,8 +74,11 @@ related:
 imaging:
   anchor: Center
   bgColor: "#ffffff"
-  hint: photo
-  quality: 85
+  jpeg:
+    quality: 85
+  webp:
+    hint: photo
+    quality: 85
   resampleFilter: Lanczos
 # services:
 #   googleAnalytics:

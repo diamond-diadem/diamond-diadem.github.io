@@ -1,0 +1,255 @@
+---
+title: Welcome to DIAMOND
+lead: The digital platform of <a href="https://pepr-diadem.fr" target="_blank" rel="noopener noreferrer">PEPR DIADEM</a>
+seo:
+  title: DIAMOND
+  description: "DIAMOND is the digital platform of PEPR DIADEM for materials simulation, offering Apptainer containers, scientific workflows, and materials databases."
+
+# Home page content. Every text of the home page lives here, section by
+# section, in the order they appear. Texts accept Markdown. Links point to
+# site pages by their content path ("page"), so they follow the language.
+
+hero:
+  eyebrow: The digital platform of PEPR DIADEM
+  title: "*Digital tools* to accelerate research in materials science"
+  # title: Digital tools to accelerate research in *materials science*
+  text: >-
+    We provide digital tools and technical support to assist with your research
+    in materials science: ready-to-use codes and software; reproducible workflows;
+    an infrastructure to help you deposit, organize, retrieve and analyze your data;
+    and related documentation.
+  actions:
+    - label: Ask for help
+      page: /contact
+    - label: Read the docs
+      page: /documentation
+  # Who may use what, so that no visitor has to write in to find out
+  audience: >-
+    Codes, workflows, notebooks and documentation are open to everyone.
+    PEPR DIADEM members have priority for direct support and access to the data
+    platform.
+  image:
+    alt: >-
+      DIAMOND logo: a diamond linking accelerated design, databases and AI,
+      and codes and workflows
+  services:
+    - icon: tabler-icons/outline/box
+      title: Containerized codes
+      text: Ready-to-use versions of the codes you use.
+      section: codes
+    - icon: tabler-icons/outline/route
+      title: Workflows
+      text: Automated, traceable simulation pipelines.
+      section: workflows
+    - icon: tabler-icons/outline/notebook
+      title: ML notebooks
+      text: Machine learning applied to materials data.
+      section: notebooks
+    - icon: tabler-icons/outline/database
+      title: Data
+      text: Store, share and analyze your data.
+      section: data
+
+codes:
+  eyebrow: Containerized codes
+  title: Containerized, ready-to-use, and reproducible software
+  text: >-
+    Codes and software covering a wide range of applications: numerical simulation
+    from the atomic to the macroscopic scale, associated visualization, experimental
+    data analysis, and much more. They are distributed as ready-to-use containers,
+    which guarantee a consistent and reproducible runtime environment on a wide
+    variety of systems, from workstations to supercomputers, on both Windows and
+    Linux.
+  principlesTitle: Built on the FAIR principles
+  principles:
+    - letter: F
+      title: Findable
+      text: Every code has its own page, indexed and searchable.
+    - letter: A
+      title: Accessible
+      text: Public images, pulled with a single command.
+    - letter: I
+      title: Interoperable
+      text: Provided as containers which run on any system.
+    - letter: R
+      title: Reusable
+      text: Pinned versions and Guix recipes rebuild the same environment.
+  featured:
+    - /codes/scientific-computing/lammps
+    - /codes/scientific-computing/quantum-espresso
+    - /codes/scientific-computing/abinit
+    - /codes/scientific-computing/cp2k
+    - /codes/scientific-computing/plumed
+    - /codes/scientific-computing/freefem
+    - /codes/visualisation/ovito
+    - /codes/visualisation/paraview
+  # Replaces the text above on screen (it stays for screen readers): the
+  # problem a container solves, then what it gives
+  schema:
+    caption: >-
+      No more installing and configuring the code and its libraries by hand: a single file, the container, bundles everything needed and guarantees a consistent runtime environment, whatever machine you use.
+    before:
+      label: Installing by hand
+      items: [gcc 12.2, OpenMPI 4.1, FFTW 3.3, BLAS, Python 3.11, CUDA 12]
+      problem: Version conflicts
+    after:
+      label: One container
+      image: lammps.sif
+      targets:
+        - icon: tabler-icons/outline/device-laptop
+          label: Workstation
+        - icon: tabler-icons/outline/cpu
+          label: Supercomputer
+        - icon: tabler-icons/outline/server
+          label: Lab compute server
+      result: Full reproducibility
+  link:
+    label: See all the codes
+    page: /codes
+
+workflows:
+  eyebrow: Workflows
+  title: From isolated tasks to automated, traceable pipelines
+  text: >-
+    Examples of workflows that automate and orchestrate chains of tasks by combining different
+    codes and tools for simulation, visualization and analysis. This saves time and improves the
+    reproducibility and traceability of results.
+  points:
+    - Fewer repetitive tasks and human errors
+    - Complete traceability of data and parameters
+    - Results that are easy to reproduce and share
+  featured:
+    - /workflows/saw
+    - /workflows/aiida-diffusion-wf
+  # Replaces the text above on screen (it stays for screen readers): the
+  # MOFLearning workflow as an AiiDA provenance graph
+  schema:
+    caption: >-
+      A workflow automates the sequence of calculations and other tasks and makes every step traceable: each result can be linked to its inputs, and the whole process can be reproduced exactly.
+    inputs: [MOF structure, Gas and force field, Run parameters]
+    inputLink: input
+    workflow: WorkChain · AiiDA
+    calculations:
+      - title: Gas insertion
+        text: Monte Carlo · LAMMPS
+      - title: Equilibration
+        text: MD · LAMMPS
+      - title: Production
+        text: MD · LAMMPS
+    returnLink: return
+    outputs:
+      - label: Trajectories
+      - label: Diffusion coefficient
+        primary: true
+    legend:
+      data: Data
+      calculation: Calculation
+      workflow: Workflow
+  link:
+    label: Explore the workflows
+    page: /workflows
+
+notebooks:
+  eyebrow: ML notebooks
+  title: Machine learning on materials data, ready to run
+  text: >-
+    We put machine learning into practice on materials science data:
+    educational Jupyter notebooks that you can run, adapt and apply to your
+    own datasets, and pipelines developed within PEPR DIADEM, published with
+    the associated articles and datasets.
+  points:
+    - A complete path, from data quality assessment to Bayesian optimization
+    - Ready-to-use notebooks you can run directly and adapt to your data
+    - Pipelines reusable on your own data
+  featured:
+    - /notebooks/ml-training
+    - /notebooks/raman-denoising
+  # Replaces the text above on screen (it stays for screen readers): a
+  # notebook cell from the Raman denoising pipeline, as it opens
+  schema:
+    caption: >-
+      Ready-to-use Jupyter notebooks, applicable to real materials science data, such as this one, where an autoencoder is used to denoise a Raman spectrum.
+    input: "In [3]:"
+    code: |-
+      denoised = autoencoder(noisy)
+      plot(noisy, denoised)
+    output: "Out[3]:"
+    measured: Measured spectrum
+    denoised: Denoised
+  link:
+    label: Explore the ML notebooks
+    page: /notebooks
+
+data:
+  eyebrow: Data
+  title: A home for your materials data, from raw files to searchable records
+  text: >-
+    The DIAMOND data platform lets PEPR DIADEM projects upload, structure,
+    retrieve and analyze heterogeneous data (experiments and simulations, raw
+    files and manual entries) without needing any database expertise.
+  points:
+    - A database tailored to your project's own data model
+    - Values extracted automatically from the files you upload
+    - Raw files kept in a data lake, ready to download
+  # Replaces the text above on screen (it stays for screen readers): the
+  # three stages of the data platform, as on the Data page
+  schema:
+    caption: >-
+      Results from experiments and simulations are gathered in one place, kept as raw files and extracted values, then searched, filtered and downloaded.
+    stages:
+      - title: Injection
+        items:
+          - icon: tabler-icons/outline/flask
+            label: Experiments
+          - icon: tabler-icons/outline/atom
+            label: Simulations
+          - icon: tabler-icons/outline/forms
+            label: Manual entries
+      - title: Management and processing
+        stores:
+          - icon: tabler-icons/outline/database
+            label: Database
+            text: extracted values
+            primary: true
+          - icon: tabler-icons/outline/archive
+            label: Data lake
+            text: raw files
+      - title: Consultation
+        items:
+          - icon: tabler-icons/outline/search
+            label: Search
+          - icon: tabler-icons/outline/filter
+            label: Filter
+          - icon: tabler-icons/outline/download
+            label: Download
+  link:
+    label: Discover the data platform
+    page: /data
+
+news:
+  eyebrow: News
+  title: Latest from DIAMOND
+  count: 4
+  link:
+    label: All the news
+    page: /news
+
+faq:
+  eyebrow: FAQ
+  title: Frequently asked questions
+  text: The questions we hear most often. Can't find yours? Read the full FAQ or write to us.
+  link:
+    label: Read the full FAQ
+    page: /faqs
+
+contact:
+  title: Let us handle the technical side of your research
+  text: >-
+    Need a code containerized, a workflow automated or a hand getting started?
+    Our engineers answer your requests, giving priority to PEPR DIADEM members.
+  actions:
+    - label: Contact the team
+      page: /contact
+    - label: Read the documentation
+      page: /documentation
+---

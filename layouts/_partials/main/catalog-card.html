@@ -1,0 +1,29 @@
+{{- /*
+  One cell of a catalog grid (codes-catalog and documentation-catalog): the
+  page's icon, its name linked over the whole cell, a short line about it and,
+  at the foot, a label with its own icon. Cells share their borders like table
+  cells (see .home-grid--table in _home.scss).
+
+  @param {page}   page        The page the cell links to (its icon comes from it, see code-icon.html).
+  @param {string} text        The line under the name.
+  @param {string}   [tag]       Id of the cell's tag, for the catalog filter.
+  @param {string}   [label]     The label at the foot of the cell.
+  @param {resource} [labelIcon] SVG icon of the label.
+  @param {int}      [level]     Heading level of the name (default 4).
+*/ -}}
+<li class="home-card home-card--cell codes-card"{{ with .tag }} data-tag="{{ . }}"{{ end }}>
+  <span class="home-code__logo">{{ partial "main/code-icon.html" (dict "page" .page "class" "home-code__icon") }}</span>
+  <div class="codes-card__body">
+    {{ $level := .level | default 4 -}}
+    <h{{ $level }} class="home-card__title"><a class="home-card__link" href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a></h{{ $level }}>
+    {{- with .text }}
+    <p class="home-card__text">{{ . }}</p>
+    {{- end }}
+    {{- with .label }}
+    <p class="codes-card__kind">
+      {{- with $.labelIcon }}{{ partial "home/icon.html" (dict "resource" . "class" "codes-card__kind-icon") }}{{ end -}}
+      {{ . }}
+    </p>
+    {{- end }}
+  </div>
+</li>

@@ -1,0 +1,15 @@
+{{- /*
+Renders a Markdown image: see main/content-picture.html.
+
+@context {string} Destination The image destination.
+@context {page} Page The page containing the image.
+@context {string} PlainText The image description as plain text.
+@context {string} Title The image title.
+*/ -}}
+{{- partial "main/content-picture.html" (dict
+  "page" .Page
+  "destination" .Destination
+  "alt" .PlainText
+  "title" .Title
+  "position" .Position
+) -}}

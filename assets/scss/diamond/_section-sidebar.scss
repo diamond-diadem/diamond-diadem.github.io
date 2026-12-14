@@ -1,0 +1,266 @@
+// Section sidebar, in the left column of the content grid (see
+// _article-layout.scss), at the start of that column and at most
+// $content-side-panel-width wide, as on statamic.dev. Longer entries wrap.
+//
+// Sections without a sidebar (Data, About) keep the empty column, so the
+// title and the text stay put when the reader moves from one section to
+// another. (See Design_decisions.md for the reasoning.)
+
+@include media-breakpoint-up(lg) {
+    // As a grid item the column stretches to the article's height, which is
+    // all a sidebar inside it would need to stick: no minimum height, or a
+    // short page would push the footer down by a whole screen. The theme
+    // gives the sidebar a fixed flex basis, which would set its width instead.
+    .section-sidebar .docs-sidebar {
+        flex: none;
+        align-self: flex-start;
+        width: 100%;
+        max-width: $content-side-panel-width;
+    }
+
+    // Its label lines up with the breadcrumb trail beside it
+    .section-sidebar .sidebar-heading {
+        display: flex;
+        align-items: center;
+        min-height: $content-grid-breadcrumb-row;
+        margin-top: 0;
+    }
+
+    // The theme caps the list at the screen height with a permanent scroll bar.
+    // A sidebar that scrolls with the page needs neither: one scroll is enough.
+    .docs-sidebar-top .docs-links {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    // A sticky sidebar must scroll on its own to reach its last entries: show a
+    // slim bar only when the list overflows, and keep the page still at its end.
+    // Its height leaves room for the sticky offset (see common/_custom.scss).
+    .docs-sidebar:not(.docs-sidebar-top) .docs-links {
+        max-height: calc(100vh - 7rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba($body-color, 0.25) transparent;
+        scrollbar-gutter: stable;
+    }
+}
+
+// Once the reader starts scrolling, the sidebar steps back like the contents
+// rail (sidebar-recede.js sets .is-receded): faded and grey, saying "still
+// here" without pulling the eye off the text. Pointing at it, tabbing into it
+// or scrolling back to the top brings it back. Fades out slowly, returns
+// quickly. Only where hovering exists: a touch screen has no gesture to undo
+// the fade.
+@media (hover: hover) {
+    .section-sidebar .docs-sidebar {
+        transition:
+            opacity 0.2s ease,
+            filter 0.2s ease;
+    }
+
+    .section-sidebar .docs-sidebar.is-receded:not(:hover, :focus-within) {
+        opacity: $article-rail-receded;
+        filter: grayscale(1);
+        transition-duration: 0.6s;
+    }
+}
+
+// Sidebar tree (see sidebar/menu-item.html), in the grammar of the contents
+// rail on the right (see _article-layout.scss): interface font, small muted
+// rows that darken on hover and when current, no boxes. The rail numbers the
+// sections of a page; the sidebar numbers the chapters of the section the same
+// way, in the margin, and their pages line up with the chapter titles, a step
+// smaller. Branches are native disclosures, so they fold without JS.
+
+$sidebar-nav-number-width: 1.75rem;
+$sidebar-nav-duration: 0.15s;
+
+// The section name, as the rail's "Contents" label (desktop only: the drawer
+// has its own title)
+.sidebar-heading {
+    margin: 2.5rem 0 0.9rem;
+    font-family: $font-family-ui;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--page-muted);
+}
+
+.sidebar-nav,
+.sidebar-nav__children {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+    font-family: $font-family-ui;
+    line-height: 1.45;
+    counter-reset: sidebar-chapter;
+}
+
+.sidebar-nav__children {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.5rem;
+    padding-left: $sidebar-nav-number-width;
+}
+
+.sidebar-nav__link,
+.sidebar-nav__group > .sidebar-nav__toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    color: var(--page-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color $sidebar-nav-duration ease;
+}
+
+.sidebar-nav__link:hover,
+.sidebar-nav__link:focus-visible,
+.sidebar-nav__group > .sidebar-nav__toggle:hover,
+.sidebar-nav__group > .sidebar-nav__toggle:focus-visible {
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+// Drawn inside the row: the scrolling sidebar would clip it on the left edge
+.sidebar-nav__link:focus-visible,
+.sidebar-nav__group > .sidebar-nav__toggle:focus-visible {
+    outline: 2px solid var(--bs-link-color);
+    outline-offset: -2px;
+    border-radius: 0.25rem;
+}
+
+.sidebar-nav__link[aria-current] {
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+// Chapters: the section's direct children, numbered in the margin. Toggles
+// are qualified like the rows above, to override them.
+.sidebar-nav__link--top,
+.sidebar-nav__group > .sidebar-nav__toggle--top {
+    padding-left: $sidebar-nav-number-width;
+    color: var(--bs-body-color);
+    font-weight: 600;
+    counter-increment: sidebar-chapter;
+
+    &::before {
+        content: counter(sidebar-chapter, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        color: var(--page-muted);
+        opacity: 0.55;
+        font-size: 0.6875rem;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.sidebar-nav__link--nested,
+.sidebar-nav__group > .sidebar-nav__toggle--nested {
+    font-size: 0.8125rem;
+}
+
+// A code's icon before its name (main/code-icon.html)
+.sidebar-icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+}
+
+// Branch toggles: a small chevron following the title, turning down when open
+
+details.sidebar-nav__group {
+    @include plain-disclosure;
+}
+
+.sidebar-nav__group > .sidebar-nav__toggle {
+    cursor: pointer;
+    list-style: none;
+}
+
+.sidebar-nav__group > .sidebar-nav__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.sidebar-nav__group > .sidebar-nav__toggle::after {
+    content: "";
+    position: static;
+    flex: none;
+    width: 0.4em;
+    height: 0.4em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.55;
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+}
+
+.sidebar-nav__group[open] > .sidebar-nav__toggle::after {
+    transform: translateY(-0.1em) rotate(45deg);
+}
+
+// The theme's dark link color outranks the rows' colors: restate them
+@include color-mode(dark) {
+    .docs-sidebar:not(.docs-sidebar-top) .docs-links {
+        scrollbar-color: rgba($body-color-dark, 0.25) transparent;
+    }
+
+    .sidebar-nav__link {
+        color: var(--page-muted);
+    }
+
+    .sidebar-nav__link:hover,
+    .sidebar-nav__link:focus-visible,
+    .sidebar-nav__link[aria-current],
+    .sidebar-nav__link--top {
+        color: var(--bs-body-color);
+    }
+}
+
+// Where supported, closed branches stay laid out (hidden, with no height),
+// so the opening can be animated.
+@supports selector(::details-content) {
+    .sidebar-nav__group {
+        interpolate-size: allow-keywords;
+    }
+
+    .sidebar-nav__group::details-content {
+        block-size: 0;
+        overflow: clip;
+        content-visibility: visible;
+        visibility: hidden;
+        transition:
+            block-size 0.3s ease,
+            visibility 0s linear 0.3s;
+    }
+
+    // inherit, not visible: inside the closed small-screen drawer, which is
+    // hidden, visible would bring the links back into the tab order
+    .sidebar-nav__group[open]::details-content {
+        block-size: auto;
+        visibility: inherit;
+        transition-delay: 0s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-sidebar .docs-sidebar,
+    .sidebar-nav__link,
+    .sidebar-nav__group > .sidebar-nav__toggle,
+    .sidebar-nav__group > .sidebar-nav__toggle::after,
+    .sidebar-nav__group::details-content {
+        transition: none;
+    }
+}

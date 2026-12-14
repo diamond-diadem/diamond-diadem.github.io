@@ -9,17 +9,8 @@
 
 mounts:
   # content
-  - source: content/fr
+  - source: content
     target: content
-    sites:
-      matrix:
-        languages: [fr]
-
-  - source: content/en
-    target: content
-    sites:
-      matrix:
-        languages: [en]
 
   # data
   - source: node_modules/@thulite/doks-core/data
@@ -77,9 +68,24 @@ mounts:
   - source: assets
     target: assets
 
+  # Exposes static images to Hugo Pipes so shortcodes can process them
+  - source: static/images
+    target: assets/images
+
+  # Lets the link render hook and link cards resolve downloadable files, so
+  # their URLs carry the baseURL subpath
+  - source: static/downloads
+    target: assets/downloads
+
   # static
   - source: node_modules/@thulite/doks-core/static
     target: static
 
   - source: static
     target: static
+
+  - source: node_modules/@fontsource-variable/source-serif-4/files
+    target: static/fonts/source-serif-4
+
+  - source: node_modules/@fontsource-variable/source-sans-3/files
+    target: static/fonts/source-sans-3

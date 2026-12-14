@@ -1,0 +1,41 @@
+---
+title: "Atelier phare du CECAM"
+description: "Atelier phare du CECAM sur les potentiels interatomiques par apprentissage automatique (MLIPs) et les bases de données accessibles, septembre 2024."
+summary: "Potentiels Interatomiques par Apprentissage Machine, et Bases de Données Accessibles"
+eventDate: "9-11 septembre 2024"
+cardImage: "card.jpg"
+weight: 70
+toc: false
+---
+
+## Potentiels Interatomiques par Apprentissage Machine, et Bases de Données Accessibles
+
+![Photo de groupe des participants](group-photo.jpg)
+
+[Page CECAM de l'évènement](https://www.cecam.org/workshop-details/machine-learning-interatomic-potentials-and-accessible-databases-1313)
+
+### Organisateurs
+
+- **Magali BENOIT** (CEMES, CNRS, Toulouse)
+- **Arthur FRANCE-LANORD** (CNRS)
+- **Noel JAKSE** (Université Grenoble Alpes)
+- **Antonino MARCO SAITTA** (IMPMC - Université Pierre et Marie Curie (UPMC) - Paris)
+
+Les potentiels interatomiques par apprentissage automatique (MLIPs) se sont imposés comme un outil clé pour la modélisation atomistique en science des matériaux. Les MLIPs couvrent un large éventail de systèmes, tirant parti des calculs très précis de structure électronique basés sur la mécanique quantique, mais à un coût computationnel nettement inférieur. Ils permettent d’étendre les simulations atomistiques à des systèmes plus grands, à des échelles de temps plus longues et à des phénomènes plus complexes, contribuant ainsi de manière significative à l’accélération de la découverte de nouveaux matériaux structurels et fonctionnels, ainsi qu’aux avancées dans notre compréhension de la matière. Des travaux révolutionnaires ont été publiés depuis les travaux fondateurs de Behler et Parrinello en 2007, transformant ce domaine en une discipline de recherche en évolution rapide. Cependant, parallèlement à ces avancées, un défi crucial se pose : la nécessité de protocoles standardisés pour la génération et le stockage des MLIPs, ainsi que de bases de données complètes et accessibles pour les ensembles de données _ab initio_.
+
+### Évènement passé : téléchargez ou consultez les slides des présentations et les photos de l'évènement
+
+#### Slides
+
+- **Jörg BEHLER** [The Cambrian Explosion of Machine Learning Potentials](/downloads/cecam-workshop/slides-behler-2024-09-09-CECAM-workshop.pdf)
+- **Martin UHRIN** [Symmetry-aware models beyond energies and forces](/downloads/cecam-workshop/slides-uhrin-2024-09-09-CECAM-workshop.pdf)
+- **Johannes SANDBERG** [Feature selection for neural network potentials with the adaptive group lasso](/downloads/cecam-workshop/slides-sandberg-2024-09-10-CECAM-workshop.pdf)
+- **François-Xavier COUDERT** [Data-based methods to accelerate discovery of novel materials and find new properties in old ones](/downloads/cecam-workshop/slides-coudert-2024-09-10-CECAM-workshop.pdf)
+- **Julia YANG** [Development of MLIP workflow for reactive, organic solvents](/downloads/cecam-workshop/slides-yang-2024-09-10-CECAM-workshop.pdf)
+- **Gian-Marco RIGNANESE** [Systematic assessment of various universal machine-learning interatomic potentials](/downloads/cecam-workshop/slides-rignanese-2024-09-11-CECAM-workshop.pdf)
+- **Thierry DEUTSCH** [Setting up data tools as part of the DIADEM program](/downloads/cecam-workshop/slides-deutsch-2024-09-11-CECAM-workshop.pdf)
+- **Kristjan EIMRE** [Generating and publishing datasets using AiiDA and Materials Cloud](/downloads/cecam-workshop/slides-eimre-2024-09-11-CECAM-workshop.pdf)
+
+[Téléchargez les photos de l'évènement {{< inline-svg src="tabler-icons/outline/camera-spark" class="svg-inline-end" >}}](/downloads/cecam-workshop/cecam-workshop-photos.zip)
+
+Prises par Joao Paulo Almeida De Mendonca

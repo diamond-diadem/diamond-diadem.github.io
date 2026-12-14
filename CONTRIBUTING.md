@@ -1,91 +1,42 @@
 # Contributing to the DIAMOND website
 
-> **Branch protection**  
+> **Branch protection**
 > The `main` branch is protected: direct pushes are blocked and will be rejected. Always create a feature branch for your changes, then open a pull request so the website administrator can review and merge it. This keeps production stable and ensures every update is traceable.
->
-> **Dependency files**  
-> The files `package.json` and `package-lock.json` contain the locked dependencies for the Node.js environment. They should not be edited or modified.
 
-It is possible to edit the site directly on [the Github.com repository](https://github.com/diamond-diadem/diamond-diadem.github.io). However, this is discouraged. The best practice is to make modifications on a local branch, then push them to the GitHub repository and create a pull request. Then the website administrator can review and merge it. This approach also allows you to preview the modifications locally before pushing them to the repository, thanks to a local Hugo server;
+> **Dependency files**
+> Files `package.json` and `package-lock.json` contain the locked dependencies for the Node.js environment. They should not be edited or modified. Note that it's possible that by running `npm install` in your local development environment these two files get automatically updated. In that case **DISCARD those modifications before committing**.
+
+It's strongly recommended to (i) make modifications on a local branch derived from `dev`, (ii) start a local server to visually check contributions and make sure the website keeps building (explained below), and then (iii) push the contribution to the GitHub repository creating a pull request onto `dev`.
+
+This way, the website administrator can review and merge contributions, while contributors can preview the modifications locally before pushing them to the repository.
 
 ## Local development
 
-To run the site locally in development mode, you need to install the following dependencies:
+To run the site locally in development mode, the following dependencies must be met:
 
-- **Node.js** - `v24.18.0` — run `node -v` to check.
-- **Hugo extended** - `v0.156.0` — run `hugo version` to check.
+- `Node.js` LTS version. Check it with`node -v`.
+- Hugo **extended** `v0.172.2`, the version CI builds with (nothing older than `v0.169.0` can build the site). Check it with `hugo version`.
 
-### Installing Prerequisites for Linux
+### Install `Node.js`
 
-Install _Node Version Manager_ (`nvm`)
+1. Install _Node Version Manager_ (`nvm`) following [their repository install instructions](https://github.com/nvm-sh/nvm#installing-and-updating).
+2. Restart the terminal, and [verify the installation was successful](https://github.com/nvm-sh/nvm#verify-installation).
+3. Install the LTS `Node.js` version with `nvm install --lts`.
+4. Finally, verify the installation with `node -v` and `npm -v`.
 
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-```
+### Install Hugo Extended
 
-Restart the terminal, then verify the installation
+The installation process for Hugo is [clearly documented](https://gohugo.io/installation/) for all platforms. However, it's important to install the **extended** version of it, otherwise build time errors might appear.
 
-```bash
-nvm -v
-```
+For example, on Linux, the easiest way to get Hugo up and running is through the [prebuilt binaries](https://gohugo.io/installation/linux/#prebuilt-binaries). 
 
-List available Node.js versions
-
-```bash
-nvm ls-remote
-```
-
-Install the `24.18.0` LTS version
-
-```bash
-nvm install v24.18.0
-```
-
-Finally, verify the installation
-
-```bash
-node -v
-npm -v
-```
-
-- #### Hugo extended
-
-Download and install Hugo Extended version 0.156.0 for Linux amd64. If you are using a different operating system or architecture, adjust the download link accordingly.
-
-```bash
-wget https://github.com/gohugoio/hugo/releases/download/v0.156.0/hugo_extended_0.156.0_linux-amd64.tar.gz
-tar -xzf hugo_extended_0.156.0_linux-amd64.tar.gz
-```
-
-If you have superuser rights on your machine, run
-
-```bash
-sudo mv hugo /usr/local/bin/hugo
-sudo chmod +x /usr/local/bin/hugo
-```
-
-If not, run
-
-```bash
-mv hugo ~/.local/bin/hugo
-chmod +x ~/.local/bin/hugo
-```
-
-Make sure `~/.local/bin` is in your `PATH`. You can add this to your `~/.bashrc` or `~/.zshrc`:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-```
-
-Finally, verify the installation
-
-```bash
-hugo version
-```
+1. Download the [latest version](https://github.com/gohugoio/hugo/releases/latest) (look for package `hugo_extended_[version]_linux-amd64.tar.gz` **in the assets section**, and adjust for the architecture too).
+2. Extract the archive, and move the `hugo` executable to a directory on the `PATH` environment variable (or to any directory and then include it in the `PATH`). Normally `~/.local/bin` is a good place.
+3. Verify the installation with `hugo version`.
 
 ### Clone and set up the website locally
 
-#### Clone the Github Repository
+Clone this GitHub repository
 
 ```bash
 git clone https://github.com/diamond-diadem/diamond-diadem.github.io.git diamond-website
@@ -98,39 +49,93 @@ cd diamond-website
 npm install
 ```
 
-### Access the Development Server
-
-Run the command:
+And finally access the development server:
 
 ```bash
 npm run dev
 ```
 
-This command starts a local development server that builds the website from your current source files and branch. The site will automatically refresh with each edit. By default, you can view it at `http://localhost:1313`. Run this command whenever you want to work on or preview the website locally.
+This command starts a local development server that builds the website from your current source files and branch. The site will automatically refresh with each edit. By default, you can visit it at `http://localhost:1313`, or any address reported at the end of the standard output.
 
-> Note: After some edits, you may need to stop the server (Ctrl+C) and restart it to see the changes reflected.
+> After some edits, you may need to stop the server (Ctrl+C) and restart it to see the changes reflected.
 > In case of issues, try clearing the Hugo cache with `hugo --gc`.
 
-## Markdown
+## Content organization and Markdown tips
+
+The website is generated by Hugo from the `.md` files contained inside the `content` folder on this repository. Directly under `content` are located the main sections of the website, with their sub-sections and pages down the hierarchy.
+
+Let's assume the contributor's work is to create a new code. To that end, the `codes` [archetype](https://gohugo.io/content-management/archetypes/) can be used as follows (note that not all sections might have archetypes)
+
+```bash
+hugo new content codes/scientific-computing/lammps/index.en.md
+```
+
+Here, Hugo will use the `archetypes/codes.md` archetype to generate an `index.en.md` file, where users can add the LAMMPS code information they want to include on the website.
+
+Note that:
+1. This is the English version of the content, for the French version just copy-paste `index.en.md` into `index.fr.md` and adjust the content accordingly.
+2. The initial state of the page is as [draft](https://gohugo.io/methods/page/draft/), so it won't be visible until this front-matter property is either removed or explicitly turned to `false`.
+3. The `codes/scientific-computing/lammps/index.en.md` structure creates a [Leaf Bundle](https://gohugo.io/content-management/page-bundles/#leaf-bundles), which means that it can hold any other related content of this page like images, documents, etc., alongside the `index.[en|fr].md` files, inside the `lammps` directory. See below how to include images, for example.
+
+### Page Authors
+
+Any page can name its authors with the optional `author` front matter. They are shown under the title, next to the last update date and the language links, as "By …". A page without `author` shows no author at all.
+
+One author:
+
+```yaml
+author: joao-paulo-almeida-de-mendonca
+```
+
+Several authors, shown as "By A, B and C":
+
+```yaml
+author: ["Joao Paulo Almeida de Mendonca", "Jane Doe"]
+```
+
+Each author is a link:
+
+- **A team member** links to their page on the team. Write either their slug or their `name`, both as they appear in `data/team.yaml`. Case, extra spaces and hyphens do not matter, and the page always shows the name as the team data spells it. The slug is the safest choice, because it has no accents or compound names to misspell.
+- **Any other name**, whether a misspelling or someone outside the team, links to the team page, so the link never breaks. The build then prints a warning naming the page, such as `"Jane Doe", author of /news/my-post, matches no team member`. Fix the spelling, or, if the author really is outside the team, add `warning-author-not-in-team` to `ignoreLogs` in `config/_default/hugo.yaml`.
+
+Set `author` in both language versions of the page (`.en.md` and `.fr.md`): each one shows only its own front matter.
 
 ### Syntax References
+
+The full reference of tools, tips, and tweaks for this website come from the theme is uses.
 
 - Doks [Basic](https://getdoks.org/docs/reference/markdown-basic-syntax/) guide.
 - Doks [Advanced](https://getdoks.org/docs/reference/markdown-extended-syntax/) guide.
 
-Additional custom features are described below.
+Additional and/or most used features are described in the coming sections.
 
-### Links
+### External links
 
-To include links in Markdown, use the following syntax:
+The syntax to include external links in Markdown is
 
 ```markdown
 [Link text](URL)
 ```
 
+### Internal Links
+
+For internal links within the website, include only the part of the URL after the website's main address, **without the language code**, and using Hugo's `ref` method. For example, to link to `https://diamond-diadem.github.io/en/codes/visualisation/paraview/`, use:
+
+```markdown
+[ParaView]({{% ref "/codes/visualisation/paraview/" %}})
+```
+
+In the `href` of a `link-card`, and for downloadable files (in `static/downloads/`), write the path alone, still without the language code:
+
+```markdown
+{{< link-card title="Learn to use this container image" href="/documentation/by-container/abinit" >}}
+```
+
+The build adds the language and the site's base address, and warns about a link it cannot resolve.
+
 ### Opening Links in a New Tab
 
-To open a link in a new tab, use the following HTML syntax:
+To open a link in a new tab, use the following HTML syntax, although **this should be avoided** because it breaks the global behavior of the website's links. Use it only when exceptionally needed:
 
 ```html
 <a href="https://example.com" target="_blank" rel="noopener noreferrer">Example</a>
@@ -138,61 +143,41 @@ To open a link in a new tab, use the following HTML syntax:
 
 The `target="_blank"` attribute ensures the link opens in a new tab. Always pair it with `rel="noopener noreferrer"` for external links. The `link-card` shortcode adds this `rel` value automatically when used with `target="_blank"`.
 
-### Internal Links
+### Images
 
-For internal links within the website, include only the part of the URL after the website's main address.
+Place the image you want to add (e.g., `image.png`) either in the page bundle, next to the page's `index.[en|fr].md` files, or in the `static/images/` folder. The former is recommended for small images used by a single page, the latter for images shared across pages or large images/files.
 
-Example: To link to `https://diamond-diadem.github.io/en/codes/visualisation/paraview/`, use:
-
-```markdown
-[ParaView](/en/codes/visualisation/paraview/)
-```
-
-## Images
-
-Place the image you want to add (e.g., `image.png`) in the `static/images/` folder in the site's source directory.
-
-The basic Markdown syntax to embed an image is:
+To insert the image into the page, it's recommended to use the `figure` [shortcode](https://gohugo.io/content-management/shortcodes/). It can be used by placing something similar to the following in the content's `.md` file where the image must appear:
 
 ```markdown
-![Alternative text for the image](/images/image.png)
+{{< figure src="image.png"
+    alt="Graphical description of a workflow."
+    caption="Workflow for the ML potential."
+    width="text"
+    dark="image-dark.png" >}}
 ```
 
-In HTML, use:
+- `src` is the path to the image being included. If you followed the `leaf bundle` approach encouraged before, then the image will be a sibling of the `.md` file and just its name will suffice.
+- `alt` is the alternative text, and **it's required**. Describe what the image shows, so that screen reader users get the same information.
+- `caption` is the caption text to be shown below the image.
+- `width`'s default value is `text`, which sets the image width to fill the text column. `width`'s value set to `wide` makes the image extend past the text on both sides where there's room.
+- `dark` is the path/name of the image's dark-themed version (see next section for more information).
 
-```html
-<img alt="Alternative text for the image" src="/images/image.png" />
+#### Adapting Images for Light/Dark Themes
+
+If an image colors were designed for a light theme, then they might be hard to see in a dark one. In these situations, it's better to have two versions of the same image: one for each theme. To specify this difference, add a dark-mode version of the image next to the original (assuming the original was made for light themes) with the same name plus a `-dark` suffix, and the same extension:
+
+```text
+content/documentation/use/my-page/
+├── index.en.md
+├── index.fr.md
+├── diagram.png        # shown in light mode
+└── diagram-dark.png   # shown in dark mode
 ```
 
-### Adapting Images for Light/Dark Themes
+Nothing else changes: keep referencing the image once, by its light name, and the matching version is shown automatically when the reader switches themes.
 
-If an image needs to adapt to light and dark themes, create two files: `image-light.png` and `image-dark.png` in `static/images`.
-
-Then use:
-
-```html
-<span class="custom-image" aria-hidden="true"></span>
-```
-
-Add this code in `assets/scss/_custom.scss`:
-
-```scss
-.custom-image {
-  display: block;
-  background-image: url(/images/image-light.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
-@include color-mode(dark) {
-  .custom-image {
-    background-image: url(/images/image-dark.png);
-  }
-}
-```
-
-This keeps decorative, theme-dependent artwork out of the document semantics while still adapting to the user's chosen theme. If the image conveys content rather than decoration, use a real `<img src="..." alt="...">` or `<picture>`.
+The light version may also be named with a `-light` suffix (`diagram-light.png`), if preferred. This works the same for images in `static/images/`. Only the version being displayed is downloaded.
 
 ### Quarantining Likely-Unused Static Files
 
@@ -200,17 +185,82 @@ When an asset in `static/` looks unused, move it to the matching path under `sta
 
 ## Codes section
 
-### Generate a new code page
+### Add a new code page
 
-Use the interactive generator to scaffold code pages that follow the standard layout used under `content/<lang>/codes/*`.
+Each code is a folder (a Hugo _page bundle_) under `content/codes/<category>/`. The folder **is the code's slug** (lowercase, hyphens: `amitex-fftp`) and holds both language pages together with the code's images:
 
-1. Run `npm run new:code`.
-2. Answer the prompts: category (`scientific-computing` or `visualisation`) via `s`/`v`, official website and documentation URLs, apptainer filename on the container registry, and a description of the code in both English and French. Multiline answers end with a single `.` line.
-3. The tool refreshes the Codes section landing page table/selects automatically.
+```text
+content/codes/scientific-computing/abinit/
+├── index.en.md
+├── index.fr.md
+├── logo.svg        # page header (see below)
+├── logo-dark.svg   # optional: replaces the logo in dark mode
+├── icon.svg        # small square mark for menus and catalogs
+└── icon-dark.svg   # optional: replaces the icon in dark mode
+```
 
-Undo the most recent run with `npm run new:code -- --undo`.
+`<category>` is the **type** of the code: `scientific-computing` (simulation and computing codes) or `visualisation`. Nothing else wires the code in: the Codes landing page (`codes-catalog` shortcode), the menus and the home page pick it up from these files.
 
-Custom logos/icons are to be added manually; in practice this task is generally handled by the website administrator after your Markdown changes are done.
+Each `<category>` folder is a **tag** of the catalogs: its `_index.en.md` and `_index.fr.md` give the tag's short name in their `tag` front matter (such as `tag: Scientific computing`), and its `icon.svg` is the tag's icon. To add a tag, create a new folder under `content/codes/` with these three files (copy an existing one and change `title`, `weight` and `tag`): the catalogs label its codes with it and their filter offers it, with no template change.
+
+#### 1. Create the pages
+
+```bash
+hugo new content codes/<category>/<slug>/index.en.md
+```
+
+The `codes` archetype fills in the front matter and the usual page structure. Copy `index.en.md` to `index.fr.md` and translate it. **Always change both languages together.**
+
+#### 2. Fill in the front matter
+
+| Key           | What to put                                                                                                                                |
+|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| `title`       | The code's name.                                                                                                                           |
+| `description` | One sentence for search engines and link previews, **110–160 characters** (the build warns otherwise).                                     |
+| `tagline`     | A few words shown under the name in the catalog card, such as "Plane-wave DFT suite". Set it in both languages.                            |
+| `scale`       | The catalog group: `electronic`, `atomic`, `mesoscopic`, `microstructure` or `macroscopic`. Not translated. Ask the maintainers if unsure. |
+| `website`     | The code's official website, linked from the page header.                                                                                  |
+| `weight`      | Position in the menu (usually the highest weight in the category, plus one).                                                               |
+| `draft`       | The archetype sets `true`: remove it when the page is ready to be published.                                                               |
+
+The archetype's `toc: true` shows the contents sidebar (it is hidden automatically on pages without headings); set `toc: false` only for a specific reason. Do not add `title_visible` or `icon`: the title comes from the logo/header and the icon from the `icon.<ext>` file.
+
+#### 3. Add the logo and the icon
+
+A code has two images, each used in different places:
+
+- **Logo** (`logo.<ext>`, optional `logo-dark.<ext>`): the large branding image at the top of the code's own page. It may be wide, with a wordmark or tagline.
+- **Icon** (`icon.<ext>`, optional `icon-dark.<ext>`): a small **square** mark for the places where space is tight: the menus, the Codes catalog cards, and the tutorials of this code (through their `code:` front matter). A wide logo would be unreadable there, so the icon is a compact version of it, such as the initial or the symbol.
+
+Both are found **by file name**: no CSS and no front matter. Accepted formats are SVG (preferred: sharp at any size), PNG, JPG and WebP; icons are converted to WebP automatically. Add the `-dark` version when the image is unreadable on a dark background (a black mark, for example).
+
+If the code has no official logo, the icon alone is enough (see `n2p2`): the page header then shows the `title` as large text. If it has no icon either, a letter in a bold sans-serif font makes a fine placeholder, and the build warns about a code without an icon.
+
+#### 4. Write the content
+
+Follow the structure of the archetype and of the existing code pages:
+
+1. `### Retrieve the container image` (FR `### Récupérez l'image de conteneur`) with Apptainer/Docker `tabs`, following the rules in [Tutorials with Apptainer and Docker](#tutorials-with-apptainer-and-docker).
+2. One or more paragraphs describing what the code does and what it is used for.
+3. `## Tutorial` (FR `## Tutoriel`), `## <Code> documentation` (FR `## Documentation <Code>`) and `## Examples` (FR `## Exemples`), each with `link-card`s. Items that do not exist yet stay as disabled cards (`title="Content to be added"`, `href="#bottom"`, `disabled="true"`).
+
+If the code has a tutorial, create it in `content/documentation/by-container/` with `code: <slug>` in its front matter so it shows the code's icon.
+
+#### The page header
+
+Every code page gets the same header, built by `layouts/_partials/main/code-header.html`:
+
+- The logo is the page's main heading, and the code's `title` is its text alternative for screen readers. **Without a logo file, the `title` is shown in its place** as large text, so a page always has a heading.
+- When `website` is set, a round arrow button at the top-right corner of the logo links to it, in a new tab.
+- The last-update date and the link to the other language follow below.
+
+#### Checklist before opening a PR
+
+- [ ] `index.en.md` and `index.fr.md` both exist and say the same.
+- [ ] `description` is 110–160 characters in both languages; `tagline` and `scale` are set.
+- [ ] `icon.<ext>` exists (plus `-dark` variants where needed) and `logo.<ext>` if the code has one.
+- [ ] `draft: true` is removed.
+- [ ] A local build (`npm run dev`) shows the code in the catalog, with no warnings in the terminal, in light and dark mode.
 
 ### Math Support
 
@@ -222,7 +272,54 @@ $$
 $$
 ```
 
-Math rendering is loaded only on pages that declare `math: true` in front matter. Add that flag when introducing a page with LaTeX content.
+Math rendering is loaded automatically, and only on pages that contain math: no front matter flag is needed.
+
+## Tutorials with Apptainer and Docker
+
+A tutorial in `content/documentation/by-container/` is **one page per code, with shared text and an `Apptainer`/`Docker` tab pair on every command that differs**. See `abinit.en.md` for the reference. The reasoning: text duplicated across two runtimes goes out of date as soon as someone edits only one copy.
+
+````markdown
+{{< tabs "abinit-parallel" >}}
+{{< tab "Apptainer" >}}
+```bash
+apptainer exec abinit.sif mpirun -np <N> abinit input.abi
+```
+{{< /tab >}}
+{{< tab "Docker" >}}
+```bash
+docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work abinit mpirun -np <N> abinit input.abi
+```
+{{< /tab >}}
+{{< /tabs >}}
+````
+
+Rules:
+
+1. **Never wrap headings or a whole section in a tab.** Hugo does not list headings rendered inside a tab in the page's table of contents, so the page loses its contents rail. Headings and prose stay outside the tabs; only commands (and the notes tied to them) go inside.
+2. **Always include both tabs**, named exactly `Apptainer` and `Docker`. When a script finds a group with only one of them and the reader has chosen the other, it shows nothing. If a step has no Docker equivalent (hybrid MPI, SLURM jobs), keep the Docker tab with a short note explaining why, and a link to the [FAQ](https://diamond-diadem.github.io/faqs/#why-not-docker).
+3. **Tab names are the sync key**: clicking a tab switches every tab with the same name on the page, and the choice is remembered for the next tutorial. Use the same English names (`Apptainer`, `Docker`) on the French page. Give each `tabs` group a unique id.
+4. **Text outside the tabs must be true for both runtimes.** Explanations that only apply to one go inside its tab.
+5. Docker commands use the same prefix everywhere: `docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work <image> <command>`. `-u` keeps output files yours (and lets `mpirun` start), the `/work` mount avoids exposing `/home`, and `--rm` leaves no stopped container behind. Give the image its short name once with `docker tag`, in the pull step.
+6. Split into separate pages only if the two workflows really diverge, for example cluster job scripts.
+7. Open the page with the "Apptainer or Docker?" tip callout from `abinit.en.md` (and its French counterpart).
+
+## News section
+
+Create a news post with `hugo new content news/<slug>/index.en.md` (the `news` archetype), copy it to `index.fr.md` and translate it. Drop the card picture next to them as `card.<ext>`.
+
+| Key               | Meaning                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| `title`           | Headline of the post.                                                                                     |
+| `description`     | 110–160 characters; also the SEO text, so there is no `seo:` block.                                       |
+| `summary`         | Plain text shown on the card; ` · ` becomes a line break.                                                 |
+| `eventDate`       | Free text, such as `November 24 to 26, 2025`.                                                             |
+| `cardImage` | The card picture: a file in the post's folder, or a shared `images/...` asset.                            |
+| `weight`          | Card order, lowest first.                                                                                 |
+| `draft`           | The archetype sets `true`: remove it to publish.                                                          |
+| `toc`             | Keep `false`: news pages have no contents sidebar.                                                        |
+| `author`          | Optional: who wrote the post, linked to the team (see [Page Authors](#page-authors)).                     |
+
+Do not add `tags`, `categories`, `contributors` (use `author` instead), `pinned`, `homepage` or `backgroundOpacity`: nothing reads them.
 
 ## YouTube Video Integration (Tutorials)
 
@@ -241,13 +338,14 @@ Replace `{video-id}` with the YouTube video ID. To obtain this ID, go to the You
 - Integrates cookie consent management (if configured in `config/`).
 - Automatically adapts subtitles to match the page language.
 
-<!-- ## Adding FAQs to the Home page
+## Adding FAQs to the Home page
 
-FAQs live inside `content/<lang-code>/faqs/`, and they are simple `.md` files with the following form:
+FAQs live inside `content/faqs/`, and they are simple `.md` files with the following form:
 
 ```md
 ---
 title: "Frequent question?"
+weight: 100
 ---
 
 Answer to this question.
@@ -255,4 +353,6 @@ Answer to this question.
 Can even take multiple lines, and probably use links, math equations, etc.
 ```
 
-To add FAQs, create a new file with this structure inside the mentioned folder, and it should be it. Remember to terminate the live server (if any), and re-start it for the modification to take effect. -->
+To add FAQs, create a new file with this structure inside the mentioned folder, and it should be it. For example, `content/faqs/why-guix.[en|fr].md`, where choosing `en` or `fr` will determine which language it's being targeted.
+
+Some times restarting the server is required to get the modifications up and running.

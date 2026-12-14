@@ -1,0 +1,27 @@
+---
+title: "General Assembly 2025 - PEPR DIADEM"
+description: "PEPR DIADEM 2025 Annual General Assembly, presenting the progress of the DIAMOND project and prospects for the digital materials simulation platform."
+summary: "Took place at ENS Saclay. 3 days of presentations and exchanges on the advances of the DIADEM project."
+eventDate: "November 24 to 26, 2025"
+cardImage: "card.jpg"
+weight: 40
+toc: false
+---
+
+## Took place at the ENS Saclay
+
+{{< logos >}}
+{{< logo src="images/france-2030/france-2030-couleurs-smaller.png" dark="images/france-2030/france-2030-blanc-smaller.png" alt="Logo of France 2030" >}}
+{{< logo src="images/diadem/logo-diadem-processed.png" alt="PEPR DIADEM logo" >}}
+{{< /logos >}}
+
+The 2025 General Assembly of PEPR DIADEM, a France 2030 program led by CEA and CNRS and dedicated to the accelerated discovery of innovative materials assisted by Artificial Intelligence, was held from November 24 to 26, 2025, at ENS Paris Saclay.
+
+The program included:
+
+- An open session for all took place on Monday, November 24, from 1:30 pm to 6:30 pm, showcasing the major achievements of PEPR DIADEM since its launch in 2022. A roundtable was organized to discuss inter-PEPR initiatives. The day concluded with a public lecture.
+
+- Two days, November 25 and 26, 2025, were reserved for PEPR DIADEM members:
+  - Working meetings were held on cross-cutting topics (fluidic synthesis, thin films, metallurgy, additive manufacturing, high-throughput characterization, data and digital infrastructure)
+  - Presentations highlighted key results from targeted projects funded by the 2023 call for projects
+  - Projects funded by the 2024 call for projects were also presented

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 729 586" width="729" height="586">
+  <defs>
+  <linearGradient id="pavBladeL1-g" gradientUnits="userSpaceOnUse" x1="91.4" y1="194" x2="293" y2="444"><stop offset="0" stop-color="#0a79b6"></stop><stop offset="0.3" stop-color="#017cbe"></stop><stop offset="0.55" stop-color="#0a8fcc"></stop><stop offset="0.72" stop-color="#08b0e2"></stop><stop offset="1" stop-color="#2fb6e1"></stop></linearGradient>
+  <linearGradient id="pavBladeR1-g" gradientUnits="userSpaceOnUse" x1="632.9" y1="194" x2="436.6" y2="444"><stop offset="0" stop-color="#0a79b6"></stop><stop offset="0.3" stop-color="#017cbe"></stop><stop offset="0.55" stop-color="#0a8fcc"></stop><stop offset="0.72" stop-color="#08b0e2"></stop><stop offset="1" stop-color="#2fb6e1"></stop></linearGradient>
+  <linearGradient id="pavBladeL3-g" gradientUnits="userSpaceOnUse" x1="254.3" y1="200.6" x2="325.5" y2="306.5"><stop offset="0" stop-color="#0a7cbb"></stop><stop offset="1" stop-color="#1487be"></stop></linearGradient>
+  <linearGradient id="pavBladeR3-g" gradientUnits="userSpaceOnUse" x1="474.4" y1="200" x2="403.2" y2="306.5"><stop offset="0" stop-color="#0a7cbb"></stop><stop offset="1" stop-color="#1487be"></stop></linearGradient>
+  <linearGradient id="crownBladeLong-g" gradientUnits="userSpaceOnUse" x1="168" y1="23.5" x2="350.1" y2="101.9"><stop offset="0" stop-color="#0670a5"></stop><stop offset="1" stop-color="#0b72a8"></stop></linearGradient>
+  <linearGradient id="crownBladeLow-g" gradientUnits="userSpaceOnUse" x1="358.2" y1="100.6" x2="482.2" y2="139.2"><stop offset="0" stop-color="#027fbe"></stop><stop offset="1" stop-color="#0079bc"></stop></linearGradient>
+  <linearGradient id="crownBladeRight-g" gradientUnits="userSpaceOnUse" x1="575.5" y1="17.5" x2="426.5" y2="74"><stop offset="0" stop-color="#0a77a6"></stop><stop offset="1" stop-color="#0375b4"></stop></linearGradient>
+  <linearGradient id="swordLsteep-g" gradientUnits="userSpaceOnUse" x1="100" y1="75" x2="154.5" y2="143.5"><stop offset="0" stop-color="#0479aa"></stop><stop offset="1" stop-color="#007cb9"></stop></linearGradient>
+  <linearGradient id="swordRsteep-g" gradientUnits="userSpaceOnUse" x1="629.4" y1="75" x2="571.5" y2="143.5"><stop offset="0" stop-color="#077ca9"></stop><stop offset="1" stop-color="#007dbb"></stop></linearGradient>
+  <linearGradient id="pavAxisBlade-g" gradientUnits="userSpaceOnUse" x1="363.3" y1="196" x2="363.3" y2="289.5"><stop offset="0" stop-color="#067aaf"></stop><stop offset="1" stop-color="#0d7db3"></stop></linearGradient>
+  <linearGradient id="pavEdges-g" gradientUnits="userSpaceOnUse" x1="363.8" y1="165.6" x2="363.8" y2="573.5"><stop offset="0" stop-color="#175971"></stop><stop offset="0.35" stop-color="#155d7b"></stop><stop offset="0.62" stop-color="#036e93"></stop><stop offset="0.85" stop-color="#017aac"></stop><stop offset="1" stop-color="#0a7ebd"></stop></linearGradient>
+  </defs>
+  <g id="blades">
+    <path id="pavBladeL1" d="M83.3 194.0L292.1 443.8C291.5 443.0 294.2 430.1 256.2 387.8C227.9 356.3 233.6 337.8 231.4 328.0L208.1 224.0L193.3 224.0L215.8 324.8Q218.4 336.5 210.7 327.3L99.5 194.0Z" fill="url(#pavBladeL1-g)"></path>
+    <path id="pavBladeR1" d="M640.9 194.0L435.2 443.1C435.7 442.2 432.7 429.6 471.5 386.8C487.8 368.9 490.9 350.5 495.9 328.0L519.0 224.0L533.8 224.0L511.0 326.9Q508.4 338.6 515.9 329.2L624.9 194.0Z" fill="url(#pavBladeR1-g)"></path>
+    <path id="pavBladeL3" d="M248.8 204.9L325.5 306.5L336.6 294L259.8 196.3Z" fill="url(#pavBladeL3-g)"></path>
+    <path id="pavBladeR3" d="M479.8 204.3L403.2 306.5L392.1 294L469 195.7Z" fill="url(#pavBladeR3-g)"></path>
+    <path id="crownBladeLong" d="M152 16.6L350.1 101.9" fill="none" stroke="url(#crownBladeLong-g)" stroke-width="15.5" stroke-linecap="butt"></path>
+    <path id="crownBladeLow" d="M358.2 100.6L482.2 139.2" fill="none" stroke="url(#crownBladeLow-g)" stroke-width="15.8" stroke-linecap="butt"></path>
+    <path id="crownBladeRight" d="M575.5 17.5L436.9 70.1" fill="none" stroke="url(#crownBladeRight-g)" stroke-width="16" stroke-linecap="butt"></path>
+    <path id="crownBladeRightTip" d="M440 62L424 70.5L416 74.5Q407.5 79 407 85L407 88.5Q407.5 93.5 413.5 92.8L431 85.5L446 80Z" fill="url(#crownBladeRight-g)"></path>
+    <path id="swordLflat" d="M78.7 125.4L181.8 97.1L186.2 112.9L83 141.2Q79.2 142.3 78.1 138.4L75.9 130.4Q74.8 126.5 78.7 125.4Z" fill="url(#swordLsteep-g)"></path>
+    <path id="swordRflat" d="M547.1 98.1L650.3 126.3Q654.1 127.3 653.1 131.2L650.9 139.1Q649.9 143 646 142L542.9 113.9Z" fill="url(#swordRsteep-g)"></path>
+    <path id="swordLsteep" d="M94.4 80.4L143.7 132L154.5 143.5L165.2 132L105.6 69.6Z" fill="url(#swordLsteep-g)"></path>
+    <path id="swordRsteep" d="M623.8 69.6L563.3 133L571.5 143.5L584.7 133L635 80.4Z" fill="url(#swordRsteep-g)"></path>
+    <path id="pavAxisBlade" d="M363.3 196L363.3 289.5" fill="none" stroke="url(#pavAxisBlade-g)" stroke-width="15.3" stroke-linecap="butt"></path>
+  </g>
+  <g id="frame">
+    <path id="pavEdges" d="M27.7 166.3L363.8 573.5L700.1 164.9" fill="none" stroke="url(#pavEdges-g)" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="4"></path>
+    <path id="pavRayL" d="M222.6 220.6L304.1 420L355.5 536L358.6 546L360 556L363.8 556L363.8 509.8L355.5 509.8L321.7 420L237.6 214.4Z" fill="url(#pavEdges-g)"></path>
+    <path id="pavRayR" d="M505.3 220L423.8 420L372.1 536L369 546L367.6 556L363.8 556L363.8 509.8L371.3 509.8L406.7 420L490.7 214Z" fill="url(#pavEdges-g)"></path>
+    <path id="pavAxis" d="M355.5 360L355.5 512L360 556L360 566L367.6 566L367.6 556L371.3 512L371.3 360Z" fill="url(#pavEdges-g)"></path>
+    <path id="crownOutline" d="M34.4 166.3L143.2 11.4L584.5 11.3L693.9 166.1" fill="none" stroke="#175971" stroke-width="17.6" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path id="leg1" d="M143.2 11.4L214.8 166.8" fill="none" stroke="#175971" stroke-width="17.8" stroke-linecap="butt"></path>
+    <path id="leg4" d="M584.5 11.3L513.7 165.6" fill="none" stroke="#175971" stroke-width="17.5" stroke-linecap="butt"></path>
+    <path id="leg2" d="M338.8 11.8L212.7 164.9" fill="none" stroke="#175971" stroke-width="16.8" stroke-linecap="round"></path>
+    <path id="leg3" d="M389.1 11.9L515 165.2" fill="none" stroke="#175971" stroke-width="17.3" stroke-linecap="round"></path>
+    <path id="girdle" d="M34 166.1L694 166" fill="none" stroke="#175971" stroke-width="17.3" stroke-linecap="round"></path>
+  </g>
+  <g id="nodes">
+    <circle id="node1" cx="33.4" cy="165.4" r="32.2" fill="#175971"></circle>
+    <circle id="node2" cx="205" cy="167.7" r="32.9" fill="#175971"></circle>
+    <circle id="node3" cx="522.8" cy="167.1" r="33.7" fill="#175971"></circle>
+    <circle id="node4" cx="695.3" cy="165.3" r="32.1" fill="#175971"></circle>
+    <circle id="node5" cx="365.7" cy="115.7" r="28.3" fill="#175971"></circle>
+    <circle id="node6" cx="363.8" cy="342" r="30.1" fill="#175971"></circle>
+  </g>
+</svg>

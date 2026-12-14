@@ -1,0 +1,40 @@
+{{- /*
+  Codes schema: the libraries a code needs when installed by hand, against
+  one container image running alike on every machine. Drawn for the eye
+  only: the section text says the same to screen readers.
+
+  @param {map} . The codes "schema" front matter: before (label, items,
+                 problem) and after (label, image, targets, result).
+*/ -}}
+<div class="home-schema home-schema--codes" aria-hidden="true">
+  {{ with .before }}
+  <div class="home-schema__side">
+    <p class="home-schema__label">{{ .label }}</p>
+    <ul class="home-schema__chips home-schema__chips--tangled" role="list">
+      {{- range .items }}
+      <li class="home-schema__chip">{{ . }}</li>
+      {{- end }}
+      <li class="home-schema__chip home-schema__chip--problem">
+        {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/x" "class" "home-schema__chip-icon") }}{{ .problem }}
+      </li>
+    </ul>
+  </div>
+  {{ end }}
+  <span class="home-schema__arrow"></span>
+  {{ with .after }}
+  <div class="home-schema__side">
+    <p class="home-schema__label">{{ .label }}</p>
+    <p class="home-schema__image">{{ .image }}</p>
+    <ul class="home-schema__chips" role="list">
+      {{- range .targets }}
+      <li class="home-schema__chip">
+        {{ partial "home/icon.html" (dict "name" .icon "class" "home-schema__chip-icon") }}{{ .label }}
+      </li>
+      {{- end }}
+    </ul>
+    <p class="home-schema__chip home-schema__chip--result">
+      {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/check" "class" "home-schema__chip-icon") }}{{ .result }}
+    </p>
+  </div>
+  {{ end }}
+</div>

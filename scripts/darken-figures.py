@@ -12,10 +12,10 @@ Every pixel is recoloured in place (geometry is untouched):
 
 Usage (requires numpy, scipy and pillow):
 
-    python3 scripts/darken-figures.py static/images/notebooks/ml-training/*-light.png
+    python3 scripts/darken-figures.py content/notebooks/*/*-light.png
 
-Each `<name>-light.png` gets a `<name>-dark.png` next to it. Pages swap them
-with the `swap-image` SCSS mixin.
+Each `<name>-light.png` gets a `<name>-dark.png` next to it. The Markdown image
+render hook pairs them and shows the one matching the color mode.
 """
 import sys
 from pathlib import Path
@@ -24,10 +24,10 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import maximum_filter
 
-# $body-bg-dark and $body-color-dark (hsl(224, 6%, 85%)) from
+# $body-bg-dark and $body-color-dark (#d0ccc7) from
 # assets/scss/common/_variables-custom.scss
 BG = np.array([0x2C, 0x2C, 0x2C]) / 255
-TEXT = np.array([213.4, 215.5, 220.6]) / 255
+TEXT = np.array([0xD0, 0xCC, 0xC7]) / 255
 
 # Per-figure tuning, keyed by figure name (without -light):
 # - c0/c1: chroma range over which pixels go from inverted to kept

@@ -1,0 +1,11 @@
+{{- /*
+  Whether a page shows its contents rail (main/article-rail.html): not when
+  its front matter turns it off with `toc: false`, nor when the contents list
+  would be empty. The list is tested rather than the page's headings, since it
+  keeps only the levels set in markup.yaml (tableOfContents) and leaves out
+  headings that shortcodes such as tabs render.
+
+  @param {page} . The page being rendered.
+  @returns {bool}
+*/ -}}
+{{- return and (ne .Params.toc false) (strings.Contains .TableOfContents "<a ") -}}

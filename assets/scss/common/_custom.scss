@@ -1,73 +1,73 @@
 // Put your custom SCSS code here
 
 @import "mixins";
+@import "diamond/typography";
 @import "diamond/logo-diamond";
 @import "diamond/responsive-about";
-@import "diamond/custom-icons";
-@import "diamond/codes-logos";
+@import "diamond/code-header";
+@import "diamond/code-tabs";
+@import "diamond/themed-image";
+@import "diamond/static-video";
 @import "diamond/news-framework";
-@import "diamond/sections-icons";
-@import "diamond/banner-diamond";
 @import "diamond/section-dropdown-navbar";
+@import "diamond/drawer";
+@import "diamond/site-menu";
+@import "diamond/nav-disclosure";
+// The sidebar and the trail take their sizes from the content grid, so the
+// grid comes first
+@import "diamond/article-layout";
+@import "diamond/section-sidebar";
+@import "diamond/content-breadcrumb";
+@import "diamond/heading-anchors";
+@import "diamond/table-scroll";
+@import "diamond/content-images";
+@import "diamond/callouts";
 @import "diamond/custom-alerts";
 @import "diamond/svg-inline";
 @import "diamond/custom-cards";
-@import "diamond/cookies-consent";
-@import "diamond/static-video";
-@import "diamond/responsive-use-gitlab";
 @import "diamond/search-results";
-@import "diamond/team-list";
+@import "diamond/email-guard";
+@import "diamond/select-menu";
+@import "diamond/team";
+@import "diamond/page-header";
+@import "diamond/page-meta";
 @import "diamond/contact-form";
-@import "diamond/notebooks-figures";
-@import "diamond/notebooks-guide";
+@import "diamond/syntax-contrast";
+@import "diamond/site-footer";
+@import "diamond/page-body";
+@import "diamond/language-toggle";
+@import "diamond/site-header";
+@import "diamond/home";
+// The consent banner and dialogs are built from the home page's pieces
+@import "diamond/cookies-consent";
+@import "diamond/home-schemas";
+@import "diamond/catalog-filter";
+@import "diamond/faqs";
+@import "diamond/news-list";
+// Last, so the rings win over the theme's own focus rules
+@import "diamond/focus";
 
-@include color-mode(dark) {
-    .dropdown-menu {
-        background-color: $body-bg-dark;
-    }
-}
-.dropdown-languages {
-    width: 80px;
-}
-
-.dropdown-languages .btn .dropdown-caret {
-    font-weight: 500;
-    min-height: 0;
-    position: relative;
-    top: -3px;
-}
-
-.dropdown-languages .btn .dropdown-caret:hover {
-    font-weight: 500;
-    color: $link-color;
+// Right-hand header controls, in reading order: search, color mode, language
+.navbar-actions {
+    align-items: center;
+    gap: 1rem;
+    margin-left: 1.5rem;
 }
 
-@include color-mode(dark) {
-    .dropdown-languages .btn .dropdown-caret:hover {
-        color: $link-color-dark;
-    }
-
-    .navbar {
-        border-bottom: 1px solid $white;
-    }
+.navbar-actions .btn {
+    padding: 0.375rem;
+    line-height: 1;
 }
 
-.dropdown-languages .dropdown-menu {
-    min-width: 80px;
-    border: 0;
-    margin-top: -5px;
+// color-mode.js sets data-bs-theme as soon as it runs, so a root without it
+// means JS is unavailable: controls that only work through JS are hidden,
+// and their JS-free fallbacks are shown only in that case.
+:root:not([data-bs-theme]) .requires-js {
+    display: none !important;
 }
 
-.dropdown-languages .dropdown-menu .dropdown-item {
-    font-weight: 500;
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-top: 0;
-}
-
-.current-language-display {
-    display: inline-block;
-    width: 20px;
+:root[data-bs-theme] .no-js-only {
+    display: none !important;
 }
 
 .nav-item.dropdown {
@@ -78,58 +78,8 @@
     font-weight: 500;
 }
 
-.about-lead {
-    font-weight: 500;
-    margin-bottom: 3%;
-}
-
-.navbar {
-    z-index: 1000;
-    background-color: rgba(255, 255, 255, 0.95);
-    border-bottom: 1px solid $black;
-}
-
-@include media-breakpoint-up(lg) {
-    .diamond-docs-sidebar-container {
-        border-right: 1px dashed $black;
-    }
-
-    .docs-sidebar {
-        order: 0;
-    }
-    @include color-mode(dark) {
-        .diamond-docs-sidebar-container {
-            border-right: 1px dashed $white;
-        }
-    }
-}
-
-.footer {
-    border-top: 1px solid $black;
-}
-
-@include color-mode(dark) {
-    .footer {
-        border-top: 1px solid $white;
-    }
-}
-
 u {
     text-underline-offset: 6px;
-}
-
-.logo-apptainer {
-    display: block;
-    aspect-ratio: 117.40221 / 113.8;
-    background-image: url(images/apptainer/apptainer-logo.svg);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-}
-@include color-mode(dark) {
-    .logo-apptainer {
-        background-image: url(images/apptainer/apptainer-logo-dark.svg);
-    }
 }
 
 .logo-guix {
@@ -146,182 +96,73 @@ u {
     }
 }
 
-// // // Gitlab tutorial // // //
+// // // Logo shortcode // // //
 
-.use-gitlab {
-    content: url(images/ask-help/use_gitlab_dark_withborder.png);
-    width: 100%;
-}
+.content-logo {
+    margin: 2rem 0;
+    text-align: center;
 
-.create-issue {
-    content: url(images/ask-help/create_issue_dark_withborder.png);
-    width: 100%;
-}
+    img {
+        max-width: min(100%, 26rem);
+        height: auto;
+    }
 
-.issue-tab {
-    content: url(images/ask-help/issue_tab_dark_withborder.png);
-    width: 100%;
+    .logo-dark {
+        display: none;
+    }
 }
 
 @include color-mode(dark) {
-    .use-gitlab {
-        content: url(images/ask-help/use_gitlab_light_withborder.png);
-    }
-    .create-issue {
-        content: url(images/ask-help/create_issue_light_withborder.png);
-    }
-    .issue-tab {
-        content: url(images/ask-help/issue_tab_light_withborder.png);
-    }
-}
+    .content-logo {
+        .logo-light {
+            display: none;
+        }
 
-// // // Wordcloud and France cluster map pictures // // //
-
-.containerised-codes {
-    width: 100%;
-}
-
-.containerised-codes.fr {
-    content: url(images/containerised-codes/containerised-codes-light-fr-cropped-nobg.png);
-}
-.containerised-codes.en {
-    content: url(images/containerised-codes/containerised-codes-light-en-cropped-nobg.png);
-}
-
-.cluster-map.fr {
-    content: url(images/cluster-map/cluster-map-light-fr.png);
-}
-.cluster-map.en {
-    content: url(images/cluster-map/cluster-map-light-en.png);
-}
-
-@include color-mode(dark) {
-    .containerised-codes.fr {
-        content: url(images/containerised-codes/containerised-codes-dark-fr-cropped.png);
-    }
-    .containerised-codes.en {
-        content: url(images/containerised-codes/containerised-codes-dark-en-cropped.png);
-    }
-    .cluster-map.fr {
-        content: url(images/cluster-map/cluster-map-dark-fr.png);
-    }
-    .cluster-map.en {
-        content: url(images/cluster-map/cluster-map-dark-en.png);
+        .logo-dark {
+            display: inline;
+        }
     }
 }
 
-@include media-breakpoint-up(xl) {
-    .left-about-containers {
-        width: 45%;
-        display: flex;
-    }
+.content-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 3rem;
+    margin: 2rem 0;
 
-    .cluster-map {
-        align-items: center;
-        justify-content: center;
-        object-fit: contain;
-    }
-
-    .right-about-containers {
-        width: 55%;
-        display: flex;
-        align-items: center;
+    .content-logo {
+        margin: 0;
     }
 }
 
-@include media-breakpoint-only(lg) {
-    .left-about-containers {
-        width: 100%;
-        padding: 15px 0px;
-    }
-
-    .cluster-map {
-        display: block;
-        width: 65%;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .right-about-containers {
-        width: 100%;
-    }
-}
-
-@include media-breakpoint-down(lg) {
-    .left-about-containers {
-        width: 100%;
-        padding: 15px 0px;
-    }
-
-    .cluster-map {
-        display: block;
-        width: 65%;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .right-about-containers {
-        width: 100%;
-    }
-}
-
-@include media-breakpoint-down(md) {
-    .cluster-map {
-        width: 90%;
-    }
-}
-
-// // // Apptainer in parallel tuto picture // // //
-
-.hybrid-ompi {
-    content: url(images/hybrid-ompi-light.png);
-    width: 100%;
-}
-
-@include color-mode(dark) {
-    .hybrid-ompi {
-        content: url(images/hybrid-ompi-dark.png);
-    }
-}
-
-// // // Windows overhead plot in installation tuto picture // // //
-.windows-overhead {
-    content: url(images/overhead-WSL2-light.png);
-    width: 100%;
-}
-
-.bench-lammps-dahu {
-    content: url(images/bench_lammps_dahu_light.png);
-    width: 100%;
-}
-
-@include color-mode(dark) {
-    .windows-overhead {
-        content: url(images/overhead-WSL2-dark.png);
-    }
-    .bench-lammps-dahu {
-        content: url(images/bench_lammps_dahu_dark.png);
-    }
-}
-
-.logo-france2030-desktop,
-.logo-france2030-mobile {
+.logo-france2030-desktop {
     content: url("images/france-2030/france-2030-couleurs-smaller.png");
 }
 
 @include color-mode(dark) {
-    .logo-france2030-desktop,
-    .logo-france2030-mobile {
+    .logo-france2030-desktop {
         content: url("images/france-2030/france-2030-blanc-smaller.png");
     }
 }
 
-@include media-breakpoint-only(xl) {
-    .logo-france2030-desktop {
-        height: 75px;
-        margin-right: 10px;
+// Without JS (no data-bs-theme set) the light variant is the one shown
+.theme-dark-only {
+    display: none;
+}
+
+@include color-mode(dark) {
+    .theme-light-only {
+        display: none;
     }
 
+    .theme-dark-only {
+        display: inline;
+    }
+}
+
+@include media-breakpoint-only(xl) {
     .nav-item {
         margin: 0;
     }
@@ -332,11 +173,6 @@ u {
 }
 
 @include media-breakpoint-only(lg) {
-    .logo-france2030-desktop {
-        height: 75px;
-        margin-right: 10px;
-    }
-
     .nav-item {
         margin: 0;
     }
@@ -344,44 +180,6 @@ u {
     .nav-logo {
         height: 50px;
     }
-}
-
-@include media-breakpoint-up(xxl) {
-    .logo-france2030-desktop {
-        height: 90px;
-        margin-right: 30px;
-    }
-}
-
-.logo-france2030-mobile {
-    height: 90px;
-}
-
-@include media-breakpoint-down(lg) {
-    .logo-france2030-desktop {
-        display: none;
-    }
-}
-
-@include media-breakpoint-up(lg) {
-    .logo-france2030-mobile {
-        display: none;
-    }
-}
-
-.footer {
-    margin-top: auto;
-}
-
-.diamond-docs-sidebar-container {
-    width: 360px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.docs-sidebar {
-    width: 336px;
 }
 
 @include media-breakpoint-down(md) {
@@ -413,38 +211,18 @@ u {
         font-size: 85%; //$font-size-base;
     }
 
-    .diamond.in-navbar {
-        height: 40px;
-    }
-
-    .logo-france2030-desktop {
-        height: 55px;
-    }
-
     .icon-tabler-search,
-    .icon-tabler-brightness,
+    .icon-tabler-sun,
+    .icon-tabler-moon,
     .icon-tabler-chevron-down {
         width: 16px;
     }
 
-    .dropdown-languages {
-        width: 70px;
+    .navbar-actions {
+        gap: 0.5rem;
+        margin-left: 0.75rem;
     }
 
-    .current-language-display {
-        font-size: 85%;
-    }
-
-    .dropdown-item {
-        font-size: 85%;
-    }
-
-    .nav-item.dropdown {
-        margin-right: 45px;
-    }
-    .section-dropdown .dropdown-toggle span {
-        margin-right: -50px;
-    }
 }
 // // // <<< Oct. 30 2024 update <<< // // //
 
@@ -482,60 +260,24 @@ u {
     padding-right: 10px;
 }
 
-.collapsible-sidebar {
-    padding-right: 10px;
-}
-
-@include media-breakpoint-down(sm) {
-    .navbar .offcanvas.offcanvas-start,
-    .navbar .offcanvas.offcanvas-end {
-        width: 95vw;
-    }
-}
-
-@include media-breakpoint-down(lg) {
-    .switch-language-desktop,
-    .switch-color-mode-desktop {
-        display: none;
-    }
-}
-
-@include media-breakpoint-up(lg) {
-    .switch-language-mobile,
-    .switch-color-mode-mobile {
-        display: none;
-    }
-}
-
-@include media-breakpoint-down(lg) {
-    .navbar .offcanvas .navbar-nav {
-        align-self: stretch;
-        width: 100%;
-        align-items: center;
-    }
-}
-
 .switch-language-mobile {
-    text-align: right;
-    width: 0.7rem;
-    margin-right: 1.35rem;
-    margin-left: 0.7rem;
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
 }
 
-.switch-color-mode-mobile {
-    margin-left: auto;
-    display: block;
+// On narrow phones the bar cannot hold the brand, search, both drawer
+// toggles and the languages on one row; the languages give way, since the
+// main menu drawer repeats them. Without :has() the bar wraps instead.
+@media (max-width: 359.98px) {
+    .switch-language-mobile {
+        display: none;
+    }
 }
 
-.search-mobile {
-    margin-right: 3%;
-    margin-left: auto;
-    display: block;
-}
-
-.close-button-mobile {
-    margin-left: 3%;
-    display: block;
+@media (max-width: 419.98px) {
+    .site-header:has(#offcanvasNavSection) .switch-language-mobile {
+        display: none;
+    }
 }
 
 th,
@@ -548,10 +290,6 @@ tr {
     tr {
         border-bottom: solid $body-color-dark 1px;
     }
-}
-
-.sidebar-icon {
-    margin-right: 6px;
 }
 
 // // // modify _global.scss // // //
@@ -602,128 +340,12 @@ tr {
 
 // // END mprove toc behaviour (while scrolling) END // //
 
-// // Keep anchor-linked headings clear of the sticky navbar // //
-
-html {
-    scroll-padding-top: 7rem;
-}
-
-@include media-breakpoint-up(lg) {
-    html {
-        scroll-padding-top: 8rem;
-    }
-}
-
-// // END keep anchor-linked headings clear of the sticky navbar END // //
-
 // // // END modify _global.scss END // // //
 
-.btn-toggle {
-    display: inline-flex;
-    align-items: center;
-    position: relative;
-    padding: 0.25rem 0.5rem 0.25rem 1.25rem;
-    font-weight: $headings-font-weight;
-    font-size: $font-size-base;
-    text-transform: uppercase;
-    color: $body-color;
-    background-color: transparent;
-    border: 0;
-    text-align: left;
-    text-indent: 0;
-}
-
-.btn-toggle::before {
-    position: absolute;
-    left: 0;
-}
-
-.btn-toggle.no-caret::before {
-    content: none;
-}
-
-.btn-toggle.no-caret {
-    padding-left: 1.25rem;
-}
-
-.btn-doc-sidebar {
-    margin-top: 20px;
-    overflow-y: hidden;
-    justify-self: left;
-    width: fit-content;
-}
-
-// // // Worflows >>> simple-adsorption-workflow images >>> // // //
-
-.saw-diagram-description {
-    content: url(images/workflows/saw/saw-diagram-light.png);
-    width: 100%;
-}
-
-@include color-mode(dark) {
-    .saw-diagram-description {
-        content: url(images/workflows/saw/saw-diagram-dark.png);
-    }
-}
-
-.saw-input-gui-1 {
-    content: url(images/workflows/saw/saw-input-gui-1-light.png);
-}
-
-.saw-input-gui-2 {
-    content: url(images/workflows/saw/saw-input-gui-2-light.png);
-}
-
-.saw-input-gui-3 {
-    content: url(images/workflows/saw/saw-input-gui-3-light.png);
-}
-
-.saw-output-gui-1 {
-    content: url(images/workflows/saw/saw-output-gui-1-light.png);
-}
-
-.saw-output-gui-2 {
-    content: url(images/workflows/saw/saw-output-gui-2-light.png);
-}
-
-.saw-output-gui-3 {
-    content: url(images/workflows/saw/saw-output-gui-3-light.png);
-}
-
-// // // <<< simple-adsorption-workflow images <<< // // //
-
-// // // >>> aiida-lammps diffusion images >>> // // //
-
-.diffusion-kr-in-cubtc {
-    content: url(/images/movie_diffusion_krypton_DOTSOV_480p.gif);
-}
-
-.diffusion-kr-ovito {
-    content: url(/images/0000[Ag][sra]3[ASR]1_steps_30.gif);
-}
-
-// // // <<< aiida-lammps diffusion images <<< // // //
-
 hr {
-    border: solid 1px black;
-}
-@include color-mode(dark) {
-    hr {
-        border: solid 1px white;
-    }
-}
-
-// // // >>> <select> in codes home page >>> // // //
-
-.hidden {
-    display: none;
-}
-
-// // // <<< <select> in codes home page <<< // // //
-
-.close-sidebar-mobile {
-    display: block;
-    margin-left: auto;
+    border: 0;
+    border-top: 1px solid var(--bs-border-color);
+    opacity: 1;
 }
 
 @include media-breakpoint-down(sm) {
@@ -741,92 +363,19 @@ hr {
     }
 }
 
+// Inner pages share the column of the home page, so every page lines up
+// with the header and footer content whatever its template
 .col-default-page {
-    width: 95%;
+    max-width: $home-container-width;
     margin-left: auto;
     margin-right: auto;
-}
-
-@include media-breakpoint-down(sm) {
-    .col-default-page {
-        width: 98%;
-    }
 }
 
 .contact-mailto {
     overflow-wrap: anywhere;
 }
 
-.container-rtl {
-    text-align: right;
-}
-
-.container-rtl select {
-    direction: rtl;
-    background-position: left 0.75rem center;
-    text-align: right;
-    padding-right: 0.75rem;
-}
-
-.container-rtl select option {
-    direction: rtl;
-    text-align: right;
-}
-
-label {
-    white-space: nowrap;
-}
-
-.col-6.col-diamond {
-    width: 50% !important;
-}
-
-@include media-breakpoint-down(sm) {
-    .col-6.col-diamond {
-        width: 100% !important;
-    }
-    .container-pulls-large {
-        display: none;
-    }
-}
-
-@include media-breakpoint-up(sm) {
-    .container-pulls-small {
-        display: none;
-    }
-}
-
-@include media-breakpoint-only(lg) {
-    .codes-content {
-        width: 90%;
-    }
-}
 ////////////////////////////////
-
-.card-news-homepage {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), var(--bg-image);
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    min-height: 300px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid black;
-    border-radius: 45px;
-    margin-bottom: 30px;
-    position: relative;
-    padding-inline: 10%;
-}
-
-@include color-mode(dark) {
-    .card-news-homepage {
-        background-image: linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.6)), var(--bg-image);
-        border-color: white;
-    }
-}
 
 .stretched-link::after {
     position: absolute;
@@ -839,10 +388,6 @@ label {
     border-radius: inherit;
 }
 
-.br-inherit {
-    border-radius: inherit;
-}
-
 .single,
 .list {
     display: flex;
@@ -851,26 +396,23 @@ label {
     flex-direction: column;
 }
 
-.scroll-fade {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-        opacity 0.6s ease-out,
-        transform 0.6s ease-out;
-}
+// Blocks fade in as they scroll into view. They only start hidden once
+// scroll-fade.js, which reveals them, is running (it sets .scroll-fade-ready),
+// so they stay visible if that script fails to load, and they stay put for
+// visitors who ask for reduced motion.
+@media (prefers-reduced-motion: no-preference) {
+    .scroll-fade-ready .has-scroll-fade .scroll-fade {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+            opacity 0.6s ease-out,
+            transform 0.6s ease-out;
+    }
 
-.scroll-fade.in-view {
-    opacity: 1;
-    transform: none;
-}
-
-body:not(.has-scroll-fade) .scroll-fade {
-    opacity: 1;
-    transform: none;
-}
-
-.diamond-content {
-    padding-bottom: 40px;
+    .scroll-fade-ready .has-scroll-fade .scroll-fade.in-view {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 // // // class="tree" used for tree like content // // //
@@ -881,46 +423,6 @@ body:not(.has-scroll-fade) .scroll-fade {
     font-family: inherit;
     font-weight: inherit;
     font-size: inherit;
-  }
-
-.n2p2_benchmark_total_time_normal_installation_VS_apptainer_B {
-    content: url(/images/workflows/n2p2/n2p2_benchmark_total_time_normal_installation_VS_apptainer_B-light.png);
-    min-height: 300px;
-}
-@include color-mode(dark) {
-    .n2p2_benchmark_total_time_normal_installation_VS_apptainer_B {
-        content: url(/images/workflows/n2p2/n2p2_benchmark_total_time_normal_installation_VS_apptainer_B-dark.png);
-    }
-}
-
-.n2p2_throughput_vs_structures {
-    content: url(/images/workflows/n2p2/n2p2_throughput_vs_structures-light.png);
-    min-height: 300px;
-}
-@include color-mode(dark) {
-    .n2p2_throughput_vs_structures {
-        content: url(/images/workflows/n2p2/n2p2_throughput_vs_structures-dark.png);
-    }
-}
-
-.officials-banner {
-    content: url(/images/officials/officials-banner-light.png);
-}
-
-@include color-mode(dark) {
-    .officials-banner {
-        content: url(/images/officials/officials-banner-dark.png);
-    }
-}
-
-.section-icon.faq {
-    content: url(/images/sections-icons/light/faq.png);
-}
-
-@include color-mode(dark) {
-    .section-icon.faq {
-        content: url(/images/sections-icons/dark/faq.png);
-    }
 }
 
 @include media-breakpoint-down(xl) {
@@ -929,18 +431,18 @@ body:not(.has-scroll-fade) .scroll-fade {
     }
 }
 
-html[data-bs-theme="dark"] #buttonColorMode .theme-icon-dark {
+html[data-bs-theme="dark"] .color-mode-toggle .theme-icon-dark {
     display: none;
 }
 
-html[data-bs-theme="dark"] #buttonColorMode .theme-icon-light {
+html[data-bs-theme="dark"] .color-mode-toggle .theme-icon-light {
     display: block;
 }
 
-html[data-bs-theme="light"] #buttonColorMode .theme-icon-dark {
+html[data-bs-theme="light"] .color-mode-toggle .theme-icon-dark {
     display: block;
 }
 
-html[data-bs-theme="light"] #buttonColorMode .theme-icon-light {
+html[data-bs-theme="light"] .color-mode-toggle .theme-icon-light {
     display: none;
 }

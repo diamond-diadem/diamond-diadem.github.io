@@ -1,68 +1,131 @@
 main:
-  - name: À propos
-    url: about/
+  # Services : un menu déroulant sur deux colonnes ; chaque entrée montre son
+  # icône et sa description, et les nouvelles remplissent la grille par ligne.
+  - name: Services
+    identifier: services-fr
     weight: 10
-    identifier: about-fr
-  - name: DIAMOND
-    url: about/diamond/
-    weight: 11
-    parent: about-fr
-  - name: DIADEM
-    url: about/diadem/
-    weight: 12
-    parent: about-fr
-  - name: Conteneurs
-    url: about/containers/
-    weight: 13
-    parent: about-fr
-  - name: Apptainer
-    url: about/apptainer/
-    weight: 14
-    parent: about-fr
-  - name: Guix
-    url: about/guix/
-    weight: 15
-    parent: about-fr
-  - name: Ontologie
-    url: about/onto-viewer/
-    weight: 16
-    parent: about-fr
-  - name: Équipe
-    url: team/
-    weight: 17
-    parent: about-fr
-    identifier: team-fr
   - name: Codes
-    url: codes/home/
-    weight: 20
-    identifier: codes-fr
-  - name: Conteneurs
-    url: codes/home/
-    weight: 21
-    parent: codes-fr
-    identifier: codes-containers-fr
-  - name: Documentation
-    url: documentation/home/
-    weight: 22
-    parent: codes-fr
-    identifier: documentation-fr
-  - name: Notebooks ML
-    url: notebooks/home/
-    weight: 25
-    identifier: notebooks-fr
+    pageRef: /codes
+    parent: services-fr
+    weight: 11
+    params:
+      icon: tabler-icons/outline/box
+      description: Les codes que vous utilisez, en conteneurs prêts à l'emploi.
   - name: Workflows
-    url: workflows/home/
-    weight: 30
+    pageRef: /workflows
+    parent: services-fr
+    weight: 12
+    params:
+      icon: tabler-icons/outline/route
+      description: Des chaînes de simulation automatisées et traçables.
   - name: Données
-    url: data/
-    weight: 40
+    pageRef: /data
+    parent: services-fr
+    weight: 14
+    params:
+      icon: tabler-icons/outline/database
+      description: Stocker, relier et partager vos données matériaux.
+  - name: Notebooks ML
+    pageRef: /notebooks
+    parent: services-fr
+    weight: 13
+    params:
+      icon: tabler-icons/outline/notebook
+      description: L'apprentissage automatique appliqué aux données matériaux.
+  - name: Documentation
+    url: documentation/
+    weight: 50
   - name: Contact
     url: contact/
     weight: 60
-  - name: Actualités
-    url: news/
+  - name: À propos
+    url: about/diamond/
     weight: 70
-    identifier: news-fr
+    identifier: about-fr
+
+# Footer columns: each top-level entry is a column heading, its children the links.
+# An entry with params.requires is only listed when that feature is enabled;
+# one with params.action: cookie-preferences is a button reopening the consent dialog.
+footer:
+  - name: À propos
+    identifier: footer-about-fr
+    weight: 10
+  - name: DIAMOND
+    pageRef: /about/diamond
+    weight: 11
+    parent: footer-about-fr
+  - name: PEPR DIADEM
+    pageRef: /about/diadem
+    weight: 12
+    parent: footer-about-fr
+  - name: Ontologie
+    pageRef: /about/onto-viewer
+    weight: 13
+    parent: footer-about-fr
+  - name: Services
+    identifier: footer-services-fr
+    weight: 20
+  - name: Codes
+    pageRef: /codes
+    weight: 21
+    parent: footer-services-fr
+  - name: Workflows
+    pageRef: /workflows
+    weight: 22
+    parent: footer-services-fr
+  - name: Données
+    pageRef: /data
+    weight: 24
+    parent: footer-services-fr
+  - name: Notebooks ML
+    pageRef: /notebooks
+    weight: 23
+    parent: footer-services-fr
+  - name: Documentation
+    pageRef: /documentation
+    weight: 25
+    parent: footer-services-fr
+  - name: Contact
+    identifier: footer-contact-fr
+    weight: 30
+  - name: Nous contacter
+    pageRef: /contact
+    weight: 31
+    parent: footer-contact-fr
+  - name: FAQ
+    pageRef: /faqs
+    weight: 32
+    parent: footer-contact-fr
+  - name: Équipe
+    pageRef: /team
+    weight: 33
+    parent: footer-contact-fr
+    params:
+      requires: team
+  - name: Actualités
+    pageRef: /news
+    weight: 34
+    parent: footer-contact-fr
+    params:
+      requires: news
+  - name: Informations légales
+    identifier: footer-legal-fr
+    weight: 40
+  - name: Mentions légales et CGU
+    pageRef: /terms
+    weight: 41
+    parent: footer-legal-fr
+  - name: Confidentialité
+    pageRef: /privacy
+    weight: 42
+    parent: footer-legal-fr
+  - name: Gestion des cookies
+    weight: 43
+    parent: footer-legal-fr
+    params:
+      action: cookie-preferences
+      requires: cookies
+
 # codes:
 #     - name: Codes
 #       weight: 10

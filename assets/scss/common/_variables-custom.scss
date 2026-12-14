@@ -3,9 +3,84 @@
 $lead-font-weight: 400;
 $lead-font-size: 175%;
 
-$primary: #4465ac;
-$body-bg-dark: #2c2c2c;
-$link-color-dark: #b3c7ff;
+// Light mode follows the vhbelvadi.com palette: black ink on warm paper,
+// Klein blue links, a warm grey for secondary surfaces and borders, and muted
+// text as black at 45% over the paper. Raised surfaces (cards, inputs, menus)
+// are white and rely on the warm border to stand out.
+// The dark background stays #2c2c2c because the dark variants of the site
+// images are drawn on that exact color. Its text is a warm grey, softer than
+// white to limit halation, and links turn sage green.
+$body-bg: #fffefc;
+$body-color: #000;
+$headings-color: #000;
+// 5.5:1 on the page, 5.1:1 on the footer tint, 4.7:1 in the language
+// toggle, 4.6:1 on $body-secondary-bg: the darkest of those backgrounds
+// sets the limit
+$body-secondary-color: #696967;
+$primary: #002fa7; // links derive from it
+$surface-raised: #fff;
+$body-secondary-bg: #ebeae5;
+$body-tertiary-bg: $surface-raised;
+$border-color: #d7d4cf;
 
-$body-color-dark: hsl(224, 6%, 85%);
+$body-bg-dark: #2c2c2c;
+$body-color-dark: #d0ccc7; // 8.7:1
+$headings-color-dark: #e6e2de; // 10.8:1
+$body-secondary-color-dark: #c0bcb7; // 7.4:1
+$link-color-dark: #a3cbb5; // 7.8:1
+$surface-raised-dark: #333230;
+$border-color-dark: #4a4945;
+$body-tertiary-bg-dark: $surface-raised-dark;
 $navbar-dark-color: $body-color-dark;
+
+// Raised components follow the color mode through the tertiary background
+$card-bg: var(--bs-tertiary-bg);
+$input-bg: var(--bs-tertiary-bg);
+$dropdown-bg: var(--bs-tertiary-bg);
+$card-border-color: var(--bs-border-color);
+
+// Veils laid over the photos behind news cards so text keeps at least
+// 6.5:1 even over the brightest or darkest pixel of the photo
+$news-veil-light: rgba($body-bg, 0.9);
+$news-veil-dark: rgba($body-bg-dark, 0.88);
+
+// Reading width of article text, taken from statamic.dev's documentation
+// (a 53rem box less 2.2rem of padding on each side): about 90 characters per
+// line in our font (see Design_decisions.md)
+$content-measure: 48.6rem;
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 1000px,
+    // default 992px
+    xl: 1220px,
+    // default 1200px
+    xxl: 1400px
+);
+
+@include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
+@include _assert-starts-at-zero($grid-breakpoints, "$grid-breakpoints");
+
+// Typography: Source Serif 4 for reading text, its companion Source Sans 3
+// for headings, navigation and interface elements
+$font-family-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-family-ui:
+    "Source Sans 3",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
+$font-family-base: $font-family-body;
+$headings-font-family: $font-family-ui;
+$headings-font-weight: 600;
+
+// Text sits a touch above the regular weight so it keeps a dense, even color.
+// Light text on a dark background looks bolder, so dark mode drops back to 400.
+$font-weight-base: 450;
+$font-weight-base-dark: 400;
+$body-line-height: 1.45;
+$body-text-scale: 1.125;

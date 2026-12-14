@@ -6,16 +6,22 @@ ask_help: Ask for help
 browse: Browse
 chapter_next: Next
 chapter_previous: Prev
+skip_to_content: Skip to content
 cookies_consent: Consent to cookies
 edit_page: Edit this page on
 get_started: Example Guide
+written_by: By
+and: and
 last_updated: Last updated on
+updated_on: Updated
+read_in: Also available in
 location: in
 minute: minutes
 on_this_page: On this page
 reading_time: Estimated reading time
 search_cancel: Cancel
 search_close: to close
+search_modal_close: Close the search
 search_loading: Loading search index…
 search_navigate: to navigate
 search_no_recent: No recent searches
@@ -29,31 +35,66 @@ video_unsupported: Your browser doesn't support embedded videos, but don't worry
   video player!
 faq: Frequently asked questions
 
-### Home page ###
-home_codes_body: <a href="/en/codes/home/">Scientific computing and data visualisation</a>.
-home_codes_title: Get our container images for popular codes
-home_documentation_body: <a href="/en/documentation/install/install-apptainer/">Install
-  Apptainer</a>, and <a href="/en/documentation/use/apptainer-image/">learn to
-  use our container images</a>.
-home_documentation_title: Browse the documentation
-home_notebooks_body: <a href="/en/notebooks/home/">Apply ML methods to materials
-  data</a>.
-home_notebooks_title: Run our ML notebooks
-home_featured_news_title: Featured News
-home_learn_more_body: About <a href="/en/about/diamond/">DIAMOND</a>, <a href="/en/about/diadem/">the
-  PEPR DIADEM</a>, <a href="/en/about/containers/">containers</a> and <a href="/en/about/apptainer/">Apptainer</a>.
-home_learn_more_title: Learn more
-home_workflows_body: <a href="/en/workflows/home/">Available workflows</a>.<br/><a
-  href="/en/data/">Contact the database team</a>.
-home_workflows_title: Workflows & databases
+### Sections ###
+section_description: Description
+code_pages: Code pages
+
+### Codes catalog ###
+# Physical scales, smallest first, with the typical length each one models
+code_scales: Physical scales
+code_scale_electronic: Electronic
+code_scale_electronic_size: "≈ 0.1–1 nm"
+code_scale_atomic: Atomic
+code_scale_atomic_size: "≈ 1–100 nm"
+code_scale_mesoscopic: Mesoscopic
+code_scale_mesoscopic_size: "≈ 0.1–10 µm"
+code_scale_microstructure: Microstructure
+code_scale_microstructure_size: "≈ 10 µm–1 mm"
+code_scale_macroscopic: Macroscopic
+code_scale_macroscopic_size: "≥ 1 mm"
+# Tag filter of the catalogs
+catalog_filter_legend: Show
+catalog_filter_empty: Nothing to show with every tag turned off.
+catalog_filter_reset: Show all
+# Search field of the codes catalog
+catalog_search_codes: Search the codes
+catalog_search_placeholder: Search by name or topic
+catalog_search_empty: Nothing matches this search with the tags turned on.
+codes_count:
+  one: "{{ .Count }} code"
+  other: "{{ .Count }} codes"
+code_request_title: "Not on the list?"
+code_request_text: "Tell us which code you need and we will look into adding it."
+code_request_action: "Suggest a code"
+tutorials_count:
+  one: "{{ .Count }} tutorial"
+  other: "{{ .Count }} tutorials"
+
+### FAQ page ###
+faq_questions: Questions
+faq_question_link: "Link to this question: {{ .Title }}"
+
+### News page ###
+news_pages: News pages
+news_previous_page: Previous page
+news_next_page: Next page
+news_read_more: Read more
 
 ### Team page ###
+team_about: About
+team_affiliation: Affiliation
 team_all: All
 team_all_feminine: All
-team_next: Next
-team_no_results: No results.
+team_all_members: All team members
+team_clear_filters: Clear filters
+team_contact: Contact
+team_filters: Filter the team
+team_no_results: No one matches these filters.
+team_personnel_type: Role
 team_photo_of: Photo of
-team_previous: Previous
+team_results:
+  one: "{count} person"
+  other: "{count} people"
 team_role_coordinator: Coordinator
 team_role_wp1: WP1 - Codes and Workflows
 team_role_wp2: WP2 - Materials Database Infrastructure
@@ -61,5 +102,78 @@ team_role_wp3: WP3 - Machine Learning Interatomic Potentials
 team_personnel_type_project_coordinator: Project Coordinator
 team_personnel_type_scientific_lead: Scientific Lead
 team_personnel_type_scientist: Scientist
-team_send_email: Send an email
+team_search: Search
+team_search_placeholder: Name, work package, affiliation…
 team_website: Website
+team_work_package: Work package
+switch_language: Change language
+main_menu: Main menu
+main_menu_open: Open the main menu
+main_menu_close: Close the main menu
+search_website: Search the website
+toggle_theme: Toggle light and dark theme
+navigation: Navigation
+search_action: Search
+section_menu_open: Open the section menu
+section_menu_close: Close the section menu
+
+### Footer ###
+footer_description: DIAMOND is the digital platform of the PEPR DIADEM. It brings
+  together simulation codes, automated workflows and materials databases to speed up
+  the discovery of new materials.
+footer_supporters: With the support of
+opens_new_tab: (opens in a new tab)
+
+### Contact page ###
+contact_form_title: Send us a message
+contact_form_needs_js: The contact form needs JavaScript, which is turned off in
+  your browser. You can still write to any member of the project from the team
+  page.
+contact_form_name: Name
+contact_form_email: Email
+contact_form_message: Message
+contact_form_message_hint: Tell us what you need, and which code, container or
+  page it concerns.
+contact_form_consent: I consent to the processing of my personal data (name and
+  email) to handle my inquiry. This form uses Cloudflare Turnstile for spam
+  protection, which analyzes technical browser data and may use cookies to verify
+  you are human.
+contact_form_submit: Send message
+contact_form_sending: Sending…
+contact_success_title: Message received
+contact_success_text: Thank you for writing to us. Our team will get back to you
+  shortly.
+contact_success_again: Send another message
+contact_mailboxes_title: Write to us
+contact_mailbox_general: General questions about DIAMOND or its website
+contact_mailbox_technical: Technical questions about the container images or the
+  documentation
+official_website: Official website
+opens_in_new_tab: "opens in a new tab"
+contents: Contents
+breadcrumb: Breadcrumb
+heading_link: Link to this section
+
+# Cookie consent
+consent_title: Your privacy, your choice
+consent_text: We would like to use cookies to measure our audience (Google Analytics) and to play our video tutorials (YouTube).
+consent_details: More details
+consent_details_text: Videos are served from <em>youtube-nocookie.com</em>, YouTube's enhanced privacy mode, but YouTube may still set some cookies while one plays. If you decline, tutorial videos stay blocked; you can still allow them later, from any video. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a> to learn more.
+consent_accept_all: Accept all
+consent_decline_all: Decline all
+consent_customize: Customize
+consent_close: Close
+consent_preferences_title: Your cookie preferences
+consent_preferences_text: Choose which services may set cookies. You can change your mind at any time from “Cookie preferences”, at the bottom of every page.
+consent_analytics_label: Audience measurement
+consent_analytics_text: Google Analytics, to count visits and see which pages help.
+consent_youtube_label: Video tutorials
+consent_youtube_text: YouTube, to play the tutorials embedded in our pages.
+consent_save: Save my choices
+consent_video_title: Watch this video?
+consent_video_text: To play this video, YouTube needs to set cookies. It is served from <em>youtube-nocookie.com</em>, its enhanced privacy mode.
+consent_accept: Accept
+consent_decline: Decline
+consent_preferences_button: Change my cookie preferences
+consent_privacy_link: Read our privacy policy
+contact_form_privacy: How we handle your message is explained in our <a href="%s">privacy policy</a>.

@@ -1,0 +1,37 @@
+// Page header: the title opening an inner page, with an optional lead.
+// It sits on the page itself, left aligned with the content that follows.
+
+// Muted text for inner pages keeps AA contrast in both modes, unlike the
+// theme secondary color
+:root {
+    --page-muted: #{mix($body-color, $body-bg, 72%)};
+}
+
+@include color-mode(dark, true) {
+    --page-muted: #{mix($body-color-dark, $body-bg-dark, 80%)};
+}
+
+.page-header {
+    margin-top: 2rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+// Qualified with its element to outweigh the theme heading margins
+h1.page-header__title {
+    margin: 0;
+    font-size: 2rem;
+    // About 27px on a 360px phone (18 characters a line, not one long word)
+    // up to 46px from about 1100px, as before
+    font-size: clamp(1.625rem, 1.1rem + 2.6vw, 2.875rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+}
+
+.page-header__lead {
+    max-width: 40rem;
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+    color: var(--page-muted);
+}

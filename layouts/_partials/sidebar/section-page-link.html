@@ -1,0 +1,13 @@
+{{- /*
+  Sidebar entry linking to a section's own page, shown only when that page
+  has a body to show (sections with no content of their own, e.g. those
+  declared with `build.render: never`, get no entry).
+
+  @param {page}   section     The section to link to.
+  @param {string} label       Link text.
+  @param {string} currentPath File path of the page being rendered, to flag the active entry.
+*/ -}}
+{{- if and .section.Permalink .section.Content }}
+  {{- $active := partial "sidebar/is-active" (dict "currentPath" .currentPath "candidate" .section "exact" true) }}
+  <li class="sidebar-nav__item"><a class="sidebar-nav__link sidebar-nav__link--nested" href="{{ .section.Permalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+{{- end }}

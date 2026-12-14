@@ -1,0 +1,22 @@
+{{- /*
+  The attributes that make Bootstrap's ScrollSpy light up, in the contents
+  rail, the heading being read. They go on the element holding the headings,
+  and only on pages showing the rail: when its #toc is missing, ScrollSpy
+  falls back to the whole body and catches every in-page link there, the
+  skip link included, scrolling without moving focus or updating the address.
+
+  Usage: <div{{ range $name, $value := partial "main/scroll-spy.html" . }} {{ printf "%s=%q" $name $value | safeHTMLAttr }}{{ end }}>
+
+  @param {page} . The page being rendered.
+  @returns {map} Attribute names to values; empty when there is nothing to spy on.
+*/ -}}
+{{- $attributes := dict -}}
+{{- if and site.Params.doks.scrollSpy (partial "main/has-contents-rail.html" .) -}}
+  {{- $attributes = dict
+    "data-bs-spy" "scroll"
+    "data-bs-target" "#toc"
+    "data-bs-root-margin" "0px 0px -60%"
+    "data-bs-smooth-scroll" "true"
+  -}}
+{{- end -}}
+{{- return $attributes -}}

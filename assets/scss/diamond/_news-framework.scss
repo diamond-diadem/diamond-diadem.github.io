@@ -1,33 +1,8 @@
-// // news cards on home page // //
-
-.news-card-homepage {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.83), rgba(255, 255, 255, 0.83)), var(--bg-img);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center center;
-    position: relative;
-    border: solid black 1px;
-    border-radius: 45px;
-    padding-bottom: 20px;
-    margin-top: 15px;
-    margin-left: 20px;
-    margin-right: 20px;
-}
-
-@include color-mode(dark) {
-    .news-card-homepage {
-        background-image: linear-gradient(rgba(44, 44, 44, 0.75), rgba(44, 44, 44, 0.75)), var(--bg-img);
-        border: solid white 1px;
-    }
-}
-
-// // END news cards END // //
-
 // // news pages // //
 
 .news-page {
     position: relative;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), var(--bg-img);
+    @include veiled-background-image($news-veil-light, var(--bg-img));
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
@@ -35,8 +10,13 @@
 }
 @include color-mode(dark) {
     .news-page {
-        background-image: linear-gradient(rgba(44, 44, 44, 0.8), rgba(44, 44, 44, 0.8)), var(--bg-img);
+        @include veiled-background-image($news-veil-dark, var(--bg-img));
     }
+}
+
+// Header and text sit on the article layout grid (see _article-layout.scss)
+.news-article__header {
+    margin-bottom: 1.5rem;
 }
 
 // // END news page END // //
@@ -52,6 +32,7 @@
 }
 
 .event-date-page {
+    font-size: 1.25rem;
     font-style: italic;
     font-weight: 500;
 }

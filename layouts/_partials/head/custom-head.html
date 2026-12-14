@@ -4,9 +4,7 @@
 <meta name="application-name" content="{{ . }}">
 <meta name="apple-mobile-web-app-title" content="{{ . }}">
 {{- end }}
-{{ if .Param "math" }}
-    {{ partialCached "math.html" . }}
-{{ end }}
+{{- /* MathJax is loaded from footer/script-footer-custom.html */}}
 {{ if and (eq .Type "contact") (site.Params.diamond.enableContactForm) }}
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 {{ end }}

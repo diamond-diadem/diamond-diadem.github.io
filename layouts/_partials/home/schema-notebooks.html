@@ -1,0 +1,24 @@
+{{- /*
+  Notebooks schema: a notebook cell and its plot, as a notebook opens. The
+  spectrum is a fixed drawing (assets/svgs/home/raman-spectrum.svg). Drawn
+  for the eye only: the section text says the same to screen readers.
+
+  @param {map} . The notebooks "schema" front matter: input and output
+                 prompts, code, and the measured and denoised legend labels.
+*/ -}}
+<div class="home-schema home-schema--notebooks" aria-hidden="true">
+  <div class="home-schema__cell">
+    <span class="home-schema__prompt">{{ .input }}</span>
+    <pre class="home-schema__code">{{ .code }}</pre>
+  </div>
+  <div class="home-schema__cell">
+    <span class="home-schema__prompt">{{ .output }}</span>
+    <div class="home-schema__plot">
+      {{ partial "home/icon.html" (dict "resource" (resources.Get "svgs/home/raman-spectrum.svg") "class" "home-schema__spectrum") }}
+      <p class="home-schema__legend">
+        <span class="home-schema__key home-schema__key--measured">{{ .measured }}</span>
+        <span class="home-schema__key home-schema__key--denoised">{{ .denoised }}</span>
+      </p>
+    </div>
+  </div>
+</div>

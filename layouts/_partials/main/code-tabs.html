@@ -1,0 +1,33 @@
+{{- /*
+  The pages of one code (its description, then Usage and any later page) as
+  a segmented control under the code's header, so the sidebar can list each
+  code once. They are links between pages, not ARIA tabs: each one loads a
+  page, which works without JS. The markup is Bootstrap's .nav-pills. A code
+  with a single page gets no control.
+
+  Each page's icon is its `tablerIcon` (Usage pages get theirs from the
+  cascade in codes/_index); the description has its own.
+
+  @param {page} code The code.
+  @param {page} page The page being rendered: the code or one of its pages.
+*/ -}}
+{{- $pages := slice .code -}}
+{{- range .code.Pages.ByWeight }}{{ $pages = $pages | append . }}{{ end -}}
+{{- if gt (len $pages) 1 }}
+<nav class="code-tabs" aria-label="{{ T "code_pages" }}">
+  <ul class="nav nav-pills code-tabs__list">
+    {{- range $pages }}
+    {{- $current := eq . $.page }}
+    {{- $isCode := eq . $.code }}
+    <li class="nav-item">
+      <a class="nav-link code-tabs__link{{ if $current }} active{{ end }}" href="{{ .RelPermalink }}"{{ if $current }} aria-current="page"{{ end }}>
+        {{- with cond $isCode "tabler-icons/outline/info-circle" .Params.tablerIcon }}
+          {{- partial "home/icon.html" (dict "name" . "class" "code-tabs__icon") }}
+        {{- end }}
+        <span class="code-tabs__label">{{ if $isCode }}{{ T "section_description" }}{{ else }}{{ .LinkTitle }}{{ end }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

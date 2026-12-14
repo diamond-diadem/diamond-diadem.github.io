@@ -5,10 +5,15 @@ language: fr
 browse: Browse
 chapter_next: Next
 chapter_previous: Prev
+skip_to_content: Aller au contenu
 cookies_consent: Consentement aux cookies
 edit_page: Edit this page on
 get_started: Example Guide
-last_updated: Last updated on
+written_by: Par
+and: et
+last_updated: Dernière mise à jour le
+updated_on: Mis à jour le
+read_in: Aussi disponible en
 location: à
 minute: minutes
 on_this_page: Sur cette page
@@ -17,6 +22,7 @@ reading_time: Temps de lecture estimé
 ### Search ###
 search_cancel: Annuler
 search_close: fermer
+search_modal_close: Fermer la recherche
 search_loading: Chargement de l'index de recherche…
 search_navigate: parcourir
 search_no_recent: Pas de recherches récentes
@@ -30,32 +36,66 @@ video_unsupported: Votre navigateur ne prend pas en charge les vidéos intégré
   vous pouvez <a href="{{ .RelPermalink }}">télécharger la vidéo</a> et la regarder avec votre lecteur vidéo préféré.
 faq: Foire aux questions
 
-### Home page ###
-home_codes_body: <a href="/codes/home/">Calcul scientifique et visualisation de
-  données</a>.
-home_codes_title: Récupérez nos images de conteneurs de codes populaires
-home_documentation_body: <a href="/documentation/install/install-apptainer/">Installez
-  Apptainer</a>, et <a href="/documentation/use/apptainer-image/">apprenez à utiliser
-  nos images de conteneurs</a>.
-home_documentation_title: Consultez la documentation
-home_notebooks_body: <a href="/notebooks/home/">Appliquez des méthodes de ML aux données
-  matériaux</a>.
-home_notebooks_title: Lancez nos notebooks ML
-home_featured_news_title: Actualités en vedette
-home_learn_more_body: Sur <a href="/about/diamond/">DIAMOND</a>, le <a href="/about/diadem/">PEPR
-  DIADEM</a>, les <a href="/about/containers/">conteneurs</a> et <a href="/about/apptainer/">Apptainer</a>.
-home_learn_more_title: Apprenez-en plus
-home_workflows_body: <a href="/workflows/home/">Workflows disponibles</a>.<br/><a href="/data/">Contactez
-  l'équipe bases de données</a>.
-home_workflows_title: Workflows & bases de données
+### Sections ###
+section_description: Description
+code_pages: Pages du code
+
+### Codes catalog ###
+# Physical scales, smallest first, with the typical length each one models
+code_scales: Échelles physiques
+code_scale_electronic: Électronique
+code_scale_electronic_size: "≈ 0,1–1 nm"
+code_scale_atomic: Atomique
+code_scale_atomic_size: "≈ 1–100 nm"
+code_scale_mesoscopic: Mésoscopique
+code_scale_mesoscopic_size: "≈ 0,1–10 µm"
+code_scale_microstructure: Microstructure
+code_scale_microstructure_size: "≈ 10 µm–1 mm"
+code_scale_macroscopic: Macroscopique
+code_scale_macroscopic_size: "≥ 1 mm"
+# Filtre par étiquette des catalogues
+catalog_filter_legend: Afficher
+catalog_filter_empty: Rien à afficher quand toutes les étiquettes sont désactivées.
+catalog_filter_reset: Tout afficher
+# Champ de recherche du catalogue des codes
+catalog_search_codes: Rechercher dans les codes
+catalog_search_placeholder: Chercher un nom ou un thème
+catalog_search_empty: Rien ne correspond à cette recherche avec les étiquettes activées.
+codes_count:
+  one: "{{ .Count }} code"
+  other: "{{ .Count }} codes"
+code_request_title: "Pas dans la liste ?"
+code_request_text: "Dites-nous de quel code vous avez besoin et nous étudierons son ajout."
+code_request_action: "Proposer un code"
+tutorials_count:
+  one: "{{ .Count }} tutoriel"
+  other: "{{ .Count }} tutoriels"
+
+### FAQ page ###
+faq_questions: Questions
+faq_question_link: "Lien vers cette question : {{ .Title }}"
+
+### News page ###
+news_pages: Pages des actualités
+news_previous_page: Page précédente
+news_next_page: Page suivante
+news_read_more: Lire la suite
 
 ### Team page ###
+team_about: À propos
+team_affiliation: Affiliation
 team_all: Tous
 team_all_feminine: Toutes
-team_next: Suivant
-team_no_results: Aucun résultat.
+team_all_members: Toute l’équipe
+team_clear_filters: Effacer les filtres
+team_contact: Contact
+team_filters: Filtrer l’équipe
+team_no_results: Personne ne correspond à ces filtres.
+team_personnel_type: Rôle
 team_photo_of: Photo de
-team_previous: Précédent
+team_results:
+  one: "{count} personne"
+  other: "{count} personnes"
 team_role_coordinator: Coordination
 team_role_wp1: WP1 - Codes et Workflows
 team_role_wp2: WP2 - Infrastructure de Bases de Données Matériaux
@@ -63,5 +103,78 @@ team_role_wp3: WP3 - Potentiels Interatomiques Machine Learning
 team_personnel_type_project_coordinator: Coordinateur de projet
 team_personnel_type_scientific_lead: Responsable scientifique
 team_personnel_type_scientist: Scientifique
-team_send_email: Envoyer un email
+team_search: Rechercher
+team_search_placeholder: Nom, groupe de travail, affiliation…
 team_website: Site web
+team_work_package: Groupe de travail
+switch_language: Changer de langue
+main_menu: Menu principal
+main_menu_open: Ouvrir le menu principal
+main_menu_close: Fermer le menu principal
+search_website: Rechercher sur le site
+toggle_theme: Basculer entre thème clair et sombre
+navigation: Navigation
+search_action: Rechercher
+section_menu_open: Ouvrir le menu de la section
+section_menu_close: Fermer le menu de la section
+
+### Footer ###
+footer_description: DIAMOND est la plateforme numérique du PEPR DIADEM. Elle réunit
+  codes de simulation, workflows automatisés et bases de données matériaux pour
+  accélérer la découverte de nouveaux matériaux.
+footer_supporters: Avec le soutien de
+opens_new_tab: (s’ouvre dans un nouvel onglet)
+
+### Contact page ###
+contact_form_title: Envoyez-nous un message
+contact_form_needs_js: Le formulaire de contact nécessite JavaScript, désactivé
+  dans votre navigateur. Vous pouvez toujours écrire à chaque membre du projet
+  depuis la page Équipe.
+contact_form_name: Nom
+contact_form_email: Email
+contact_form_message: Message
+contact_form_message_hint: Dites-nous ce dont vous avez besoin, et quel code,
+  conteneur ou page est concerné.
+contact_form_consent: Je consens au traitement de mes données personnelles (nom
+  et email) pour traiter ma demande. Ce formulaire utilise Cloudflare Turnstile
+  pour la protection contre le spam, qui analyse les données techniques du
+  navigateur et peut utiliser des cookies pour vérifier que vous êtes humain.
+contact_form_submit: Envoyer le message
+contact_form_sending: Envoi en cours…
+contact_success_title: Message reçu
+contact_success_text: Merci pour votre message. Notre équipe vous répondra
+  prochainement.
+contact_success_again: Envoyer un autre message
+contact_mailboxes_title: Écrivez-nous
+contact_mailbox_general: Questions générales sur DIAMOND ou son site web
+contact_mailbox_technical: Questions techniques sur les images de conteneurs ou la
+  documentation
+official_website: Site officiel
+opens_in_new_tab: "s'ouvre dans un nouvel onglet"
+contents: Sommaire
+breadcrumb: Fil d'Ariane
+heading_link: Lien vers cette section
+
+# Consentement aux cookies
+consent_title: Votre vie privée, votre choix
+consent_text: Nous souhaitons utiliser des cookies pour mesurer notre audience (Google Analytics) et lire nos tutoriels vidéo (YouTube).
+consent_details: Plus de détails
+consent_details_text: Les vidéos sont servies depuis <em>youtube-nocookie.com</em>, le mode de confidentialité renforcée de YouTube, mais YouTube peut encore déposer certains cookies pendant leur lecture. Si vous refusez, les tutoriels vidéo restent bloqués ; vous pourrez toutefois les autoriser plus tard, depuis n'importe quelle vidéo. Consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Google</a> pour en savoir plus.
+consent_accept_all: Tout accepter
+consent_decline_all: Tout refuser
+consent_customize: Personnaliser
+consent_close: Fermer
+consent_preferences_title: Vos préférences de cookies
+consent_preferences_text: Choisissez les services autorisés à déposer des cookies. Vous pourrez changer d'avis à tout moment depuis « Gestion des cookies », en bas de chaque page.
+consent_analytics_label: Mesure d'audience
+consent_analytics_text: Google Analytics, pour compter les visites et savoir quelles pages sont utiles.
+consent_youtube_label: Tutoriels vidéo
+consent_youtube_text: YouTube, pour lire les tutoriels intégrés à nos pages.
+consent_save: Enregistrer mes choix
+consent_video_title: Regarder cette vidéo ?
+consent_video_text: Pour lire cette vidéo, YouTube doit déposer des cookies. Elle est servie depuis <em>youtube-nocookie.com</em>, son mode de confidentialité renforcée.
+consent_accept: Accepter
+consent_decline: Refuser
+consent_preferences_button: Modifier mes choix de cookies
+consent_privacy_link: Lire notre politique de confidentialité
+contact_form_privacy: Le traitement de votre message est expliqué dans notre <a href="%s">politique de confidentialité</a>.

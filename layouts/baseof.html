@@ -1,0 +1,26 @@
+<!doctype html>
+{{- /* In auto mode color-mode.js sets data-bs-theme, so its absence tells CSS that JS is unavailable */}}
+{{- $colorMode := site.Params.doks.colorMode | default "auto" }}
+<html lang="{{ .Site.Language.Locale | default "en" }}"{{ if ne $colorMode "auto" }} data-bs-theme="{{ $colorMode }}"{{ end }}>
+  {{ partial "head/head" . }}
+  {{ partial "head/body-class" . }}
+  <body class="{{ delimit (.Scratch.Get "class") " " }} {{ if site.Params.diamond.enableScrollFade }}has-scroll-fade{{ end }}">
+    {{ partial "main/page-top.html" . }}
+    {{ partial "header/header" . }}
+    <div class="wrap {{ block "page-body-class" . }}page-body{{ end }} container-{{ site.Params.doks.containerBreakpoint | default "lg" }}" role="document">
+      {{/*  <div class="content default">  */}}
+      {{/*  {{ if and (eq site.Params.doks.containerBreakpoint "fluid") (or (not (in .Site.Params.mainSections .Type)) (.IsBranch)) }}<div class="container p-0">{{ end }}  */}}
+        {{ block "main" . }}{{ end }}
+      {{/*  {{ if and (eq site.Params.doks.containerBreakpoint "fluid") (or (not (in .Site.Params.mainSections .Type)) (.IsBranch)) }}</div>{{ end }}  */}}
+      {{/*  </div>  */}}
+    </div>
+    {{ block "sidebar-prefooter" . }}{{ end }}
+    {{ block "sidebar-footer" . }}{{ end }}
+    {{ partial "footer/footer" . }}
+    {{ partial "footer/script-footer" . }}
+    {{ if site.Params.doks.toTopButton -}}
+    {{ partial "footer/to-top" . }}
+    {{ end -}}
+    {{/*  {{ partial "footer/custom-to-top" . }}  */}}
+  </body>
+</html>

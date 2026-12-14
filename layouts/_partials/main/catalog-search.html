@@ -1,0 +1,17 @@
+{{- /*
+  Search field of a catalog (see main/scale-catalog.html): typing keeps the
+  cells whose name or one-line description match, best matches first
+  (catalog-filter.js, catalog-search-rank.js). Hidden without JS, where it
+  could not act.
+
+  @param {string} id    Id of the field, unique on the page.
+  @param {string} label What is searched, read by screen readers, such as "Search the codes".
+*/ -}}
+<div class="catalog-search requires-js" role="search" aria-label="{{ .label }}">
+  <label class="visually-hidden" for="{{ .id }}">{{ .label }}</label>
+  <svg class="catalog-search__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle cx="10" cy="10" r="7"></circle>
+    <line x1="21" y1="21" x2="15" y2="15"></line>
+  </svg>
+  <input class="catalog-search__input" id="{{ .id }}" type="search" placeholder="{{ i18n "catalog_search_placeholder" }}" autocomplete="off" spellcheck="false" data-catalog-search>
+</div>

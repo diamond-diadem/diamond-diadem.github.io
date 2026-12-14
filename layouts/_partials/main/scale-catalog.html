@@ -1,0 +1,128 @@
+{{- /*
+  A catalog of codes grouped by the physical scale they model (electronic to
+  macroscopic, as in the community word cloud of the Codes page), sorted by
+  name inside each group. Shared by the codes catalog and the tutorials
+  catalog (codes-catalog.html, documentation-catalog.html), which only differ
+  in the pages they list.
+
+  A ruler opens the catalog: it names the scales with their typical length
+  and links to each group, and each group repeats it in miniature to show
+  where it sits along it. A scale with nothing listed stays on the ruler as a
+  hollow stop. Each cell is labelled with its tag (see main/code-tags.html).
+  Items with no tagline, or an unknown scale or tag, are reported at build
+  time.
+
+  When the items carry two tags or more, a filter follows the ruler: one
+  toggle per tag, all on at first, that shows or hides its cells
+  (catalog-filter.js, which also hides the groups left empty and updates
+  their counts). A catalog can also ask for a search field, on the same
+  line before the switches, that keeps the cells matching what is typed, best
+  first. Both need JS, so without it neither is shown.
+
+  @param {slice}  items    One dict per cell: "page" (the page the cell
+                           links to, whose name and icon it shows), "tagline",
+                           "scale" (one of $scales) and "kind" (the id of its
+                           tag, such as scientific-computing).
+  @param {string} countKey i18n key counting the items of a group, such as "codes_count".
+  @param {string} [searchLabel] i18n key naming what the search field looks
+                           through, such as "catalog_search_codes"; without
+                           it the catalog has no search field.
+  @param {int}     [level]  Heading level of the group titles (default 3, under a page
+                           section heading); their cells go one level deeper. The codes
+                           page has no section heading above the catalog, so it passes 2.
+*/ -}}
+{{- $level := .level | default 3 -}}
+{{- $scales := slice "electronic" "atomic" "mesoscopic" "microstructure" "macroscopic" -}}
+{{- $tags := partialCached "main/code-tags.html" site site.Language.Lang -}}
+{{- $tagIds := slice -}}
+{{- range $tags }}{{ $tagIds = $tagIds | append .id }}{{ end -}}
+{{- $countKey := .countKey -}}
+{{- $searchLabel := .searchLabel -}}
+{{- $items := slice -}}
+{{- range .items -}}
+  {{- $path := .page.File.Path -}}
+  {{- if not (in $scales .scale) -}}
+    {{- warnf "%s: scale %q, expected one of %s" $path .scale (delimit $scales ", ") -}}
+  {{- end -}}
+  {{- if not (in $tagIds .kind) -}}
+    {{- warnf "%s: tag %q, expected one of %s (the folders of content/codes)" $path .kind (delimit $tagIds ", ") -}}
+  {{- end -}}
+  {{- if not .tagline -}}
+    {{- warnf "%s has no tagline" $path -}}
+  {{- end -}}
+  {{- $items = $items | append (merge . (dict "name" .page.LinkTitle)) -}}
+{{- end -}}
+
+{{- $countOne := i18n $countKey 1 -}}
+{{- $countOther := i18n $countKey 2 -}}
+<div class="codes-catalog content-wide" data-catalog data-count-one="{{ $countOne }}" data-count-other="{{ $countOther }}">
+  {{- /* Ruler and filter both act on the groups below: kept as one block, close to them */}}
+  <div class="catalog-head">
+  <nav class="scale-ruler" aria-label="{{ i18n "code_scales" }}">
+    <ol class="scale-ruler__stops" role="list">
+      {{- range $scales }}
+        {{- $label := printf `<span class="scale-ruler__name">%s</span> <span class="scale-ruler__size">%s</span>` (i18n (printf "code_scale_%s" .)) (i18n (printf "code_scale_%s_size" .)) }}
+      <li class="scale-ruler__stop">
+        {{- if where $items "scale" . }}
+        <a class="scale-ruler__link" href="#scale-{{ . }}">{{ $label | safeHTML }}</a>
+        {{- else }}
+        <span class="scale-ruler__link">{{ $label | safeHTML }}</span>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </nav>
+
+  {{- $usedTags := slice }}
+  {{- range $tag := $tags }}
+    {{- with where $items "kind" $tag.id }}{{ $usedTags = $usedTags | append (merge $tag (dict "count" (len .))) }}{{ end }}
+  {{- end }}
+  {{- $hasTagFilter := ge (len $usedTags) 2 }}
+  {{- if or $hasTagFilter $searchLabel }}
+  <div class="catalog-tools">
+    {{- with $searchLabel }}
+    {{ partial "main/catalog-search.html" (dict "id" (printf "catalog-search-%s" $countKey) "label" (i18n .)) }}
+    {{- end }}
+    {{- if $hasTagFilter }}
+    {{ partial "main/catalog-filter.html" (dict "tags" $usedTags) }}
+    {{- end }}
+    <p class="catalog-tools__empty requires-js" data-filter-empty hidden>
+      {{ i18n (cond (ne $searchLabel nil) "catalog_search_empty" "catalog_filter_empty") }}
+      <button class="catalog-tools__reset" type="button" data-filter-reset>{{ i18n "catalog_filter_reset" }}</button>
+    </p>
+    <p class="visually-hidden" data-filter-status aria-live="polite"></p>
+  </div>
+  {{- end }}
+  </div>
+
+  <div class="catalog-groups">
+
+  {{- range $index, $scale := $scales }}
+    {{- with where $items "scale" $scale }}
+  {{- /* One or two cells take half the width, so two short groups share a row */}}
+  <section class="catalog-group{{ if le (len .) 2 }} catalog-group--small{{ end }}" id="scale-{{ $scale }}" aria-labelledby="scale-{{ $scale }}-title">
+    <header class="catalog-group__head">
+      <h{{ $level }} class="catalog-group__title" id="scale-{{ $scale }}-title">{{ i18n (printf "code_scale_%s" $scale) }}</h{{ $level }}>
+      <span class="scale-steps" aria-hidden="true">
+        {{- range $step, $_ := $scales }}<span class="scale-steps__dot{{ if eq $step $index }} is-current{{ end }}"></span>{{ end -}}
+      </span>
+      <p class="catalog-group__meta">{{ i18n (printf "code_scale_%s_size" $scale) }} · <span data-count>{{ i18n $countKey (len .) }}</span></p>
+    </header>
+    <ul class="home-grid home-grid--table codes-grid" role="list">
+      {{- range sort . "name" }}
+        {{- $tag := index (where $tags "id" .kind) 0 | default dict }}
+        {{- partial "main/catalog-card.html" (dict
+          "page" .page
+          "text" .tagline
+          "tag" .kind
+          "label" $tag.name
+          "labelIcon" $tag.icon
+          "level" (add $level 1)
+        ) }}
+      {{- end }}
+    </ul>
+  </section>
+    {{- end }}
+  {{- end }}
+  </div>
+</div>

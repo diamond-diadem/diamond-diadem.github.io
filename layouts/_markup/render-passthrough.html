@@ -1,0 +1,11 @@
+{{- /*
+  Math written between the passthrough delimiters of markup.yaml. MathJax
+  renders it in the browser; flagging the page here lets the head load
+  MathJax only on pages that contain math (layouts/_partials/head/custom-head.html).
+*/ -}}
+{{- .Page.Store.Set "hasMath" true -}}
+{{- if eq .Type "block" -}}
+\[{{ .Inner }}\]
+{{- else -}}
+\({{ .Inner }}\)
+{{- end -}}

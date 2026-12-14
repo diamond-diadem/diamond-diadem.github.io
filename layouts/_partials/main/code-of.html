@@ -1,0 +1,15 @@
+{{- /*
+  Returns the code a page belongs to: the page itself when it is a code (it
+  carries `scale`, its catalog group), its parent when it is one of a code's
+  own pages (Usage), nothing otherwise.
+
+  @param {page} . The page.
+  @returns {page|nil}
+*/ -}}
+{{- $code := false -}}
+{{- if isset .Params "scale" -}}
+  {{- $code = . -}}
+{{- else if and .Parent (isset .Parent.Params "scale") -}}
+  {{- $code = .Parent -}}
+{{- end -}}
+{{- return $code -}}

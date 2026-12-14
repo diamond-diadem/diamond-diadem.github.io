@@ -21,7 +21,7 @@ social:
 doks:
   colorMode: auto
   colorModeToggler: true
-  navbarSticky: true
+  navbarSticky: false
   containerBreakpoint: fluid
   navBarButton: false
   # navBarButtonUrl: /docs/prologue/introduction/
@@ -64,15 +64,13 @@ doks:
   docsRepo: https://github.com/diamond-diadem/diamond-diadem.github.io
   docsRepoBranch: main
   docsRepoSubPath: ""
-  menu:
-    section:
-      auto: true
-      collapsibleSidebar: true
 render_hooks:
   image:
-    errorLevel: ignore
+    errorLevel: warning
   link:
-    errorLevel: ignore
+    errorLevel: warning
+    # An unresolved link passed through verbatim breaks under a baseURL subpath
+    staticFallback: false
     highlightBroken: false
 thulite_images:
   landscape:
@@ -123,7 +121,8 @@ seo:
     blogPosting:
       - news
     product: []
-math: true
+# MathJax loads only on pages with math: see layouts/_markup/render-passthrough.html
+math: false
 
 analytics:
   enable: false
