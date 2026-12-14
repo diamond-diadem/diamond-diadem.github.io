@@ -47,7 +47,7 @@
         {{ partial "home/icon.html" (dict "name" (.Params.tablerIcon | default $.defaultIcon) "class" "home-service-item__icon") }}
         <div class="home-service-item__body">
           <h3 class="home-card__title"><a class="home-card__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
-          {{ with .Params.summary }}<p class="home-card__text">{{ . }}</p>{{ end }}
+          {{ with .RawSummary }}<p class="home-card__text">{{ . }}</p>{{ end }}
         </div>
         {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/arrow-right" "class" "home-card__arrow") }}
       </li>

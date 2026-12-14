@@ -15,7 +15,7 @@
     {{- partial "main/link-card.html" (dict
       "href" .RelPermalink
       "title" .Title
-      "description" .Params.summary
+      "description" .RawSummary
       "icon" .Params.tablerIcon
     ) }}
   {{- end }}

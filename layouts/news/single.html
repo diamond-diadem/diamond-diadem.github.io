@@ -59,8 +59,8 @@
             <div class="card">
               <div class="card-body">
                 <article>
-                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h2>
-                  <p>{{ .Params.summary | safeHTML }}</p>
+                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                  <p>{{ .RawSummary | safeHTML }}</p>
                   {{ partial "main/blog-meta.html" . -}}
                 </article>
               </div>

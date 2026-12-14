@@ -30,7 +30,7 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
 
 ## Stack and commands
 
-- Hugo **extended** (mise here; CI 0.156.0) + Thulite Doks theme from
+- Hugo **extended** (0.172.2: mise here, both CI files) + Thulite Doks theme from
   `node_modules/@thulite/*`. Bootstrap 5, SCSS in `assets/scss/`.
 - `npm run dev` serves http://localhost:1313. Build check, no WARN lines
   allowed: `PATH=$PWD/node_modules/.bin:$PATH hugo --gc -d <scratch dir>`
@@ -39,6 +39,9 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
   holds the build lock: add `--noBuildLock`, and drop `--gc`, which deletes
   `resources/_gen` images the server still uses (it then fails until restarted).
 - `npm run lint` is **not enforced**: do not reformat files with it.
+- **Watch** `layouts/_partials/seo/schemas/blogposting.html`, a copy of
+  `@thulite/seo` 2.4.3's: on module updates, re-compare, and delete it once
+  theirs stops reading `.Params.title`/`.description` (2.4.4 still does).
 
 ## Layout and content
 
@@ -53,7 +56,3 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
   sidebar, Services menu panel): skill `site-layout`.
 - Each layout's `<main>` carries `id="main-content"`, the skip link's
   target (`main/page-top.html`, which also places the cookie banner).
-- Every code page opens with the container explainer, the headless bundle
-  `content/codes/what-is-a-container` (rendered by `main/code-page.html`).
-- Each `content/codes/<folder>` is a catalog tag (`tag` front matter +
-  `icon.svg`, read by `main/code-tags.html`): never hard-code tag names.

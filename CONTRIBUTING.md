@@ -15,7 +15,7 @@ This way, the website administrator can review and merge contributions, while co
 To run the site locally in development mode, the following dependencies must be met:
 
 - `Node.js` LTS version. Check it with`node -v`.
-- Hugo **extended** latest version (`v0.166.0` at the time of writing). Check it with `hugo version`.
+- Hugo **extended** `v0.172.2`, the version CI builds with (nothing older than `v0.169.0` can build the site). Check it with `hugo version`.
 
 ### Install `Node.js`
 
