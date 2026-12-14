@@ -17,7 +17,8 @@ cascade:
 contact:
   title: Vous avez encore une question ?
   text: >-
-    Nos ingénieurs répondent à chaque demande des membres du PEPR DIADEM.
+    Nos ingénieurs répondent à vos demandes, en priorité à celles des membres du
+    PEPR DIADEM.
     Écrivez-nous, ou ouvrez un ticket pour que la réponse profite à tous.
   actions:
     - label: Contacter l'équipe

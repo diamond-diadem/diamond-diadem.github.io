@@ -11,12 +11,12 @@ seo:
 
 hero:
   eyebrow: The digital platform of PEPR DIADEM
-  title: You focus on the research. *We take care of the technical side.*
+  title: "*Digital tools* to accelerate research in materials science"
   # title: Digital tools to accelerate research in *materials science*
   text: >-
     We provide digital tools and technical support to assist with your research
-    in materials science: the codes you need, ready-to-use; reproducible workflows;
-    an infrastructure to help you collect, store, and organize your data;
+    in materials science: ready-to-use codes and software; reproducible workflows;
+    an infrastructure to help you deposit, organize, retrieve and analyze your data;
     and related documentation.
   actions:
     - label: Ask for help
@@ -26,7 +26,8 @@ hero:
   # Who may use what, so that no visitor has to write in to find out
   audience: >-
     Codes, workflows, notebooks and documentation are open to everyone.
-    Direct support and the data platform are reserved for PEPR DIADEM members.
+    PEPR DIADEM members have priority for direct support and access to the data
+    platform.
   image:
     alt: >-
       DIAMOND logo: a diamond linking accelerated design, databases and AI,
@@ -34,7 +35,7 @@ hero:
   services:
     - icon: tabler-icons/outline/box
       title: Containerized codes
-      text: Ready-to-run images of the codes you use.
+      text: Ready-to-use versions of the codes you use.
       section: codes
     - icon: tabler-icons/outline/route
       title: Workflows
@@ -46,17 +47,19 @@ hero:
       section: notebooks
     - icon: tabler-icons/outline/database
       title: Data
-      text: Store, link and share your material data.
+      text: Store, share and analyze your data.
       section: data
 
 codes:
   eyebrow: Containerized codes
   title: Containerized, ready-to-use, and reproducible software
   text: >-
-    Software covering numerical simulations from the atomic to the macroscopic scale,
-    associated visualization, experimental data analysis, and much more. They are provided
-    as ready-to-use containers, thus operating identically and reliably across
-    different environments (Windows or Linux, desktop or supercomputer)
+    Codes and software covering a wide range of applications: numerical simulation
+    from the atomic to the macroscopic scale, associated visualization, experimental
+    data analysis, and much more. They are distributed as ready-to-use containers,
+    which guarantee a consistent and reproducible runtime environment on a wide
+    variety of systems, from workstations to supercomputers, on both Windows and
+    Linux.
   principlesTitle: Built on the FAIR principles
   principles:
     - letter: F
@@ -84,7 +87,7 @@ codes:
   # problem a container solves, then what it gives
   schema:
     caption: >-
-      No more installing a code and a dozen libraries by hand: you download one file, the container, and it runs the same way on any machine.
+      No more installing and configuring the code and its libraries by hand: a single file, the container, bundles everything needed and guarantees a consistent runtime environment, whatever machine you use.
     before:
       label: Installing by hand
       items: [gcc 12.2, OpenMPI 4.1, FFTW 3.3, BLAS, Python 3.11, CUDA 12]
@@ -94,23 +97,23 @@ codes:
       image: lammps.sif
       targets:
         - icon: tabler-icons/outline/device-laptop
-          label: Laptop
-        - icon: tabler-icons/outline/server
-          label: Lab server
+          label: Workstation
         - icon: tabler-icons/outline/cpu
           label: Supercomputer
-      result: Same result everywhere
+        - icon: tabler-icons/outline/server
+          label: Lab compute server
+      result: Full reproducibility
   link:
     label: See all the codes
     page: /codes
 
 workflows:
   eyebrow: Workflows
-  title: From single runs to automated, traceable pipelines
+  title: From isolated tasks to automated, traceable pipelines
   text: >-
-    Examples of workflows that automate and orchestrate calculation chains by combining different
-    code and simulation tools. This saves time and improves the reproducibility and traceability of
-    results.
+    Examples of workflows that automate and orchestrate chains of tasks by combining different
+    codes and tools for simulation, visualization and analysis. This saves time and improves the
+    reproducibility and traceability of results.
   points:
     - Fewer repetitive tasks and human errors
     - Complete traceability of data and parameters
@@ -122,7 +125,7 @@ workflows:
   # MOFLearning workflow as an AiiDA provenance graph
   schema:
     caption: >-
-      A workflow runs a chain of calculations for you and records every step, so any result can be traced back to its inputs and rerun. Here, the MOFLearning workflow.
+      A workflow automates the sequence of calculations and other tasks and makes every step traceable: each result can be linked to its inputs, and the whole process can be reproduced exactly.
     inputs: [MOF structure, Gas and force field, Run parameters]
     inputLink: input
     workflow: WorkChain · AiiDA
@@ -150,14 +153,14 @@ notebooks:
   eyebrow: ML notebooks
   title: Machine learning on materials data, ready to run
   text: >-
-    We put machine learning into practice on materials data: educational
-    Jupyter notebooks you can follow, modify and transpose to your own
-    datasets, and pipelines developed within PEPR DIADEM, published with
-    their article and their data.
+    We put machine learning into practice on materials science data:
+    educational Jupyter notebooks that you can run, adapt and apply to your
+    own datasets, and pipelines developed within PEPR DIADEM, published with
+    the associated articles and datasets.
   points:
-    - A complete path, from data quality to Bayesian optimization
-    - Notebooks that run as they are and adapt to your data
-    - Pipelines reusable on your own measurements
+    - A complete path, from data quality assessment to Bayesian optimization
+    - Ready-to-use notebooks you can run directly and adapt to your data
+    - Pipelines reusable on your own data
   featured:
     - /notebooks/ml-training
     - /notebooks/raman-denoising
@@ -165,7 +168,7 @@ notebooks:
   # notebook cell from the Raman denoising pipeline, as it opens
   schema:
     caption: >-
-      Jupyter notebooks that run as they are on real materials data, such as this one, where an autoencoder removes the noise from a Raman spectrum.
+      Ready-to-use Jupyter notebooks, applicable to real materials science data, such as this one, where an autoencoder is used to denoise a Raman spectrum.
     input: "In [3]:"
     code: |-
       denoised = autoencoder(noisy)
@@ -243,7 +246,7 @@ contact:
   title: Let us handle the technical side of your research
   text: >-
     Need a code containerized, a workflow automated or a hand getting started?
-    Our engineers answer every request from PEPR DIADEM members.
+    Our engineers answer your requests, giving priority to PEPR DIADEM members.
   actions:
     - label: Contact the team
       page: /contact

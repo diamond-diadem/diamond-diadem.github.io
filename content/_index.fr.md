@@ -12,13 +12,13 @@ seo:
 
 hero:
   eyebrow: La plateforme numérique du PEPR DIADEM
-  title: Concentrez-vous sur la recherche. *Nous nous occupons de la technique.*
+  title: Des *outils numériques* pour accélérer la recherche en science des matériaux
   # title: Des outils numériques pour accélérer la recherche en *science des matériaux*
   text: >-
     Nous mettons à votre disposition des outils numériques et un soutien technique au
-    service de vos recherches en science des matériaux : les codes dont vous avez besoin,
-    prêts à l'emploi ; des « workflows » reproductibles ; une infrastructure pour vous permettre de
-    collecter, stocker et structurer vos données ; ainsi que la documentation correspondante.
+    service de vos recherches en science des matériaux : des codes et logiciels prêts
+    à l’emploi ; des « workflows » reproductibles ; une infrastructure pour vous permettre
+    de déposer, organiser, retrouver et analyser vos données ; ainsi que la documentation correspondante.
   actions:
     - label: Demander de l'aide
       page: /contact
@@ -27,8 +27,8 @@ hero:
   # Who may use what, so that no visitor has to write in to find out
   audience: >-
     Codes, workflows, notebooks et documentation sont ouverts à tous.
-    L'accompagnement direct et la plateforme de données sont réservés aux
-    membres du PEPR DIADEM.
+    L’accompagnement direct et l’accès à la plateforme de données sont
+    prioritaires pour les membres du PEPR DIADEM.
   image:
     alt: >-
       Logo de DIAMOND : un diamant reliant design accéléré, bases de
@@ -36,7 +36,7 @@ hero:
   services:
     - icon: tabler-icons/outline/box
       title: Codes conteneurisés
-      text: Des images prêtes à l'emploi des codes que vous utilisez.
+      text: Des versions prêtes à l’emploi des codes que vous utilisez.
       section: codes
     - icon: tabler-icons/outline/route
       title: Workflows
@@ -44,22 +44,23 @@ hero:
       section: workflows
     - icon: tabler-icons/outline/notebook
       title: Notebooks ML
-      text: L'apprentissage automatique appliqué aux données sur les matériaux.
+      text: L’apprentissage automatique appliqué aux données sur les matériaux.
       section: notebooks
     - icon: tabler-icons/outline/database
       title: Données
-      text: Stockez, associez et partagez vos données techniques.
+      text: Stockez, partagez et analysez vos données.
       section: data
 
 codes:
   eyebrow: Codes conteneurisés
-  title: Des logiciels conteneurisés, prêts à l'emploi et reproductibles
+  title: Des logiciels conteneurisés, prêts à l’emploi et reproductibles
   text: >-
-    Logiciels couvrant les simulation numérique de l'échelle atomique à macroscopique,
-    visualisation associée, analyse de données expérimentales et bien plus encore. Ils
-    sont fournis sous forme de conteneurs prêts à l'emploi, ce qui leur permet de
-    fonctionner de manière identique et fiable dans différents environnements (Windows
-    ou Linux, ordinateur de bureau ou supercalculateur)
+    Des codes et logiciels couvrant un large spectre d’applications : simulation
+    numérique de l’échelle atomique à macroscopique, visualisation associée, analyse
+    de données expérimentales et bien plus encore. Ils sont distribués sous forme
+    de conteneurs prêts à l’emploi, garantissant un environnement d’exécution homogène
+    et reproductible sur une grande variété de systèmes, du poste de travail au
+    super-calculateur, sous Windows comme sous Linux.
   principlesTitle: Fondés sur les principes FAIR
   principles:
     - letter: F
@@ -87,7 +88,9 @@ codes:
   # d'écran) : le problème que résout un conteneur, puis ce qu'il apporte
   schema:
     caption: >-
-      Plus besoin d'installer à la main un code et une dizaine de bibliothèques : vous téléchargez un seul fichier, le conteneur, qui fonctionne de la même façon sur toutes les machines.
+      Plus besoin d’installer et de configurer manuellement le code et ses bibliothèques : un
+      seul fichier, le conteneur, regroupe tous les éléments nécessaires et garantit un environnement
+      d’exécution cohérent, quelle que soit la machine utilisée.
     before:
       label: Installation à la main
       items: [gcc 12.2, OpenMPI 4.1, FFTW 3.3, BLAS, Python 3.11, CUDA 12]
@@ -97,22 +100,23 @@ codes:
       image: lammps.sif
       targets:
         - icon: tabler-icons/outline/device-laptop
-          label: Portable
-        - icon: tabler-icons/outline/server
-          label: Serveur du labo
+          label: Poste de travail
         - icon: tabler-icons/outline/cpu
           label: Supercalculateur
-      result: Même résultat partout
+        - icon: tabler-icons/outline/server
+          label: Serveur de calcul du laboratoire
+      result: "Reproductibilité totale"
   link:
     label: Voir tous les codes
     page: /codes
 
 workflows:
   eyebrow: Workflows
-  title: Des calculs isolés aux chaînes automatisées et traçables
+  title: Des tâches isolées aux chaînes automatisées et traçables
   text: >-
-    Des exemples de workflows permettant d’automatiser et d'orchestrer des chaînes de calcul,
-    en combinant différents codes et outils de simulation. Un gain de temps et de meilleures
+    Des exemples de workflows permettant d’automatiser et d’orchestrer
+    des chaînes de tâches, en combinant différents codes et outils de simulation
+    ou de visualisation et d’analyse. Un gain de temps et de meilleures
     reproductibilité et traçabilité des résultats.
   points:
     - Moins de tâches répétitives et d'erreurs humaines
@@ -125,7 +129,9 @@ workflows:
   # d'écran) : le workflow MOFLearning en graphe de provenance AiiDA
   schema:
     caption: >-
-      Un workflow enchaîne les calculs à votre place et enregistre chaque étape : tout résultat peut être retracé jusqu'à ses entrées et relancé. Ici, le workflow MOFLearning.
+      Un workflow automatise l’enchaînement des calculs et autres tâches et assure la traçabilité
+      de chaque étape : chaque résultat peut être relié à ses entrées, et l’ensemble du processus
+      peut être reproduit à l’identique.
     inputs: [Structure du MOF, Gaz et champ de force, Paramètres]
     inputLink: entrée
     workflow: WorkChain · AiiDA
@@ -153,14 +159,14 @@ notebooks:
   eyebrow: Notebooks ML
   title: L'apprentissage automatique sur les données matériaux, prêt à l'emploi
   text: >-
-    Nous mettons l'apprentissage automatique en pratique sur des données
-    matériaux : des notebooks Jupyter pédagogiques à suivre, modifier et
-    transposer à vos propres jeux de données, et des pipelines développés au
-    sein du PEPR DIADEM, publiés avec leur article et leurs données.
+    Nous mettons l’apprentissage automatique en pratique sur des données de science
+    des matériaux : des notebooks Jupyter pédagogiques, que vous pouvez exécuter,
+    adapter et appliquer à vos propres jeux de données, et des pipelines développés
+    au sein du PEPR DIADEM, publiés avec les articles et les jeux de données associés.
   points:
-    - Un parcours complet, de la qualité des données à l'optimisation bayésienne
-    - Des notebooks qui s'exécutent tels quels et s'adaptent à vos données
-    - Des pipelines réutilisables sur vos propres mesures
+    - Un parcours complet, de l’évaluation de la qualité des données à l'optimisation bayésienne
+    - Des notebooks prêts à l’emploi, exécutables directement et adaptables à vos données
+    - Des pipelines réutilisables sur vos propres données
   featured:
     - /notebooks/ml-training
     - /notebooks/raman-denoising
@@ -168,7 +174,8 @@ notebooks:
   # d'écran) : une cellule du pipeline de débruitage Raman, telle qu'elle s'ouvre
   schema:
     caption: >-
-      Des notebooks Jupyter qui fonctionnent tels quels sur de vraies données matériaux, comme celui-ci, où un autoencodeur retire le bruit d'un spectre Raman.
+      Des notebooks Jupyter prêts à l’emploi, applicables à de vraies données en science
+      des matériaux, comme celui-ci, où un autoencodeur est utilisé pour débruiter un spectre Raman.
     input: "In [3]:"
     code: |-
       denoised = autoencoder(noisy)
@@ -247,8 +254,8 @@ contact:
   title: Confiez-nous la partie technique de votre recherche
   text: >-
     Besoin de conteneuriser un code, d'automatiser un workflow ou d'un coup de
-    main pour démarrer ? Nos ingénieurs répondent à chaque demande des membres
-    de DIADEM.
+    main pour démarrer ? Nos ingénieurs répondent à vos demandes, en
+    priorité à celles des membres du PEPR DIADEM.
   actions:
     - label: Contacter l'équipe
       page: /contact
