@@ -1,7 +1,6 @@
 ---
 title: How to use FreeFEM Apptainer image?
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/freefem/
 description: "Tutorial on using the DIAMOND FreeFEM Apptainer container: pulling the image, running calculations, and usage examples for simple equations resolution."

@@ -1,7 +1,6 @@
 ---
 title: "Découvrir les notebooks ML pour la science des matériaux"
 linkTitle: Guide
-weight: 2
 toc: true
 description: "Guide pas à pas des notebooks pédagogiques de DIAMOND appliquant le ML aux données matériaux, de la qualité des données à l'optimisation bayésienne."
 ---

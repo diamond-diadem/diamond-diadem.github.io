@@ -15,7 +15,10 @@ description: ""
 tagline: "" # a few words for the codes catalog card, such as "Plane-wave DFT suite"
 scale: "" # catalog group: electronic, atomic, mesoscopic, microstructure or macroscopic
 website: "" # official website, linked from the page header
-weight: 1
+date: {{ .Date }}
+author: "" # a team member's slug or name, or a list of them; empty shows no author
+# No weight: codes are listed by name, in the catalog and the sidebar, so it
+# would change nothing.
 draft: true
 toc: true # false hides the contents sidebar (it is also hidden on pages without headings)
 ---

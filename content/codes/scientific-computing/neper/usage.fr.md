@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer Neper ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/neper/
 description: "Tutoriel sur le conteneur Apptainer Neper de DIAMOND : récupération de l'image et exemple de génération et de maillage d'une tessellation simple."

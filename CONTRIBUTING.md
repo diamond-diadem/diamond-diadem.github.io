@@ -79,7 +79,7 @@ Note that:
 
 ### Page Authors
 
-Any page can name its authors with the optional `author` front matter. They are shown under the title, next to the last update date and the language links, as "By …". A page without `author` shows no author at all.
+Any page can name its authors with the optional `author` front matter, which the archetypes include, empty. They are shown under the title, next to the last update date and the language links, as "By …". A page without `author` shows no author at all.
 
 One author:
 
@@ -183,6 +183,63 @@ The light version may also be named with a `-light` suffix (`diagram-light.png`)
 
 When an asset in `static/` looks unused, move it to the matching path under `static.old/` first instead of deleting it immediately. This keeps the build clean while preserving a safe review period before the files are removed from the project.
 
+## Page order (`weight`)
+
+`weight` is a front matter number that sets the order of a page among the other pages of its folder: **lower comes first**. Without it, Hugo orders pages by date (newest first), then by title, after all the weighted ones. However, in this website's configuration the default Hugo rules are sometimes skipped, and custom sorting is implemented. This means that **in some places, the weights are not taken into account even when they are provided**.
+
+For example, the codes listing is sorted alphabetically (to make it easy to find a code in the list), thus, setting a weight on them will change nothing. But then the FAQs do are sorted by `weight`, because it's desirable for us to control the order manually.
+
+So, **how can you know where the `weight` matters** and where it doesn't? As a rule of thumb, add it only where **the table below** says it does something. Also, it's important to
+
+- Give the English and French versions of the same file the same value: each language is sorted on its own.
+- Leave gaps (10, 20, 30) so that a page can be added later without renumbering the others.
+
+### Where it matters
+
+| Pages | What `weight` orders |
+|---|---|
+| News posts (`content/news/<slug>/`) | The News page and the home page. They are listed by `date`, newest first: add a `weight` only to put a post forward. |
+| FAQ questions (`content/faqs/`) | The questions, their index and their numbers on the FAQ page. **The first five also appear on the home page.** |
+| Documentation folders (`documentation/install`, `documentation/use`) | The order of the two groups in the sidebar. |
+| Documentation pages (inside `install/` and `use/`) | The sidebar, so the reading order of the guides. |
+| Code category folders (`codes/<category>/_index`) | The categories in the sidebar, and their tags in the filter of the codes and tutorials catalogs. |
+| Sub-pages of a code (`usage`, and any other) | The tabs under the code's header, after "Description". Only needed once a code has two or more sub-pages. |
+| Notebook pipelines (`content/notebooks/<slug>/_index`) | The cards on the ML notebooks page and the sidebar. They follow Hugo's default order: add a `weight` only to put a pipeline forward, ahead of the others. |
+| Workflows (`content/workflows/<slug>/_index`) | The cards on the Workflows page and the sidebar. Same rule as the notebook pipelines. |
+
+The RSS feed also follows Hugo's default order, so weighted pages come first in it.
+
+### `date` and the order
+
+The archetypes give every new page a `date`. Where Hugo's default order applies, as for news, workflows and notebook pipelines, pages come in this order:
+
+1. those with a `weight`, lowest first;
+2. then those with a `date`, newest first;
+3. then the others, by title.
+
+So a new workflow or notebook pipeline is listed before the older ones that have no date. The archetypes set `weight: 0`, which counts as no weight.
+
+### Where it does nothing
+
+Do not add it to these:
+
+| Pages | What orders them instead |
+|---|---|
+| Codes (`codes/<category>/<slug>/`) | Name, both in the catalog and in the sidebar. |
+
+A section whose `_index` sets `sidebar_sort: title` lists its pages by title in the sidebar and in its cards, whatever their weight.
+
+### Other `weight` settings
+
+These are not page front matter:
+
+| File | What it orders |
+|---|---|
+| `config/_default/menus/menus.en.yaml` and `menus.fr.yaml` | The header menu and the footer columns and links. |
+| `config/_default/languages.yaml` | The languages. |
+| `data/team.yaml` | Team members: those with a `weight` come first, the others follow by name. |
+| `related.indices` in `config/_default/hugo.yaml` | Not an order: how much categories, tags and date count when picking related news. |
+
 ## Codes section
 
 ### Add a new code page
@@ -220,7 +277,8 @@ The `codes` archetype fills in the front matter and the usual page structure. Co
 | `tagline`     | A few words shown under the name in the catalog card, such as "Plane-wave DFT suite". Set it in both languages.                            |
 | `scale`       | The catalog group: `electronic`, `atomic`, `mesoscopic`, `microstructure` or `macroscopic`. Not translated. Ask the maintainers if unsure. |
 | `website`     | The code's official website, linked from the page header.                                                                                  |
-| `weight`      | Position in the menu (usually the highest weight in the category, plus one).                                                               |
+| `date`        | Filled in by the archetype with the creation date. It does not change the order of the codes.                                              |
+| `author`      | Optional: who wrote the page (see [Page Authors](#page-authors)). Leave it empty to show no author.                                        |
 | `draft`       | The archetype sets `true`: remove it when the page is ready to be published.                                                               |
 
 The archetype's `toc: true` shows the contents sidebar (it is hidden automatically on pages without headings); set `toc: false` only for a specific reason. Do not add `title_visible` or `icon`: the title comes from the logo/header and the icon from the `icon.<ext>` file.
@@ -314,7 +372,8 @@ Create a news post with `hugo new content news/<slug>/index.en.md` (the `news` a
 | `summary`         | Plain text shown on the card; ` · ` becomes a line break.                                                 |
 | `eventDate`       | Free text, such as `November 24 to 26, 2025`.                                                             |
 | `cardImage` | The card picture: a file in the post's folder, or a shared `images/...` asset.                            |
-| `weight`          | Card order, lowest first.                                                                                 |
+| `date`            | Publication date (`2026-07-23`), newest first. Not the date of the event: a future date hides the post.   |
+| `weight`          | Leave at `0`. A higher number puts the post ahead of the unweighted ones, lowest first.                   |
 | `draft`           | The archetype sets `true`: remove it to publish.                                                          |
 | `toc`             | Keep `false`: news pages have no contents sidebar.                                                        |
 | `author`          | Optional: who wrote the post, linked to the team (see [Page Authors](#page-authors)).                     |

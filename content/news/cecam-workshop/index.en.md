@@ -4,7 +4,7 @@ description: "CECAM flagship workshop on Machine Learning Interatomic Potentials
 summary: "Machine Learning Interatomic Potentials and Accessible Databases"
 eventDate: "September 9 to 11, 2024"
 cardImage: "card.jpg"
-weight: 70
+date: 2024-09-09
 toc: false
 ---
 

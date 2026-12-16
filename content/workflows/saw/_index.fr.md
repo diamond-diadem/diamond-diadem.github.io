@@ -1,6 +1,5 @@
 ---
 title: "Simple Adsorption"
-weight: 2
 summary: "Simulations Monte Carlo de l’adsorption de gaz dans les matériaux poreux avec RASPA et Zeo++"
 description: "Description du workflow simple-adsorption-workflow pour la simulation Monte Carlo grand canonique de l'adsorption dans les matériaux nanoporeux sur DIAMOND."
 tablerIcon: tabler-icons/outline/grain

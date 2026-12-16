@@ -1,7 +1,6 @@
 ---
 title: How to use n2p2 Apptainer image
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/n2p2/
 description: "Tutorial on the DIAMOND n2p2 Apptainer container: training a neural network potential for Cu2S and predicting energies and forces."

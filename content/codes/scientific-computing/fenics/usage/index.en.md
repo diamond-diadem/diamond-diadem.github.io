@@ -1,7 +1,6 @@
 ---
 title: How to use FEniCS container image
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/fenics/
 description: "Tutorial on using the DIAMOND FEniCS container image with Apptainer or Docker: pulling the image and usage example for FE computations."

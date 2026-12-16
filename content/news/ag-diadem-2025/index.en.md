@@ -4,7 +4,7 @@ description: "PEPR DIADEM 2025 Annual General Assembly, presenting the progress 
 summary: "Took place at ENS Saclay. 3 days of presentations and exchanges on the advances of the DIADEM project."
 eventDate: "November 24 to 26, 2025"
 cardImage: "card.jpg"
-weight: 40
+date: 2025-11-24
 toc: false
 ---
 

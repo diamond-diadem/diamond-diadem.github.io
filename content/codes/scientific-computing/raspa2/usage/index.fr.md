@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer RASPA2 ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/raspa2/
 description: "Tutoriel sur l'image Apptainer RASPA2 de DIAMOND : récupération du conteneur et exemple de calcul de dynamique moléculaire avec Monte Carlo."

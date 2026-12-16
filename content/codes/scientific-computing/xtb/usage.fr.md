@@ -2,7 +2,6 @@
 
 title: Comment utiliser l'image Apptainer de xTB ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/xtb/
 description: "Tutoriel sur l'utilisation de l'image Apptainer xTB de DIAMOND : récupération du conteneur, exécution et cas d'usage pour la chimie quantique."

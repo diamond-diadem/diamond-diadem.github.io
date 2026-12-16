@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer de LAMMPS ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/lammps/
 description: "Tutoriel sur l'utilisation de l'image Apptainer LAMMPS de DIAMOND : récupération du conteneur, exécution et cas d'usage pour la dynamique moléculaire."

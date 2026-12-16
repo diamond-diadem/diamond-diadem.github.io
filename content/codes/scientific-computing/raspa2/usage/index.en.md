@@ -1,7 +1,6 @@
 ---
 title: How to use RASPA2 Apptainer image?
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/raspa2/
 description: "Tutorial on using the DIAMOND RASPA2 Apptainer container: pulling the image and usage examples for MD computation with MC."

@@ -1,7 +1,6 @@
 ---
 title: AMITEX_FFTP
 linkTitle: AMITEX_FFTP
-weight: 21
 description: "AMITEX-FFTP est un code de mécanique des matériaux par FFT pour simuler les comportements mécaniques multi-échelles, disponible sur DIAMOND."
 tagline: "Mécanique des matériaux hétérogènes par FFT"
 scale: microstructure

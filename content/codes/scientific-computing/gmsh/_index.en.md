@@ -1,7 +1,6 @@
 ---
 title: Gmsh
 linkTitle: Gmsh
-weight: 9
 description: "Gmsh is an open-source 3D mesh generator with a built-in CAD engine for finite element simulations, available as a container on DIAMOND."
 tagline: "3D mesh generator with a CAD engine"
 scale: macroscopic

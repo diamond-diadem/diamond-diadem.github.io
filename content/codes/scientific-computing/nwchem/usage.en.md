@@ -1,7 +1,6 @@
 ---
 title: How to use NWChem Apptainer image
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/nwchem/
 description: "Tutorial on using the DIAMOND NWChem Apptainer container: pulling the image and usage example for geometry optimization."

@@ -1,7 +1,6 @@
 ---
 title: GPUMD
 linkTitle: GPUMD
-weight: 23
 description: "GPUMD est un code de dynamique moléculaire générique entièrement implémenté pour les processeurs graphiques (GPU), disponible sur DIAMOND."
 tagline: "Dynamique moléculaire sur GPU"
 scale: atomic

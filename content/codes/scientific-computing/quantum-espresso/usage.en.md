@@ -1,7 +1,6 @@
 ---
 title: How to use Quantum ESPRESSO Apptainer image?
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/quantum-espresso/
 description: "Tutorial on using the DIAMOND Quantum ESPRESSO Apptainer container: pulling the image and running DFT electronic structure calculations."

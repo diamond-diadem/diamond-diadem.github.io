@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer d'Ovito ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/ovito/
 description: "Tutoriel sur l'utilisation de l'image Apptainer OVITO de DIAMOND pour la visualisation et l'analyse de données de simulation atomistique."

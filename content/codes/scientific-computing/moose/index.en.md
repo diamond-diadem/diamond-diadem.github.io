@@ -1,7 +1,6 @@
 ---
 title: MOOSE
 linkTitle: MOOSE
-weight: 26
 description: "MOOSE is an object-oriented C++ finite element framework for tightly coupled multiphysics solvers, available as a container on the DIAMOND platform."
 tagline: "Multiphysics finite element framework"
 scale: macroscopic

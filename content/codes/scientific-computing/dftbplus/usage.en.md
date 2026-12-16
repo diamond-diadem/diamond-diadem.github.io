@@ -1,7 +1,6 @@
 ---
 title: How to use DFTB+ container image
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/dftbplus/
 description: "Tutorial on the DIAMOND DFTB+ container image with Apptainer or Docker: pulling the image and a usage example for a geometry optimization."

@@ -1,7 +1,6 @@
 ---
 title: "How to use the AMITEX_FFTP Apptainer image ?"
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/amitex/
 description: "Tutorial on using the DIAMOND AMITEX_FFTP Apptainer container: pulling the image and running FFT-based mechanical simulations for materials."

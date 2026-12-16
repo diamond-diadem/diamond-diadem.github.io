@@ -4,7 +4,7 @@ summary: "Va avoir lieu à Lyon · Programme disponible"
 eventDate: "11-12 juin 2026"
 cardImage: "card.png"
 draft: true
-weight: 20
+date: 2026-07-24
 toc: false
 ---
 

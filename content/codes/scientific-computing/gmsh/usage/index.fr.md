@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer Gmsh ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/gmsh/
 description: "Tutoriel sur l'utilisation de l'image Apptainer Gmsh de DIAMOND : récupération du conteneur et cas d'usage sur une géométrie simple avec CLI et GUI"

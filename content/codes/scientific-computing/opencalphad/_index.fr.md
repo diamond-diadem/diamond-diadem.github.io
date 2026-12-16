@@ -1,7 +1,6 @@
 ---
 title: OpenCalphad
 linkTitle: OpenCalphad
-weight: 6
 description: "OpenCalphad est un logiciel de calcul thermodynamique basé sur la méthode CALPHAD pour les diagrammes de phase et équilibres de matériaux, sur DIAMOND."
 tagline: "Diagrammes de phases et équilibres CALPHAD"
 scale: macroscopic

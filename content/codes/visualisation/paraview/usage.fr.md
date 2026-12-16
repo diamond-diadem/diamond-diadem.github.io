@@ -1,7 +1,6 @@
 ---
 title: "Comment utiliser l'image Apptainer de ParaView ?"
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/paraview/
 description: "Tutoriel sur l'utilisation de l'image Apptainer ParaView de DIAMOND pour la visualisation scientifique de données de simulation."

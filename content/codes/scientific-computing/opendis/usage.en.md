@@ -1,7 +1,6 @@
 ---
 title: How to use OpenDiS Apptainer image
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/opendis/
 description: "Tutorial on the DIAMOND OpenDiS Apptainer container: pulling the image, running calculations and examples for dislocation dynamics."

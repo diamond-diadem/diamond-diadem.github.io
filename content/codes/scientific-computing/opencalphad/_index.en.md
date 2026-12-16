@@ -1,7 +1,6 @@
 ---
 title: OpenCalphad
 linkTitle: OpenCalphad
-weight: 6
 description: "OpenCalphad is a thermodynamic software based on the CALPHAD method for computing phase diagrams and materials equilibria, available on DIAMOND."
 tagline: "CALPHAD phase diagrams and equilibria"
 scale: macroscopic

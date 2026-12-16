@@ -1,7 +1,6 @@
 ---
 title: "Getting started with the ML notebooks for materials science"
 linkTitle: Guide
-weight: 2
 toc: true
 description: "Step-by-step guide to the DIAMOND educational notebooks applying ML to materials data, from data quality to prediction and Bayesian optimization."
 ---

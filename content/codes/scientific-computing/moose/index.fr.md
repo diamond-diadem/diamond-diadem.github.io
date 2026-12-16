@@ -1,7 +1,6 @@
 ---
 title: MOOSE
 linkTitle: MOOSE
-weight: 26
 description: "MOOSE est un framework C++ orienté objet d'éléments finis pour développer des solveurs multiphysiques couplés, disponible en conteneur sur DIAMOND."
 tagline: "Framework multiphysique par éléments finis"
 scale: macroscopic

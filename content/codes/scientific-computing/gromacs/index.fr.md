@@ -1,7 +1,6 @@
 ---
 title: GROMACS
 linkTitle: GROMACS
-weight: 24
 description: "GROMACS est un logiciel polyvalent permettant de réaliser des simulations de dynamique moléculaire, disponible en conteneur sur DIAMOND."
 tagline: "Dynamique moléculaire polyvalente"
 scale: atomic

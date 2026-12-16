@@ -3,7 +3,7 @@ title: "Article Published - Noise2Noise Raman Denoising"
 summary: "A Practical Noise2Noise Denoising Pipeline for High-Throughput Raman Spectroscopy · Advanced Engineering Materials"
 eventDate: "July 23, 2026"
 cardImage: "card.png"
-weight: 25
+date: 2026-07-23
 toc: false
 ---
 

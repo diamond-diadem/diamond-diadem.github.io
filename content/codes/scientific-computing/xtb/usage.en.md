@@ -2,7 +2,6 @@
 
 title: How to use xTB Apptainer image?
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/xtb/
 description: "Tutorial on using the DIAMOND xTB Apptainer container: pulling the image, running calculations, and usage examples for quantum chemistry."

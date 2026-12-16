@@ -5,7 +5,6 @@ description: "PtyRAD réalise des reconstructions ptychographiques par différen
 tagline: "Reconstruction ptychographique"
 scale: atomic
 website: "https://github.com/chiahao3/ptyrad"
-weight: 23
 ---
 
 ### Récupérez l'image de conteneur
