@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer PtyRAD
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/ptyrad/
 description: "Tutoriel du conteneur PtyRAD de DIAMOND : récupération de l'image, exécution et exemples de reconstructions ptychographiques."

@@ -1,7 +1,6 @@
 ---
 title: NWChem
 linkTitle: NWChem
-weight: 14
 description: "NWChem est une suite de chimie quantique haute performance pour le calcul des propriétés moléculaires et électroniques, disponible en conteneur sur DIAMOND."
 tagline: "Chimie quantique numérique"
 scale: electronic

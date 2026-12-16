@@ -4,7 +4,7 @@ summary: "Taking place in Lyon · Program available"
 eventDate: "June 11-12, 2026"
 cardImage: "card.png"
 draft: true
-weight: 20
+date: 2026-07-24
 toc: false
 ---
 

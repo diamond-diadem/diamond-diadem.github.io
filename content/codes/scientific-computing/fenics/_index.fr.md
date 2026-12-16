@@ -1,7 +1,6 @@
 ---
 title: FEniCS
 linkTitle: FEniCS
-weight: 15
 description: "FEniCS est une bibliothèque open-source d'éléments finis pour résoudre des équations aux dérivées partielles, disponible en conteneur sur DIAMOND."
 tagline: "Éléments finis pour les équations aux dérivées partielles"
 scale: macroscopic

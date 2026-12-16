@@ -4,7 +4,7 @@ description: "Assemblée générale annuelle 2025 du PEPR DIADEM, présentant l'
 summary: "A eu lieu à l'ENS Saclay. 3 jours de présentations et d'échanges sur les avancées du projet DIADEM."
 eventDate: "24-26 novembre 2025"
 cardImage: "card.jpg"
-weight: 40
+date: 2025-11-24
 toc: false
 ---
 

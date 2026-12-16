@@ -4,7 +4,7 @@ description: "Inter-PEPR day gathering DIADEM, PEPR IA and NumPex on research di
 summary: "PEPR DIADEM (Diamond), PEPR IA (CAUSALI-T-AI, PDE IA), PEPR NumPex"
 eventDate: "November 18, 2024"
 cardImage: "card.png"
-weight: 50
+date: 2024-11-18
 toc: false
 aliases:
   - diadem-ia-event

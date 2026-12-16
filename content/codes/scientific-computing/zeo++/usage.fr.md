@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer Zeo++ ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/zeo++/
 description: "Tutoriel sur l'utilisation de l'image Apptainer Zeo++ de DIAMOND : récupération du conteneur et cas d'usage pour le calcul de diamètres de pores."

@@ -1,7 +1,6 @@
 ---
 title: XCrySDen
 linkTitle: XCrySDen
-weight: 5
 description: "XCrySDen est un logiciel de visualisation de structures cristallines et moléculaires pour les calculs de structure électronique, disponible sur DIAMOND."
 tagline: "Visualiseur de structures cristallines et électroniques"
 scale: electronic

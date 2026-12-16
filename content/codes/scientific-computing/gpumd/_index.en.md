@@ -1,7 +1,6 @@
 ---
 title: GPUMD
 linkTitle: GPUMD
-weight: 23
 description: "GPUMD is a generic molecular dynamics code fully implemented to run on graphics processing units (GPUs), available as a container on DIAMOND."
 tagline: "Molecular dynamics on GPUs"
 scale: atomic

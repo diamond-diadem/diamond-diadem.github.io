@@ -1,7 +1,6 @@
 ---
 title: How to use the Ovito Apptainer image ?
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/ovito/
 description: "Tutorial on using the DIAMOND OVITO Apptainer container for visualizing and analyzing atomistic simulation data, including container usage examples."

@@ -5,7 +5,6 @@ description: "PtyRAD performs ptychographic reconstruction with a PyTorch automa
 tagline: "Ptychographic reconstruction"
 scale: atomic
 website: "https://github.com/chiahao3/ptyrad"
-weight: 23
 ---
 
 ### Retrieve the container image

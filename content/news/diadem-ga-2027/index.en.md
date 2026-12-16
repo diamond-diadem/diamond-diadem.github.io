@@ -4,7 +4,7 @@ description: "PEPR DIADEM 2027 General Assembly, to be held at the Nancy Convent
 summary: "Will take place at the Nancy Convention Center (Centre Prouvé)"
 eventDate: "January 26-28, 2027"
 cardImage: "images/diadem-background.jpg"
-weight: 10
+date: 2026-07-25
 toc: false
 ---
 

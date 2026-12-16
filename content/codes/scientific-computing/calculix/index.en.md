@@ -1,7 +1,6 @@
 ---
 title: CalculiX
 linkTitle: CalculiX
-weight: 25
 description: "CalculiX is a finite element package designed to solve field problems (structural, thermal), available as a container on the DIAMOND platform."
 tagline: "Structural finite element analysis"
 scale: macroscopic

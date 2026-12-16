@@ -4,7 +4,7 @@ description: "Atelier phare du CECAM sur les potentiels interatomiques par appre
 summary: "Potentiels Interatomiques par Apprentissage Machine, et Bases de Données Accessibles"
 eventDate: "9-11 septembre 2024"
 cardImage: "card.jpg"
-weight: 70
+date: 2024-09-09
 toc: false
 ---
 

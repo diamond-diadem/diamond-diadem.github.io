@@ -1,7 +1,6 @@
 ---
 title: "How to use the VMD Apptainer image?"
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/vmd/
 description: "Tutorial on using the DIAMOND VMD Apptainer container for molecular dynamics visualization, including container setup and usage examples."

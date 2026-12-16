@@ -1,7 +1,6 @@
 ---
 title: How to use CP2K container image
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/cp2k/
 description: "Tutorial on using the DIAMOND CP2K container image with Apptainer or Docker: pulling the image and usage example for DFT computations."

@@ -1,7 +1,6 @@
 ---
 title: NDM
 linkTitle: NDM
-weight: 22
 description: "NDM (Notre Dynamique Moléculaire) is a molecular dynamics code developed at CEA Saclay, available as an Apptainer container on the DIAMOND platform."
 tagline: "Molecular dynamics from CEA Saclay"
 scale: atomic

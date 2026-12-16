@@ -1,7 +1,6 @@
 ---
 title: xTB
 linkTitle: xTB
-weight: 19
 description: "xTB est un logiciel de chimie quantique semi-empirique basé sur la méthode GFN-xTB de liaisons serrées, disponible en conteneur Apptainer sur DIAMOND."
 tagline: "Chimie quantique en liaisons fortes étendues"
 scale: electronic

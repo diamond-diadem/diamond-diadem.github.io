@@ -1,7 +1,6 @@
 ---
 title: VESTA
 linkTitle: VESTA
-weight: 3
 description: "VESTA is a 3D visualization software for crystal structures and electronic densities in materials science, available as a container on DIAMOND."
 tagline: "Crystal structures and electron densities"
 scale: electronic

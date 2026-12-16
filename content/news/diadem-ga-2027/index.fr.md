@@ -4,7 +4,7 @@ description: "Assemblée Générale 2027 du PEPR DIADEM, organisée au Palais de
 summary: "Aura lieu au Palais des Congrès de Nancy (Centre Prouvé)"
 eventDate: "26-28 janvier 2027"
 cardImage: "images/diadem-background.jpg"
-weight: 10
+date: 2026-07-25
 toc: false
 ---
 

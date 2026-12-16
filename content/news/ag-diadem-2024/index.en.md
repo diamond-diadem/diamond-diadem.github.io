@@ -3,7 +3,7 @@ title: "2024 General Assembly of the PEPR DIADEM"
 summary: "Took place on the Doua campus in Lyon. Retrieve the presentations and posters from the various work packages of the DIAMOND project."
 eventDate: "November 13 to 15, 2024"
 cardImage: "images/diadem-background.jpg"
-weight: 60
+date: 2024-11-13
 toc: false
 ---
 

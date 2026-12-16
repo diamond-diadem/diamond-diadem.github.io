@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer OpenCalphad ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/opencalphad/
 description: "Tutoriel sur l'image Apptainer OpenCalphad de DIAMOND : récupération du conteneur, exécution et cas d'usage pour le calcul de diagrammes de phases."

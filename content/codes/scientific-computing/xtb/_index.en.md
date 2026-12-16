@@ -1,7 +1,6 @@
 ---
 title: xTB
 linkTitle: xTB
-weight: 19
 description: "xTB is a semi-empirical quantum chemistry code based on the extended tight-binding GFN-xTB method, available as an Apptainer container on DIAMOND."
 tagline: "Extended tight-binding quantum chemistry"
 scale: electronic

@@ -1,7 +1,6 @@
 ---
 title: CalculiX
 linkTitle: CalculiX
-weight: 25
 description: "CalculiX est un logiciel d'éléments finis conçu pour résoudre des problèmes de champs (mécanique, thermique), disponible en conteneur sur DIAMOND."
 tagline: "Analyse structurelle par éléments finis"
 scale: macroscopic

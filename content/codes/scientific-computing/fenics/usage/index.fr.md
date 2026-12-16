@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image de conteneur FEniCS
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/fenics/
 description: "Tutoriel sur l'utilisation de l'image FEniCS de DIAMOND avec Apptainer ou Docker : récupération du conteneur et cas d'usage pour les simulations EF."

@@ -1,7 +1,6 @@
 ---
 title: CP2K
 linkTitle: CP2K
-weight: 16
 description: "CP2K is a quantum chemistry and molecular dynamics software for molecular and periodic systems, available as an Apptainer container on DIAMOND."
 tagline: "Quantum chemistry and ab initio molecular dynamics"
 scale: electronic

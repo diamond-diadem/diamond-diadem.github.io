@@ -4,7 +4,7 @@ description: "Article publié dans Advanced Engineering Materials sur les soluti
 summary: "Reproducible container solutions for codes and workflows in materials science · Advanced Engineering Materials"
 eventDate: "9 avril 2026"
 cardImage: "card.png"
-weight: 30
+date: 2026-04-09
 toc: false
 ---
 

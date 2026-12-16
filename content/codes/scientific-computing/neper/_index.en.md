@@ -1,7 +1,6 @@
 ---
 title: Neper
 linkTitle: Neper
-weight: 7
 description: "Neper is a polycrystal generation and meshing software for materials mechanics simulations, available as an Apptainer container on DIAMOND."
 tagline: "Polycrystal generation and meshing"
 scale: microstructure

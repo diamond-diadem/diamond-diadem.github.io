@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer PLUMED ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/plumed/
 description: "Tutoriel sur l'utilisation de l'image Apptainer PLUMED de DIAMOND : récupération du conteneur, exécution et analyse de trajectoires de dynamique moléculaire"

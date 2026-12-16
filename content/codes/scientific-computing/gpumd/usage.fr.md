@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer de GPUMD
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/gpumd/
 description: "Tutoriel sur l'utilisation de l'image Apptainer GPUMD de DIAMOND : récupération du conteneur, exécution et exemples pour la dynamique moléculaire GPU."

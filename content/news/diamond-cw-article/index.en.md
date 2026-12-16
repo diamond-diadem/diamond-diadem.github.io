@@ -4,7 +4,7 @@ description: "Article published in Advanced Engineering Materials on reproducibl
 summary: "Reproducible container solutions for codes and workflows in materials science · Advanced Engineering Materials"
 eventDate: "April 9, 2026"
 cardImage: "card.png"
-weight: 30
+date: 2026-04-09
 toc: false
 ---
 

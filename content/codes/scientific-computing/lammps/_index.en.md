@@ -1,7 +1,6 @@
 ---
 title: LAMMPS
 linkTitle: LAMMPS
-weight: 1
 description: "LAMMPS is a massively parallel molecular dynamics simulator for large-scale atomistic simulations, available as an Apptainer container on DIAMOND."
 tagline: "Large-scale molecular dynamics"
 scale: atomic

@@ -1,7 +1,6 @@
 ---
 title: How to use Abinit container image?
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/abinit/
 description: "Tutorial on using the DIAMOND Abinit container image with Apptainer or Docker: pulling the image, running calculations, and usage examples for DFT computations."

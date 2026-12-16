@@ -1,7 +1,6 @@
 ---
 title: "Comment utiliser l'image Apptainer NDM ?"
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/ndm/
 description: "Tutoriel sur l'utilisation de l'image Apptainer NDM de DIAMOND : récupération du conteneur, exécution et cas d'usage pour la dynamique moléculaire."

@@ -1,7 +1,6 @@
 ---
 title: DFTB+
 linkTitle: DFTB+
-weight: 18
 description: "DFTB+ est un logiciel de chimie quantique semi-empirique basé sur la méthode DFTB pour les simulations atomistiques rapides, disponible sur DIAMOND."
 tagline: "Liaisons fortes fondées sur la DFT"
 scale: electronic

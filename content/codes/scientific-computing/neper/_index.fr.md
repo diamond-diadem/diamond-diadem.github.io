@@ -1,7 +1,6 @@
 ---
 title: Neper
 linkTitle: Neper
-weight: 7
 description: "Neper est un logiciel de génération et maillage de microstructures polycristallines pour la mécanique des matériaux, disponible en conteneur sur DIAMOND."
 tagline: "Génération et maillage de polycristaux"
 scale: microstructure

@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer FreeFEM ?
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/freefem/
 description: "Tutoriel sur l'utilisation du conteneur Apptainer FreeFEM de DIAMOND : récupération de l'image, exécution des calculs et exemples d'utilisation."

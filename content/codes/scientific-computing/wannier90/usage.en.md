@@ -1,7 +1,6 @@
 ---
 title: How to use Wannier90 Apptainer image
 linkTitle: Usage
-weight: 2
 aliases:
   - /documentation/by-container/wannier90/
 description: "Tutorial on using the DIAMOND Wannier90 Apptainer container: pulling the image and a usage example for maximally-localized Wannier functions."

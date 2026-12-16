@@ -1,7 +1,6 @@
 ---
 title: Comment utiliser l'image Apptainer n2p2
 linkTitle: Utilisation
-weight: 2
 aliases:
   - /documentation/by-container/n2p2/
 description: "Tutoriel du conteneur DIAMOND n2p2 : entraîner un potentiel par réseau de neurones pour Cu2S et prédire énergies et forces."
