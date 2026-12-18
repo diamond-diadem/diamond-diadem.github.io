@@ -384,9 +384,60 @@ h1.page-hero__title {
 // ---------------------------------------------------------------------------
 // Hero
 
-// The band starts where the header starts: the header drops its own
-// background on the home page and the hero paints it for both, one gradient
-// and one lattice, fading into the page below the hero
+// The colors of the hero scene in one mode: the sky from top to horizon, the
+// ranges from far to near, then the crystal facets from lit to shaded. A map
+// keeps the seven facets, numbered in hero-crystals.svg, in one place.
+@mixin home-scene-skin($sky, $ranges, $lit, $shaded, $graphene, $glow, $facets, $edge) {
+    .home-hero {
+        --scene-sky-top: #{nth($sky, 1)};
+        --scene-sky-middle: #{nth($sky, 2)};
+        --scene-sky-horizon: #{nth($sky, 3)};
+        --scene-far: #{nth($ranges, 1)};
+        --scene-middle: #{nth($ranges, 2)};
+        --scene-near: #{nth($ranges, 3)};
+        --scene-lit: #{$lit};
+        --scene-shaded: #{$shaded};
+        --scene-graphene: #{$graphene};
+        --scene-glow: #{$glow};
+        --scene-glow-soft: #{rgba($glow, 0.7)};
+        --scene-glow-end: #{rgba($glow, 0)};
+        --scene-edge: #{$edge};
+        --scene-panel-ring: #{rgba($lit, 0.35)};
+    }
+
+    @each $facet in $facets {
+        .home-crystal__facet-#{index($facets, $facet) - 1} {
+            fill: $facet;
+        }
+    }
+}
+
+@include home-scene-skin(
+    $sky: (#d5e2f3, #eef3f8, #fdf6ea),
+    $ranges: (#c3d4e8, #93b0d1, #5b83b3),
+    $lit: #fff,
+    $shaded: #0b2a66,
+    $graphene: #33609c,
+    $glow: #fffdf8,
+    $facets: (#f4faff, #cfe2f5, #9fc3e6, #6b9cd0, #3f74b3, #245596, #153c78),
+    $edge: #fff
+);
+
+@include color-mode(dark) {
+    @include home-scene-skin(
+        $sky: (#171b1f, #20282c, #2f3b3a),
+        $ranges: (#34434a, #28383f, #1c2a31),
+        $lit: $link-color-dark,
+        $shaded: #060a0d,
+        $graphene: $link-color-dark,
+        $glow: #2a3332,
+        $facets: (#dcefe5, #a9cdbb, #7dab9c, #54827c, #38615f, #264746, #193332),
+        $edge: #e9fff4
+    );
+}
+
+// The sky starts where the header starts: the header drops its own
+// background on the home page and the hero paints it for both
 .navbar.site-header.site-header--seamless {
     background: none;
     box-shadow: none;
@@ -402,68 +453,27 @@ h1.page-hero__title {
     padding: $home-hero-space calc(var(--bs-gutter-x) * 0.5) 0;
 
     // Painted under the header, which comes before the hero and stays on top
-    &::before,
-    &::after {
+    &::before {
         content: "";
         position: absolute;
-        top: -$home-header-height;
-        right: 0;
-        bottom: 0;
-        left: 0;
+        inset: (-$home-header-height) 0 0;
         z-index: -1;
+        background-image: linear-gradient(
+            var(--scene-sky-top),
+            var(--scene-sky-middle) 30%,
+            var(--scene-sky-horizon) 58%,
+            var(--home-page) 92%
+        );
         pointer-events: none;
     }
-
-    &::before {
-        background-color: var(--home-band-edge);
-        background-image: linear-gradient(
-            var(--home-band-top),
-            var(--home-band-edge) $home-header-height,
-            var(--home-band-soft) 60%,
-            var(--home-page)
-        );
-    }
-}
-
-// The lattice fades to the left as on the header and also toward the page.
-// Browsers unable to intersect two masks skip it; the band remains.
-// hero-lattice.js reads the visible part of this mask as fractions of the
-// box (MASK): change both together.
-@supports (mask-composite: intersect) {
-    .home-hero::after,
-    .home-hero__lattice {
-        mask-image: linear-gradient(to right, transparent 40%, #000 95%), linear-gradient(#000 20%, transparent 75%);
-        mask-composite: intersect;
-    }
-
-    .home-hero::after {
-        background-image: var(--home-lattice);
-    }
-
-    // The animated lattice (hero-lattice.js) replaces the still one once it
-    // has drawn its first frame, so nothing flashes in between
-    .home-hero--animated::after {
-        content: none;
-    }
-}
-
-// Same box as the still lattice; a canvas is not stretched by its offsets
-.home-hero__lattice {
-    position: absolute;
-    top: -$home-header-height;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: calc(100% + #{$home-header-height});
-    pointer-events: none;
 }
 
 // On a wide screen the hero fills the first screen, so taller monitors give
 // it more air instead of showing the next section under a squeezed opening.
 // Where it already overflows the screen (laptops, phones) this changes
-// nothing. The services strip then ends as far above the fold as the hero
-// starts below the header. Capped so a portrait or very tall monitor does not stretch it
-// past the point where the text and the strip stop reading as one block.
+// nothing. The services panel then ends as far above the fold as the hero
+// starts below the header. Capped so a portrait or very tall monitor does not
+// stretch it past the point where the text and the panel read as one block.
 @media (min-width: $home-breakpoint-lg) {
     .home-hero {
         display: flex;
@@ -478,109 +488,203 @@ h1.page-hero__title {
         }
     }
 
-    .home-hero__layout {
-        flex-grow: 1;
-        align-content: center;
+    // Auto margins share the spare height above and below the text
+    .home-hero__intro {
+        margin-block: auto;
     }
 }
 
-.home-hero__layout {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 3.5rem);
-    align-items: center;
+// The landscape: ranges rising at both sides and a graphene sheet as the
+// valley floor. It stops short of the panel's foot and fades into the page.
+.home-scene {
+    position: absolute;
+    inset: (-$home-header-height) 0 5rem;
+    z-index: -1;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+    pointer-events: none;
 
-    @media (min-width: $home-breakpoint-lg) {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        gap: 4rem;
+    // Light behind the text, which keeps it readable where the ranges pass
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: min(80rem, 135%);
+        height: 88%;
+        background-image: radial-gradient(
+            closest-side,
+            var(--scene-glow) 35%,
+            var(--scene-glow-soft) 62%,
+            var(--scene-glow-end)
+        );
+        transform: translateX(-50%);
+    }
+}
+
+.home-scene__landscape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+// hero-parallax.js sets the shift, between -0.5 and 0.5: near layers move more
+.home-scene__layer {
+    transform: translateX(calc(var(--home-scene-shift, 0) * var(--scene-travel)));
+    transition: transform 0.5s ease-out;
+}
+
+.home-scene__layer--far {
+    --scene-travel: -9px;
+}
+
+.home-scene__layer--middle {
+    --scene-travel: -18px;
+}
+
+.home-scene__layer--near {
+    --scene-travel: -29px;
+}
+
+.home-scene__range--far {
+    fill: var(--scene-far);
+}
+
+.home-scene__range--middle {
+    fill: var(--scene-middle);
+}
+
+.home-scene__range--near {
+    fill: var(--scene-near);
+}
+
+.home-scene__shade {
+    fill: var(--scene-shaded);
+    opacity: 0.13;
+}
+
+.home-scene__light {
+    fill: var(--scene-lit);
+    opacity: 0.2;
+}
+
+.home-scene__graphene {
+    fill: none;
+    stroke: var(--scene-graphene);
+    stroke-width: 1.1;
+    opacity: 0.28;
+}
+
+// Wide enough for the French title to hold in two lines
+.home-hero__intro {
+    width: 100%;
+    max-width: 72rem;
+    text-align: center;
+
+    .home-eyebrow,
+    .home-actions {
+        justify-content: center;
+    }
+
+    // Glass-like: the light catches the top of the button
+    .home-button--primary {
+        background-image: linear-gradient(rgba(#fff, 0.18), rgba(#fff, 0) 55%);
+        box-shadow:
+            inset 0 1px rgba(#fff, 0.3),
+            0 0.75rem 1.5rem -0.75rem var(--home-accent);
+    }
+
+    .home-button--secondary:not(:hover, :focus-visible) {
+        background-color: var(--scene-glow-soft);
     }
 }
 
 h1.home-hero__title {
     margin: 0 0 1.25rem;
-    font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    font-family: $font-family-body;
+    font-size: clamp(2.375rem, 1.3rem + 3.4vw, 4.375rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
 
     em {
-        font-style: normal;
         color: var(--home-accent);
     }
 }
 
 .home-hero__text {
-    max-width: 40rem;
-    margin: 0 0 2rem;
+    max-width: 42rem;
+    margin: 0 auto 2rem;
+    font-family: $font-family-ui;
     font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
     line-height: 1.55;
-    color: var(--home-muted);
-
-    a {
-        color: var(--home-accent);
-    }
+    text-wrap: pretty;
 }
 
-// Fine print under the buttons: it answers "is this for me?" without
-// competing with them
-.home-hero__audience {
-    max-width: 40rem;
-    margin: 1.25rem 0 0;
-    font-family: $font-family-ui;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--home-muted);
-}
-
-// The logo sits beside the text once the layout has a second column to give
-// it; below that, a lower row would only repeat the diamond mark already in
-// the header, so it disappears rather than falling into its own row.
-.home-hero__figure {
-    display: none;
-
-    @media (min-width: $home-breakpoint-lg) {
-        display: block;
-        width: 100%;
-    }
-}
-
-.home-hero__image {
-    display: block;
+// The services and who may use them, in one panel at the foot of the hero
+.home-hero__services {
+    position: relative;
     width: 100%;
-    height: auto;
+    margin-top: clamp(5rem, 9vw, 8rem);
 }
 
-.home-hero__image--dark {
-    display: none;
-}
-
-@include color-mode(dark) {
-    .home-hero__image--light {
-        display: none;
-    }
-
-    .home-hero__image--dark {
-        display: block;
-    }
-}
-
-.home-hero__caption {
-    margin-top: 1rem;
-    font-family: $font-family-ui;
-    font-size: 0.875rem;
-    text-align: center;
-    color: var(--home-muted);
-}
-
-// The four services, one strip of links under the hero
-.home-shortcuts {
-    display: grid;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding: 0.5rem;
-    list-style: none;
+.home-hero__panel {
+    position: relative;
     background-color: var(--home-raised);
     border: 1px solid var(--home-border);
     border-radius: $home-radius;
-    box-shadow: 0 1.5rem 3rem -2.5rem var(--home-shadow);
+    box-shadow:
+        0 0 0 0.375rem var(--scene-panel-ring),
+        0 2.5rem 4rem -2.5rem var(--home-shadow);
+}
+
+// Crystals growing from behind the panel, which hides their foot
+.home-crystal {
+    position: absolute;
+    bottom: calc(100% - 1rem);
+    width: 7.5rem;
+    pointer-events: none;
+
+    @media (min-width: $home-breakpoint-lg) {
+        width: 18rem;
+    }
+}
+
+.home-crystal--start {
+    left: 0.5rem;
+
+    @media (min-width: $home-breakpoint-lg) {
+        left: -1rem;
+    }
+}
+
+// Mirrored and smaller, so the two do not read as copies
+.home-crystal--end {
+    right: 0.5rem;
+    transform: scaleX(-1);
+
+    @media (min-width: $home-breakpoint-lg) {
+        right: -1rem;
+        width: 14rem;
+    }
+}
+
+.home-crystal__edge {
+    fill: none;
+    stroke: var(--scene-edge);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    opacity: 0.75;
+}
+
+.home-shortcuts {
+    display: grid;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
 
     @media (min-width: $home-breakpoint-sm) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -596,6 +700,7 @@ h1.home-hero__title {
     display: flex;
     gap: 0.875rem;
     align-items: flex-start;
+    margin: 0;
     padding: 1rem;
     border-radius: $home-radius-small;
     transition: background-color 0.2s ease-out;
@@ -648,6 +753,49 @@ a.home-shortcut__link {
     margin: 0.125rem 0 0;
     font-size: 0.9375rem;
     line-height: 1.45;
+    color: var(--home-muted);
+}
+
+// Who may use what: it answers "is this for me?" without competing with the
+// buttons
+.home-access {
+    display: grid;
+    gap: 0.75rem 2.5rem;
+    margin: 0;
+    padding: 1rem 1.5rem;
+    list-style: none;
+    border-top: 1px solid var(--home-border);
+
+    @media (min-width: $home-breakpoint-md) {
+        grid-template-columns: repeat(2, auto);
+        justify-content: space-around;
+    }
+}
+
+.home-access__item {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    margin: 0;
+    font-family: $font-family-ui;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+.home-access__icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--home-accent);
+}
+
+.home-access__title {
+    margin: 0;
+    font-weight: 600;
+}
+
+.home-access__text {
+    margin: 0;
     color: var(--home-muted);
 }
 
@@ -1478,8 +1626,7 @@ details.home-faq__item {
     padding-bottom: $home-footer-space;
 }
 
-// Tinted like the header band and crossed by the same lattice, the panel
-// closes the page as the hero opened it
+// Tinted and crossed by the lattice like the header of the other pages
 .home-contact__panel {
     position: relative;
     isolation: isolate;
@@ -1535,6 +1682,8 @@ h2.home-contact__title {
     .home-card__arrow,
     .home-more-link__icon,
     .home-faq__marker,
+    .home-scene__layer,
+    .home-shortcut,
     .scale-ruler__link::before {
         transition: none;
     }

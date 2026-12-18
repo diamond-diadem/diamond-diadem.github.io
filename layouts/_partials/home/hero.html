@@ -1,41 +1,53 @@
 {{- /*
-  Home page opening: what DIAMOND does and for whom, next to the DIAMOND
-  logo, followed by links down to the home sections presenting its four
-  services. The section draws the header band down behind itself, so the
-  header and the hero read as one.
+  Home page opening: what DIAMOND does and for whom, in front of a landscape
+  of crystals, then a panel with links to its four services and who may use
+  them. The section draws its sky up behind the header, so the two read as one.
 
   @param {page} . The home page; texts come from its "hero" front matter.
 */ -}}
 {{- with .Params.hero -}}
 <section class="home-hero" aria-labelledby="home-hero-title">
-  <div class="home-container home-hero__layout">
-    <div class="home-hero__intro">
-      {{ with .eyebrow }}<p class="home-eyebrow">{{ . }}</p>{{ end }}
-      <h1 class="home-hero__title" id="home-hero-title">{{ .title | markdownify }}</h1>
-      {{ with .text }}<p class="home-hero__text">{{ . | markdownify }}</p>{{ end }}
-      {{ partial "home/actions.html" .actions }}
-      {{ with .audience }}<p class="home-hero__audience">{{ . | markdownify }}</p>{{ end }}
-    </div>
-    {{ with .image }}
-    <figure class="home-hero__figure">
-      {{ partial "home/hero-image.html" (dict "mode" "light" "alt" .alt) }}
-      {{ partial "home/hero-image.html" (dict "mode" "dark" "alt" .alt) }}
-      {{ with .caption }}<figcaption class="home-hero__caption">{{ . }}</figcaption>{{ end }}
-    </figure>
-    {{ end }}
+  <div class="home-scene">
+    {{ partial "home/icon.html" (dict "resource" (resources.Get "svgs/home/hero-landscape.svg") "class" "home-scene__landscape") }}
   </div>
-  {{ with .services }}
-  <ul class="home-container home-shortcuts" role="list">
-    {{- range . }}
-    <li class="home-shortcut">
-      {{ partial "home/icon.html" (dict "name" .icon "class" "home-shortcut__icon") }}
-      <div>
-        <a class="home-shortcut__link" href="#home-{{ .section }}">{{ .title }}</a>
-        <p class="home-shortcut__text">{{ .text }}</p>
-      </div>
-    </li>
-    {{- end }}
-  </ul>
-  {{ end }}
+  <div class="home-container home-hero__intro">
+    {{ with .eyebrow }}<p class="home-eyebrow">{{ . }}</p>{{ end }}
+    <h1 class="home-hero__title" id="home-hero-title">{{ .title | markdownify }}</h1>
+    {{ with .text }}<p class="home-hero__text">{{ . | markdownify }}</p>{{ end }}
+    {{ partial "home/actions.html" .actions }}
+  </div>
+  <div class="home-container home-hero__services">
+    {{- $crystals := resources.Get "svgs/home/hero-crystals.svg" }}
+    {{ partial "home/icon.html" (dict "resource" $crystals "class" "home-crystal home-crystal--start") }}
+    {{ partial "home/icon.html" (dict "resource" $crystals "class" "home-crystal home-crystal--end") }}
+    <div class="home-hero__panel">
+      {{ with .services }}
+      <ul class="home-shortcuts" role="list">
+        {{- range . }}
+        <li class="home-shortcut">
+          {{ partial "home/icon.html" (dict "name" .icon "class" "home-shortcut__icon") }}
+          <div>
+            <a class="home-shortcut__link" href="{{ partial "home/page-url.html" .page }}">{{ .title }}</a>
+            <p class="home-shortcut__text">{{ .text }}</p>
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+      {{ end }}
+      {{ with .access }}
+      <ul class="home-access" role="list">
+        {{- range . }}
+        <li class="home-access__item">
+          {{ partial "home/icon.html" (dict "name" .icon "class" "home-access__icon") }}
+          <div>
+            <p class="home-access__title">{{ .title }}</p>
+            <p class="home-access__text">{{ .text }}</p>
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+      {{ end }}
+    </div>
+  </div>
 </section>
 {{- end -}}

@@ -11,44 +11,40 @@ seo:
 
 hero:
   eyebrow: The digital platform of PEPR DIADEM
-  title: "*Digital tools* to accelerate research in materials science"
-  # title: Digital tools to accelerate research in *materials science*
+  title: "*Digital tools* to accelerate materials science"
   text: >-
-    We provide digital tools and technical support to assist with your research
-    in materials science: ready-to-use codes and software; reproducible workflows;
-    an infrastructure to help you deposit, organize, retrieve and analyze your data;
-    and related documentation.
+    Ready-to-use codes, reproducible workflows and a platform for your data,
+    with technical support.
   actions:
     - label: Ask for help
       page: /contact
     - label: Read the docs
       page: /documentation
-  # Who may use what, so that no visitor has to write in to find out
-  audience: >-
-    Codes, workflows, notebooks and documentation are open to everyone.
-    PEPR DIADEM members have priority for direct support and access to the data
-    platform.
-  image:
-    alt: >-
-      DIAMOND logo: a diamond linking accelerated design, databases and AI,
-      and codes and workflows
   services:
     - icon: tabler-icons/outline/box
       title: Containerized codes
       text: Ready-to-use versions of the codes you use.
-      section: codes
+      page: /codes
     - icon: tabler-icons/outline/route
       title: Workflows
       text: Automated, traceable simulation pipelines.
-      section: workflows
+      page: /workflows
     - icon: tabler-icons/outline/notebook
       title: ML notebooks
       text: Machine learning applied to materials data.
-      section: notebooks
+      page: /notebooks
     - icon: tabler-icons/outline/database
       title: Data
       text: Store, share and analyze your data.
-      section: data
+      page: /data
+  # Who may use what, so that no visitor has to write in to find out
+  access:
+    - icon: tabler-icons/outline/world
+      title: Open to everyone
+      text: Codes, workflows, notebooks and documentation
+    - icon: tabler-icons/outline/users-group
+      title: Priority to PEPR DIADEM members
+      text: Direct support and the data platform
 
 codes:
   eyebrow: Containerized codes

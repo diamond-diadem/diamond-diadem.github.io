@@ -15,7 +15,9 @@
     min-width: 2.25rem;
     padding: 0.4rem 0.6rem;
     border-radius: 50rem;
-    color: $body-secondary-color;
+    // The secondary text color alone falls under AA on the track: 3.6:1 over
+    // the home sky, 4:1 over the header band. This gives at least 5.5:1.
+    color: mix($body-color, $body-secondary-color, 30%);
     text-align: center;
     text-decoration: none;
     transition:

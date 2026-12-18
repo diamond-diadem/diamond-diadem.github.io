@@ -12,44 +12,40 @@ seo:
 
 hero:
   eyebrow: La plateforme numérique du PEPR DIADEM
-  title: Des *outils numériques* pour accélérer la recherche en science des matériaux
-  # title: Des outils numériques pour accélérer la recherche en *science des matériaux*
+  title: Des *outils numériques* pour accélérer la science des matériaux
   text: >-
-    Nous mettons à votre disposition des outils numériques et un soutien technique au
-    service de vos recherches en science des matériaux : des codes et logiciels prêts
-    à l’emploi ; des « workflows » reproductibles ; une infrastructure pour vous permettre
-    de déposer, organiser, retrouver et analyser vos données ; ainsi que la documentation correspondante.
+    Des codes prêts à l’emploi, des workflows reproductibles et une plateforme
+    pour vos données, avec un accompagnement technique.
   actions:
     - label: Demander de l'aide
       page: /contact
     - label: Documentation
       page: /documentation
-  # Who may use what, so that no visitor has to write in to find out
-  audience: >-
-    Codes, workflows, notebooks et documentation sont ouverts à tous.
-    L’accompagnement direct et l’accès à la plateforme de données sont
-    prioritaires pour les membres du PEPR DIADEM.
-  image:
-    alt: >-
-      Logo de DIAMOND : un diamant reliant design accéléré, bases de
-      données et IA, et codes et workflows
   services:
     - icon: tabler-icons/outline/box
       title: Codes conteneurisés
       text: Des versions prêtes à l’emploi des codes que vous utilisez.
-      section: codes
+      page: /codes
     - icon: tabler-icons/outline/route
       title: Workflows
       text: Des chaînes de simulation automatisées et traçables.
-      section: workflows
+      page: /workflows
     - icon: tabler-icons/outline/notebook
       title: Notebooks ML
       text: L’apprentissage automatique appliqué aux données sur les matériaux.
-      section: notebooks
+      page: /notebooks
     - icon: tabler-icons/outline/database
       title: Données
       text: Stockez, partagez et analysez vos données.
-      section: data
+      page: /data
+  # Qui peut utiliser quoi, pour que personne n'ait à écrire pour le savoir
+  access:
+    - icon: tabler-icons/outline/world
+      title: Ouvert à tous
+      text: Codes, workflows, notebooks et documentation
+    - icon: tabler-icons/outline/users-group
+      title: Priorité aux membres du PEPR DIADEM
+      text: Accompagnement direct et plateforme de données
 
 codes:
   eyebrow: Codes conteneurisés

@@ -272,61 +272,55 @@ animation and the "close on outside click / Escape / focus out" need it.
 
 **Decision.** From `lg` (1000px) up, the hero is at least as tall as the
 screen below the header, minus the air it keeps above itself, capped at 64rem;
-the text and logo are centred in it and the services strip sits at its foot.
+the text is centred in it and the services panel sits at its foot.
 
 **Why.** The hero was sized by its content, which fills a laptop screen but
 leaves it squeezed at the top of a large monitor, with the next section
 showing under it. Filling the screen changes nothing where the content is
 already taller than the screen (laptops, phones, where it is not applied at
 all). The cap stops a portrait or very tall monitor from pulling the text and
-the strip so far apart that they stop reading as one block. `100svh` is used
+the panel so far apart that they stop reading as one block. `100svh` is used
 where supported, so mobile browser bars are not counted; `100vh` is the
 fallback.
 
 **Where in the code.** `.home-hero` in `assets/scss/diamond/_home.scss`.
 
-## The home hero lattice crystallises
+## The home hero is a crystal landscape
 
-**Decision.** The honeycomb behind the home hero is animated, chosen in
-November 2026 among five prototypes (light pulses, lattice vibrations,
-crystallisation, hexagonal flakes, Stone–Wales defects). A patch of the
-lattice melts every 3.5 to 8 seconds, at random: its atoms leave their sites
-and drift as a gas, and the bonds break. Then it grows back from a nucleus,
-each atom flashing as it locks into its site. Every fourth melt takes the
-whole visible lattice and regrows it from three nuclei. It always ends as
-the perfect honeycomb. The cursor acts as heat: moving it pushes atoms aside
-and melts a trail, which recrystallises behind it from its edges inward. A
-click or tap outside links and buttons melts a patch.
+**Decision.** The hero shows a short title and one sentence, centred in front
+of a drawn landscape: faceted mountains at both sides, a graphene sheet as the
+valley floor, and crystals growing from behind the services panel. Chosen in
+December 2026 among ten prototypes (index, demonstration, mosaic, polycrystal,
+diffraction pattern, journal plate, energy landscape...). The composition
+follows statamic.com's hero: scenery framing the title, light behind the text,
+objects meeting the panel, a slight parallax. The subject is ours, and
+soberer.
 
-The logo stays still. A twist of its hexagon frame around the gem was
-tried and dropped: a second moving element made the hero too busy, and
-turning a flat frame reads as a rotation, not a torsion. The lattice is
-the hero's only motion.
+**Why.** The eye went to the large logo before the title, though the header
+already shows the gem, and the paragraph repeated the services listed right
+below it. Management also found the title too long and the logo too loaded.
+So the title loses "research in" (French: "la recherche en"), the logo
+leaves, the paragraph becomes one sentence, and the note on who may use what
+becomes two labelled entries in the panel (`hero.access`).
 
-**Why.** The lattice is the site's image of a material. Melting and
-regrowing shows what DIAMOND's users simulate, and it settles back to the
-still lattice, so most of the time the hero looks as it did before.
+An earlier title, "You focus on the research. We take care of the technical
+side", was dropped for sounding too commercial for a public project.
 
-**Progressive enhancement and accessibility.** The still CSS lattice
-(`.home-hero::after`) is unchanged. It stays for visitors without
-JavaScript, in browsers that cannot intersect two masks, and under
-`prefers-reduced-motion: reduce`. If that setting is turned on while the
-page is open, the animation stops and the CSS lattice returns. The script
-adds a canvas, hidden from assistive technologies, under the same mask. It
-hides the CSS lattice only after its first frame, so nothing flashes. The
-canvas reads `--home-accent`, so it follows the theme toggle. It draws only
-where the mask lets it show, and stops drawing while the crystal is still,
-while the hero is off screen and while the tab is hidden. The cursor
-effects apply only to mouse and pen pointers, so scrolling on touch screens
-is never blocked.
+**It replaces the animated lattice** (a canvas honeycomb that melted and
+recrystallised, November 2026): motion behind the text competed with it. The
+only motion left is the parallax, a few pixels following the mouse.
 
-**Custom over Doks.** Doks has no canvas animation, so this is custom.
+**Progressive enhancement and accessibility.** The scene is inline SVG
+colored by CSS custom properties, so it follows the theme toggle, loads no
+image and is hidden from assistive technologies. Without JavaScript, on touch
+screens and under `prefers-reduced-motion: reduce` it stays still. The light
+behind the text keeps its contrast where the mountains pass.
 
-**Where in the code.** `assets/js/diamond/hero-lattice.js` (timings in
-`RHYTHM`, `MELT`, `HEAT`), loaded on the home page only from
-`footer/script-footer-custom.html`; `.home-hero__lattice` and
-`.home-hero--animated` in `_home.scss`. The script's `MASK` copies the
-mask's stops: change both together.
+**Custom over Doks.** Doks has no illustrated hero, so this is custom.
+
+**Where in the code.** `home/hero.html`; `assets/svgs/home/hero-landscape.svg`
+and `hero-crystals.svg`; colors in the `home-scene-skin` mixin of
+`_home.scss`; `assets/js/diamond/hero-parallax.js`.
 
 ## Home services are introduced by a schema, not a paragraph
 
@@ -386,21 +380,19 @@ Text and diagram are of similar height, so the columns now balance.
 and side (ML notebooks mirrored); untinted sections that follow each other
 share a single gap.
 
-## The home shortcuts scroll down the page
+## The home shortcuts lead to the services' pages
 
-**Decision.** The four shortcuts under the home hero lead to the section of
-the home page presenting each service (`#home-<section>`), not to the
-service's own page; each section's closing link goes there. Databases comes
-last, both among the shortcuts and among the sections, so the two read in the
-same order.
+**Decision.** The four shortcuts in the home hero lead to each service's own
+page (`/codes`, `/workflows`, `/notebooks`, `/data`). Until December 2026 they
+scrolled down to the home section presenting the service. Data comes last,
+both among the shortcuts and among the sections, so the two read in the same
+order.
 
-**No script.** They are plain anchors, and the visible scroll is Bootstrap's
-smooth scrolling, already part of the theme: it works without JavaScript, and
-visitors who ask for reduced motion jump straight to the section.
+**Why.** A visitor who already knows what they want gets there in one click;
+the others meet the sections by scrolling.
 
-**Where in the code.** `section` of each entry of `hero.services` in the home
-front matter, `home/hero.html`; the ids are set in `home/codes.html` and
-`home/service.html`.
+**Where in the code.** `page` of each entry of `hero.services` in the home
+front matter, `home/hero.html`.
 
 ## Authors link to the team, forgiving how their name is written
 

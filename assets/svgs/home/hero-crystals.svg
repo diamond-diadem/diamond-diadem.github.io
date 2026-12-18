@@ -1,0 +1,58 @@
+<svg class="home-crystal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310">
+  <path class="home-crystal__facet-3" d="M128 306L82 145L98 153L141 303Z"/>
+  <path class="home-crystal__facet-2" d="M141 303L98 153L118 143L161 297Z"/>
+  <path class="home-crystal__facet-5" d="M161 297L118 143L124 126L172 294Z"/>
+  <path class="home-crystal__facet-2" d="M82 145L94 98L98 153Z"/>
+  <path class="home-crystal__facet-4" d="M98 153L94 98L118 143Z"/>
+  <path class="home-crystal__facet-6" d="M118 143L94 98L124 126Z"/>
+  <path class="home-crystal__edge" d="M141 303L98 153L94 98L118 143"/>
+  <path class="home-crystal__facet-2" d="M174 302L162 74L182 90L193 301Z"/>
+  <path class="home-crystal__facet-1" d="M193 301L182 90L210 83L221 299Z"/>
+  <path class="home-crystal__facet-4" d="M221 299L210 83L224 62L236 298Z"/>
+  <path class="home-crystal__facet-1" d="M162 74L193 15L182 90Z"/>
+  <path class="home-crystal__facet-3" d="M182 90L193 15L210 83Z"/>
+  <path class="home-crystal__facet-5" d="M210 83L193 15L224 62Z"/>
+  <path class="home-crystal__edge" d="M193 301L182 90L193 15L210 83"/>
+  <path class="home-crystal__facet-3" d="M244 296L281 137L292 152L258 300Z"/>
+  <path class="home-crystal__facet-2" d="M258 300L292 152L316 153L281 305Z"/>
+  <path class="home-crystal__facet-5" d="M281 305L316 153L331 142L292 308Z"/>
+  <path class="home-crystal__facet-2" d="M281 137L316 103L292 152Z"/>
+  <path class="home-crystal__facet-4" d="M292 152L316 103L316 153Z"/>
+  <path class="home-crystal__facet-6" d="M316 153L316 103L331 142Z"/>
+  <path class="home-crystal__edge" d="M258 300L292 152L316 103L316 153"/>
+  <path class="home-crystal__facet-4" d="M89 311L37 221L51 222L99 306Z"/>
+  <path class="home-crystal__facet-3" d="M99 306L51 222L64 212L113 297Z"/>
+  <path class="home-crystal__facet-6" d="M113 297L64 212L67 200L121 293Z"/>
+  <path class="home-crystal__facet-3" d="M37 221L41 189L51 222Z"/>
+  <path class="home-crystal__facet-5" d="M51 222L41 189L64 212Z"/>
+  <path class="home-crystal__facet-6" d="M64 212L41 189L67 200Z"/>
+  <path class="home-crystal__edge" d="M99 306L51 222L41 189L64 212"/>
+  <path class="home-crystal__facet-4" d="M301 295L350 199L357 212L311 301Z"/>
+  <path class="home-crystal__facet-3" d="M311 301L357 212L373 217L327 308Z"/>
+  <path class="home-crystal__facet-6" d="M327 308L373 217L386 213L335 313Z"/>
+  <path class="home-crystal__facet-3" d="M350 199L381 184L357 212Z"/>
+  <path class="home-crystal__facet-5" d="M357 212L381 184L373 217Z"/>
+  <path class="home-crystal__facet-6" d="M373 217L381 184L386 213Z"/>
+  <path class="home-crystal__edge" d="M311 301L357 212L381 184L373 217"/>
+  <path class="home-crystal__facet-1" d="M160 309L145 214L158 220L172 307Z"/>
+  <path class="home-crystal__facet-0" d="M172 307L158 220L176 214L190 304Z"/>
+  <path class="home-crystal__facet-3" d="M190 304L176 214L184 204L200 303Z"/>
+  <path class="home-crystal__facet-0" d="M145 214L163 187L158 220Z"/>
+  <path class="home-crystal__facet-2" d="M158 220L163 187L176 214Z"/>
+  <path class="home-crystal__facet-4" d="M176 214L163 187L184 204Z"/>
+  <path class="home-crystal__edge" d="M172 307L158 220L163 187L176 214"/>
+  <path class="home-crystal__facet-2" d="M216 306L229 186L241 197L229 307Z"/>
+  <path class="home-crystal__facet-1" d="M229 307L241 197L261 196L249 309Z"/>
+  <path class="home-crystal__facet-4" d="M249 309L261 196L273 186L260 310Z"/>
+  <path class="home-crystal__facet-1" d="M229 186L255 159L241 197Z"/>
+  <path class="home-crystal__facet-3" d="M241 197L255 159L261 196Z"/>
+  <path class="home-crystal__facet-5" d="M261 196L255 159L273 186Z"/>
+  <path class="home-crystal__edge" d="M229 307L241 197L255 159L261 196"/>
+  <path class="home-crystal__facet-1" d="M271 303L291 242L298 250L279 306Z"/>
+  <path class="home-crystal__facet-0" d="M279 306L298 250L311 253L292 310Z"/>
+  <path class="home-crystal__facet-3" d="M292 310L311 253L320 249L299 313Z"/>
+  <path class="home-crystal__facet-0" d="M291 242L311 232L298 250Z"/>
+  <path class="home-crystal__facet-2" d="M298 250L311 232L311 253Z"/>
+  <path class="home-crystal__facet-4" d="M311 253L311 232L320 249Z"/>
+  <path class="home-crystal__edge" d="M279 306L298 250L311 232L311 253"/>
+</svg>
