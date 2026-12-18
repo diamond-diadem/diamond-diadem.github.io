@@ -7,7 +7,7 @@ scale: atomic
 website: "https://www.lammps.org/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/lammps/usage" %}}) page.
 
 **Generic CPU Image**
 
@@ -37,10 +37,6 @@ LAMMPS is particularly well-suited for simulating complex physical phenomena suc
 The software supports a wide range of interatomic potentials and force fields, enabling researchers to accurately capture particle interactions in different materials. Moreover, LAMMPS provides a flexible and extensible framework, allowing users to implement custom models and algorithms tailored to their specific research needs.
 
 The [LAMMPS website](https://www.lammps.org/) provides a variety of information about the code. This includes links to an online version of [its manual](https://docs.lammps.org/Manual.html), an [online forum](https://www.lammps.org/forum.html) where users can post questions and engage in discussions about LAMMPS, and a [GitHub repository](https://github.com/lammps/lammps) where the entire development of LAMMPS is coordinated.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/lammps/usage" icon="tabler-icons/outline/package" >}}
 
 ## LAMMPS documentation
 

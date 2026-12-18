@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://www.opencalphad.com/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/opencalphad/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -31,10 +31,6 @@ The software provides a robust framework for researchers and engineers to develo
 OpenCalphad's user interface, although primarily command-line based, is designed for flexibility and efficiency. It supports scripting and batch processing, enabling automated workflows and large-scale calculations. The software is regularly updated, incorporating the latest advancements in thermodynamic theory and computational techniques.
 
 In summary, OpenCalphad is a powerful, open-source tool for thermodynamic modeling and simulation, providing essential capabilities for the analysis and prediction of material behavior in multi-component systems.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/opencalphad/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## OpenCalphad documentation
 

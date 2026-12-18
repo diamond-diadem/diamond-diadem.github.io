@@ -7,7 +7,7 @@ scale: atomic
 website: "https://github.com/iRASPA/RASPA2"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/raspa2/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **RASPA2** est un logiciel avancé conçu pour la simulation de l'adsorption et de la diffusion dans des matériaux poreux. Il est largement utilisé en chimie computationnelle et en science des matériaux pour des tâches telles que la modélisation de l'adsorption des gaz, les calculs de diffusion et l'évaluation des interactions moléculaires au sein de structures comme les cadres organométalliques (MOFs), les zéolithes et d'autres systèmes poreux. RASPA2 utilise des méthodes de Monte Carlo et de dynamique moléculaire pour explorer les propriétés thermodynamiques et de transport sous diverses conditions. Le logiciel prend en charge une variété de champs de force et permet une personnalisation des paramètres, ce qui le rend très polyvalent pour la recherche académique et industrielle. RASPA2 est open-source et écrit en C, avec une interface intuitive pour la configuration des simulations et le traitement des résultats.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/raspa2/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation RASPA2
 

@@ -7,7 +7,7 @@ scale: atomic
 website: "https://www.ovito.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/visualisation/ovito/usage" %}}).
 
 ```bash
 apptainer pull ovito.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/ovito.sif:latest
@@ -16,10 +16,6 @@ apptainer pull ovito.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/a
 Ovito est un logiciel de visualisation et d'analyse de données scientifiques, principalement utilisé dans le domaine de la simulation moléculaire et de la science des matériaux. Il offre des fonctionnalités avancées pour visualiser et interagir avec des ensembles de données complexes générés par des simulations numériques. Ovito prend en charge divers formats de fichiers de sortie de simulations, permettant aux chercheurs de visualiser et d'analyser les structures, les propriétés et les dynamiques des matériaux à l'échelle atomique ou moléculaire. En plus de ses capacités de visualisation, le logiciel propose également des outils d'analyse pour extraire des informations quantitatives à partir des données, facilitant ainsi la compréhension et l'interprétation des résultats de simulation.
 
 Ovito est développé, distribué, et pris en charge par OVITO GmbH, une start-up allemande. Ce logiciel a représenté un outil scientifique précieux dans plus de 10.000 études scientifiques jusqu'à aujourd'hui (~6 nouvelles publication par jour).
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/visualisation/ovito/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation Ovito
 

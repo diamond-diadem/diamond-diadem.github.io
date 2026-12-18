@@ -12,8 +12,9 @@
 {{- $authors := .Params.author -}}
 {{- if and $authors (not (reflect.IsSlice $authors)) }}{{ $authors = slice $authors }}{{ end -}}
 {{- $translations := .Translations -}}
-{{- $hasLastmod := gt .Lastmod.Year 1 -}}
+{{- /* Each language is named in itself, like the label before it */ -}}
 {{- $languageNames := dict "en" "English" "fr" "Français" -}}
+{{- $hasLastmod := gt .Lastmod.Year 1 -}}
 {{- if or $authors $hasLastmod $translations }}
 <p class="page-meta">
   <span class="page-meta__items">
@@ -35,10 +36,10 @@
   {{- with $translations }}
   <span class="page-meta__translations">
     <svg class="page-meta__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a12.5 12.5 0 0 1 0 18a12.5 12.5 0 0 1 0-18"></path></svg>
-    <span class="page-meta__label">{{ i18n "read_in" }}</span>
     <span class="page-meta__langs">
       {{- range $translation := . }}
-      <a class="page-meta__lang" href="{{ $translation.RelPermalink }}" hreflang="{{ $translation.Lang }}" lang="{{ $translation.Lang }}">{{ index $languageNames $translation.Lang | default $translation.Language.Label }}</a>
+      <span><span class="page-meta__label" lang="{{ $translation.Lang }}">{{ i18n (printf "available_in_%s" $translation.Lang) }}</span>
+      <a class="page-meta__lang" href="{{ $translation.RelPermalink }}" hreflang="{{ $translation.Lang }}" lang="{{ $translation.Lang }}">{{ index $languageNames $translation.Lang | default $translation.Language.Label }}</a></span>
       {{- end }}
     </span>
   </span>

@@ -52,6 +52,12 @@ $content-rail-inset-xxl: 3rem;
     }
 }
 
+// The "What is a container?" disclosure opens every code page: Doks' 0.5rem
+// margin leaves it touching the first paragraph, so it gets a paragraph's gap
+.article-body > details {
+    margin-bottom: 1rem;
+}
+
 // The text column fills its grid cell, so the wide figures and blocks inside
 // it can measure the room beside the text (see _content-images.scss); what
 // it holds keeps to the measure, centred, and the breadcrumb trail with it.

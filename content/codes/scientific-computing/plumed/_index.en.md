@@ -10,7 +10,7 @@ website: "https://www.plumed.org/"
 <h3 style="font-weight: 500;" align="center">The community-developed PLUgin for MolEcular Dynamics</h3>
 
 ---
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/plumed/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -32,10 +32,6 @@ The core functionality of PLUMED revolves around the calculation and manipulatio
 PLUMED is also equipped with a comprehensive set of analysis tools that allow for the post-processing of simulation data. This includes the calculation of free energy surfaces, reaction coordinates, and various thermodynamic properties. The software's modular architecture allows users to customize and extend its capabilities by adding new collective variables, biasing methods, or integrating it with other software packages.
 
 Additionally, PLUMED supports a scripting interface that enables users to set up and control complex simulation protocols, automating the workflow and reducing the potential for human error. The community-driven development of PLUMED ensures continuous updates and improvements, supported by extensive documentation and a robust user community that facilitates troubleshooting and knowledge sharing.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/plumed/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## PLUMED documentation
 

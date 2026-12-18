@@ -7,7 +7,7 @@ scale: atomic
 website: "https://www.ks.uiuc.edu/Research/vmd/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/visualisation/vmd/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -33,10 +33,6 @@ Beyond visualization, VMD provides robust tools for trajectory analysis, allowin
 VMD's functionality can be extended through its support for Tcl, Python, and Perl scripting languages. This extensibility allows users to develop custom analysis tools, automate repetitive tasks, and integrate VMD with other software packages to create complex workflows tailored to specific research needs. The program’s scripting capabilities are complemented by a comprehensive plugin architecture, which enables the addition of new features and tools developed by the community.
 
 Overall, VMD is a powerful and flexible tool for molecular visualization and analysis, widely used by researchers in computational biology, chemistry, and related fields. Its combination of high-quality visualization, extensive analysis tools, and scripting extensibility makes it an essential resource for the study and understanding of biomolecular systems.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/visualisation/vmd/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## VMD documentation
 

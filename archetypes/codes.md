@@ -23,7 +23,7 @@ draft: true
 toc: true # false hides the contents sidebar (it is also hidden on pages without headings)
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/<code-category>/<code-name>/usage" %}}) page.
 
 {{ printf "{{< tabs %q >}}" "apptainer_docker" }}
 {{ printf "{{< tab %q >}}" "Apptainer" }}

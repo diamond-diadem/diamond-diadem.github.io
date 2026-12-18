@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://fenicsproject.org/"
 ---
 
-## Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/fenics/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **FEniCS** is an open-source software platform designed for the numerical solution of partial differential equations (PDEs) using finite element methods. It provides a comprehensive environment for defining, discretizing, and solving complex problems in applied mathematics, physics, and engineering. FEniCS adopts an automated approach that allows users to specify high-level mathematical equations while leveraging efficient, optimized computations. The software comprises several integrated modules, including **DOLFIN**, a library for computation and mesh handling, and **UFL**, a language for defining weak forms. It is primarily written in C++ with user-friendly Python interfaces and supports parallel computing environments.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/fenics/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## FEniCS documentation
 

@@ -7,7 +7,7 @@ scale: atomic
 website: "https://www.lammps.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/lammps/usage" %}}).
 
 **Image générique pour CPU**
 
@@ -37,10 +37,6 @@ LAMMPS est particulièrement adapté pour simuler des phénomènes physiques com
 Le logiciel prend en charge une large gamme de potentiels interatomiques et de champs de force, permettant aux chercheurs de capturer avec précision les interactions entre les particules dans différents matériaux. De plus, LAMMPS offre un cadre flexible et extensible, permettant aux utilisateurs d'implémenter des modèles et des algorithmes personnalisés adaptés à leurs besoins de recherche spécifiques.
 
 Le [site web de LAMMPS](https://www.lammps.org/) offre une variété d'informations à propos du code. Cela inclut des liens vers une version en ligne de [son manuel](https://docs.lammps.org/Manual.html), un [forum en ligne](https://www.lammps.org/forum.html), où les utilisateurs peuvent poster des questions et échanger au sujet de LAMMPS, et un [dépôt GitHub](https://github.com/lammps/lammps) où l'ensemble du développement de LAMMPS est coordonné.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/lammps/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation LAMMPS
 

@@ -7,7 +7,7 @@ scale: atomic
 website: "https://github.com/jpcroc/NDM"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/ndm/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -37,10 +37,6 @@ Le code est parallélisé en MPI. La parallélisation du code repose sur une dé
 Exécutable **NDM** : `/bin/rundm90_ndm_mpi`
 
 L'image **NDM** est compilée avec la librairie **MKL** distribuée par Intel et le compilateur **GNU**.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/ndm/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation NDM
 

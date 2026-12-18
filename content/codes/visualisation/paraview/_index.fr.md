@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://www.paraview.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/visualisation/paraview/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -25,10 +25,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 ParaView est un logiciel open-source dédié à la visualisation et à l'analyse de données scientifiques. Il offre une plateforme puissante pour la visualisation 3D, la manipulation de jeux de données volumineux et la création d'images interactives. Développé principalement pour les applications en ingénierie, physique et sciences de la terre, ParaView prend en charge divers formats de données, notamment les maillages, les nuages de points et les ensembles de données structurées.
 
 Ce logiciel repose sur une architecture modulaire, ce qui permet aux utilisateurs de personnaliser leurs flux de travail en intégrant des modules et des extensions spécifiques à leurs besoins. ParaView offre des outils avancés de filtrage, de rendu et d'analyse, facilitant l'exploration approfondie des données complexes. Il est compatible avec plusieurs systèmes d'exploitation et peut être utilisé aussi bien pour des applications de recherche académique que pour des projets industriels nécessitant une visualisation scientifique sophistiquée.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/visualisation/paraview/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation ParaView
 
