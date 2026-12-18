@@ -7,11 +7,11 @@ scale: macroscopic
 website: "https://www.calculix.de/"
 ---
 
-### Retrieve the container image
+Below are the commands to download the container images. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/use/apptainer-image" %}}) page.
 
 CalculiX has two independent parts: CrunchiX and GraphiX.
 
-#### CrunchiX
+## CrunchiX
 
 {{< tabs "calculix-crunchix" >}}
 {{< tab "Apptainer" >}}
@@ -26,7 +26,7 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tab >}}
 {{< /tabs >}}
 
-#### GraphiX
+## GraphiX
 
 {{< tabs "calculix-graphix" >}}
 {{< tab "Apptainer" >}}

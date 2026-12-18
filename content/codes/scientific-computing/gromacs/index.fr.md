@@ -7,7 +7,7 @@ scale: atomic
 website: "https://gromacs.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Comment interagir avec une image Apptainer ?]({{% ref "/documentation/use/apptainer-image" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}

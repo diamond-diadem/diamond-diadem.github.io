@@ -10,7 +10,7 @@ website: "https://jp-minerals.org/vesta/"
 <h4 align="center">"<b>V</b>isualization for <b>E</b>lectronic and <b>ST</b>ructural <b>A</b>nalysis"</h4>
 
 ---
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/use/apptainer-image" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}

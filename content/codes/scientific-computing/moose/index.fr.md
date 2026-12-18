@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://mooseframework.inl.gov/"
 ---
 
-### Récupérez l'image de conteneur
+Voici les commandes pour télécharger les images des conteneurs. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Comment interagir avec une image Apptainer ?]({{% ref "/documentation/use/apptainer-image" %}}).
 
 Deux images de conteneur sont disponibles :
 
