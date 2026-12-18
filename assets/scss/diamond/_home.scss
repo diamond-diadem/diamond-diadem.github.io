@@ -78,6 +78,19 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
 // Buttons share the look of the links (button.home-button), for actions
 // that stay on the page, such as the cookie choices.
 
+// The serif speaks only in the large titles of the home page, at a light
+// weight; all the rest is in the sans-serif. A bold sans title over serif text
+// made each section a reversed copy of the hero.
+@mixin home-display-type {
+    font-family: $font-family-body;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.home-page {
+    font-family: $font-family-ui;
+}
+
 .home-container {
     max-width: $home-container-width;
     margin-inline: auto;
@@ -117,15 +130,16 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
 
 h2.home-section-header__title {
     margin: 0 0 1rem;
+    @include home-display-type;
     font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.12;
 }
 
 .home-section-header__text {
     margin: 0;
     font-size: 1.0625em;
+    line-height: 1.55;
+    text-wrap: pretty;
     color: var(--home-muted);
 }
 
@@ -596,11 +610,9 @@ h1.page-hero__title {
 
 h1.home-hero__title {
     margin: 0 0 1.25rem;
-    font-family: $font-family-body;
+    @include home-display-type;
     font-size: clamp(2.375rem, 1.3rem + 3.4vw, 4.375rem);
-    font-weight: 500;
     line-height: 1.04;
-    letter-spacing: -0.03em;
     text-wrap: balance;
 
     em {

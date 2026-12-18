@@ -177,11 +177,9 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
     // Set like the hero title
     .home-contact__title {
         max-width: 48rem;
-        font-family: $font-family-body;
+        @include home-display-type;
         font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
-        font-weight: 500;
         line-height: 1.08;
-        letter-spacing: -0.03em;
         text-wrap: balance;
     }
 }

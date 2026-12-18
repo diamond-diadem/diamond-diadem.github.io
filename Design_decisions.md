@@ -412,6 +412,24 @@ in the stylesheet: no request, script or animation.
 **Where in the code.** `assets/scss/diamond/_home-sections.scss`; `icon` of
 each section in the home front matter, `home/section-header.html`.
 
+## On the home page the serif is for large titles only
+
+**Decision.** The large titles of the home page (hero, sections, call to
+contact) are in Source Serif 4 at weight 500; everything else on that page,
+introductions, lists, cards and FAQ answers included, is in Source Sans 3.
+Other pages keep sans-serif headings over serif reading text.
+The footer, on every page, is entirely in the sans-serif, its description
+included.
+
+**Why.** The sections (December 2026) set a bold sans-serif title over a serif
+paragraph, under a sans-serif label: three changes of voice in a few lines,
+and the reverse of the hero just above. Readers found the combination
+unattractive. The hero's pairing was already liked, so the sections take it.
+The serif stays for long reading, which the home page has none of.
+
+**Where in the code.** The `home-display-type` mixin and `.home-page` in
+`assets/scss/diamond/_home.scss`.
+
 ## The home shortcuts lead to the services' pages
 
 **Decision.** The four shortcuts in the home hero lead to each service's own
