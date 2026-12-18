@@ -10,7 +10,7 @@ website: "https://openfoam.org/"
 ## Retrieve the container image
 
 ```bash
-apptainer pull openfoam.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/openfoam:latest
+apptainer pull openfoam14.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/openfoam14:latest
 ```
 
 OpenFOAM is an open-source computational fluid dynamics (CFD) software, mainly used to simulate and analyze fluid flows and heat transfer. It can solve complex problems involving turbulence, combustion, multiphase flows and thermal processes.
