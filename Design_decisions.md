@@ -301,7 +301,7 @@ already shows the gem, and the paragraph repeated the services listed right
 below it. Management also found the title too long and the logo too loaded.
 So the title loses "research in" (French: "la recherche en"), the logo
 leaves, the paragraph becomes one sentence, and the note on who may use what
-becomes two labelled entries in the panel (`hero.access`).
+becomes two labelled entries under the panel (`hero.access`).
 
 An earlier title, "You focus on the research. We take care of the technical
 side", was dropped for sounding too commercial for a public project.
@@ -321,6 +321,95 @@ behind the text keeps its contrast where the mountains pass.
 **Where in the code.** `home/hero.html`; `assets/svgs/home/hero-landscape.svg`
 and `hero-crystals.svg`; colors in the `home-scene-skin` mixin of
 `_home.scss`; `assets/js/diamond/hero-parallax.js`.
+
+## Who may use what sits under the hero's panel, on the page
+
+**Decision.** "Open to everyone" and "Priority to PEPR DIADEM members" are no
+longer a second row of the services panel (December 2026): they stand under
+it, on the plain page, on either side of a small diamond on a fading hairline.
+Below `md` they stack, without the diamond. The landscape fades out behind the
+panel, so nothing passes behind the text.
+
+**Why.** Everything in the panel is a link except this row, which looked like
+two more. Outside, it reads as a note, and the panel holds only the services.
+
+**Custom over Doks.** Doks has no such pair of notes, so this is custom.
+
+**Where in the code.** `.home-access` and `$home-access-room` (what the
+landscape leaves clear) in `assets/scss/diamond/_home.scss`; `home/hero.html`.
+
+## The header is only words on the sky
+
+**Decision.** The header has no background, edge or shadow of its own. Every
+page opens under the sky of the home hero, which dissolves into the page over
+24rem, behind the title. The menu is set at 17px, smaller than the text, with
+lighter icons and brand. The colored strip above the header is off
+(`headerBar: false`, a Doks option), and the titles of the FAQ and the news
+stand on the sky instead of in a tinted panel.
+
+**Why.** The header was a lavender band with a honeycomb and a shadow, from
+before the home page was redesigned: going from the home page to another one
+looked like changing sites. The model is Apple's restraint: one soft light
+ties the pages together, and the content comes first.
+
+**Tried and dropped (December 2026).** The sky in a band standing on the low
+ridge of the home page's sections: more decoration, where less was needed.
+
+**Progressive enhancement and accessibility.** One CSS gradient on `body`: no
+request, script or animation. Menu links have at least 8:1 on the sky, the
+muted text of the pages at least 5.3:1.
+
+**Custom over Doks.** Doks' header is a plain opaque bar, so this is custom.
+
+**Where in the code.** `assets/scss/diamond/_site-header.scss`, `.page-hero`
+in `_home.scss`; the sky's colors in `_scenery.scss`.
+
+## The hero's first button finds a solution, not a page
+
+**Decision.** The hero's buttons are "Find my solution", which opens a dialog,
+and "Ask for help", which leads to the contact page. "Read the docs" left the
+hero; the header keeps it. The dialog says "Tell us what brings you here" and
+offers, in this order: a search field, the services as square buttons worded as
+needs ("I'm looking for a code"), and a person to ask.
+
+**Why.** Visitors found that the page caught their attention, then turned
+informative and left them nothing to do. The dialog keeps the initiative with
+them. An assistant was the first idea, but the site is static and runs no AI.
+
+**It must evolve with the site.** A first version unfolded each question into
+hand-picked answers (codes by scale, guides by machine, workflows by subject).
+It was dropped the same day: every new page meant revisiting it. A list of quick
+questions went too, as it led to the same four pages as the buttons. Now the
+buttons come from `hero.services`, and the search lists pages
+by itself; only synonyms are written by hand, and they are optional.
+
+**A search that takes sentences.** The site search looks for words in pages; this
+one looks for the page that answers. It drops empty words ("how do I"), weighs
+rare words more, tolerates typos, and knows synonyms in both languages
+(`data/finder.yaml`). It only suggests codes, workflows, notebooks, guides, FAQ
+and service pages, six at most, and a code comes with its tutorial. Enter
+opens the first one.
+
+**No dead end.** The dialog always offers to search every page (the site search
+opens with the same words) and to ask for help: the words typed then open the
+message of the contact form, through session storage (listed in the privacy
+policy).
+
+**Progressive enhancement and accessibility.** Without JavaScript the button's
+link shows the dialog through `:target`, without the search field. With it, a native `<dialog>` holds the focus,
+closes on Escape and gives the focus back. Touch screens do not focus the field,
+whose keyboard would cover the buttons. Text is at least 4.5:1 in both color
+modes. `#solution-finder` opens it
+from a shared link.
+
+**Custom over Doks.** Doks' search modal only does full-text search. The dialog is
+native rather than Bootstrap's modal: the browser provides the same behavior, where
+a script importing that modal would load a second copy of Bootstrap, next to
+the one of the site search.
+
+**Where in the code.** `finder` and `hero.services` in the home front matter.
+`home/finder*.html`, `_solution-finder.scss`, `solution-finder.js` (dialog),
+`solution-finder-match.js` (matching, on top of `catalog-search-rank.js`).
 
 ## Home services are introduced by a schema, not a paragraph
 
@@ -712,7 +801,7 @@ embed, a storage key or changing a retention setting.
 **Decision.** Every page ends on a faceted mountain skyline whose foot is the
 dark ground holding the footer: the summary, the four link columns and the
 supporters strip, unchanged in content. The ground is navy in light mode and
-deep green in dark mode, with the header's lattice fading in on the right.
+deep green in dark mode, with a honeycomb lattice fading in on the right.
 The France 2030 logo is larger (6rem) so its small print can be read. The
 back-to-top button has a light ring that sets it off from the ground.
 

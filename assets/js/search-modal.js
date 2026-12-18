@@ -32,6 +32,19 @@ import { Modal } from 'bootstrap';
         triggerSearchRefresh();
     }
 
+    // Another search of the page hands its words over (solution-finder.js)
+    document.addEventListener('site-search', (event) => {
+        searchModal.addEventListener(
+            'shown.bs.modal',
+            () => {
+                searchInput.value = event.detail.query;
+                triggerSearchRefresh();
+            },
+            { once: true }
+        );
+        flexSearchModal.show();
+    });
+
     function triggerSearchRefresh() {
         searchInput.dispatchEvent(new Event('input', { bubbles: true }));
     }

@@ -17,27 +17,32 @@ hero:
     Des codes prêts à l’emploi, des workflows reproductibles et une plateforme
     pour vos données, avec un accompagnement technique.
   actions:
+    - label: Trouver ma solution
+      dialog: solution-finder
     - label: Demander de l'aide
       page: /contact
-    - label: Documentation
-      page: /documentation
+  # « need » est le texte du bouton du service dans la recherche de solution
   services:
     - icon: tabler-icons/outline/box
       title: Codes conteneurisés
       text: Des versions prêtes à l’emploi des codes que vous utilisez.
       page: /codes
+      need: Je cherche un code
     - icon: tabler-icons/outline/route
       title: Workflows
       text: Des chaînes de simulation automatisées et traçables.
       page: /workflows
+      need: Je voudrais un workflow
     - icon: tabler-icons/outline/notebook
       title: Notebooks ML
       text: L’apprentissage automatique appliqué aux données sur les matériaux.
       page: /notebooks
+      need: Je veux essayer l’apprentissage automatique
     - icon: tabler-icons/outline/database
       title: Données
       text: Stockez, partagez et analysez vos données.
       page: /data
+      need: J’ai des données à gérer
   # Qui peut utiliser quoi, pour que personne n'ait à écrire pour le savoir
   access:
     - icon: tabler-icons/outline/world
@@ -46,6 +51,20 @@ hero:
     - icon: tabler-icons/outline/users-group
       title: Priorité aux membres du PEPR DIADEM
       text: Accompagnement direct et plateforme de données
+
+# La fenêtre ouverte par « Trouver ma solution » : un champ de recherche, puis
+# les services de la page d'accueil ci-dessus, en boutons. Ce que trouve la recherche (codes, workflows, notebooks, guides et
+# FAQ) se met à jour seul ; des synonymes s'ajoutent dans data/finder.yaml.
+finder:
+  title: Dites-nous ce qui vous amène
+  searchLabel: Décrivez votre besoin
+  placeholder: "Dynamique moléculaire, diagramme de phases, Windows…"
+  empty: Rien ne correspond encore à ces mots. Essayez une méthode, un matériau ou le nom d’un code, ou posez-nous directement la question.
+  siteSearch: Chercher dans toutes les pages
+  help:
+    text: Vous ne trouvez pas ? Nos ingénieurs peuvent vous orienter.
+    label: Demander de l’aide
+    page: /contact
 
 codes:
   eyebrow: Codes conteneurisés

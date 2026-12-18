@@ -185,3 +185,17 @@ home_dock_label: Rubriques principales
 # not the page's: whoever switches reads it. One key per target language
 # (available_in_<lang>); the link itself is only the language's name.
 available_in_en: Available in
+
+### Recherche de solution de la page d'accueil ###
+finder_close: Fermer
+finder_kind_codes: Code
+finder_kind_workflows: Workflow
+finder_kind_notebooks: Notebook
+finder_kind_documentation: Guide
+finder_kind_faqs: FAQ
+finder_kind_page: Page
+finder_usage: Comment le lancer
+finder_count:
+  one: "{count} suggestion"
+  other: "{count} suggestions"
+contact_form_finder_message: "Je cherche : {query}"

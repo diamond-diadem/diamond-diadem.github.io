@@ -1,0 +1,425 @@
+// Solution finder (home/finder.html): the dialog behind the hero's first
+// button. A band of the hero's tint holds the title and the search field; the
+// services or the suggestions scroll under it, and the way to a person stays
+// in view at the foot. Phones give it the whole screen.
+// Colors are the home tokens (see home-skin in _home.scss).
+
+$finder-duration: 0.25s;
+$finder-top: clamp(2rem, 12vh, 10rem);
+$finder-gutter: clamp(1rem, 0.5rem + 2vw, 1.75rem);
+
+.solution-finder {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background-color: var(--home-raised);
+    // Focused by the browser when the link targets it, as a place, not a control
+    outline: none;
+    color: var(--home-text);
+    font-family: $font-family-ui;
+    font-size: 1.0625rem;
+
+    &[open] {
+        display: flex;
+    }
+
+    &::backdrop {
+        background-color: rgba($black, 0.45);
+    }
+
+    // The height is fixed so the panel does not jump as suggestions change. It
+    // grows once, downward, when a search starts: the field stays in place.
+    @include media-breakpoint-up(md) {
+        width: min(100% - 3rem, 46rem);
+        height: min(27.5rem, 100vh - #{$finder-top} - 2rem);
+        margin: $finder-top auto auto;
+        border: 1px solid var(--home-border);
+        border-radius: $home-radius;
+        box-shadow: 0 2rem 4rem -1.5rem rgba($black, 0.5);
+    }
+}
+
+@include media-breakpoint-up(md) {
+    .solution-finder:has([data-finder-needs][hidden]) {
+        height: min(42rem, 100vh - #{$finder-top} - 2rem);
+    }
+}
+
+// Without JS, or in browsers without dialogs, the button's link targets the
+// finder. Laid over the header, the drawers and the cookie banner.
+.solution-finder:not([data-enhanced]):target {
+    position: fixed;
+    z-index: 2050;
+    inset: 0;
+    display: flex;
+
+    @include media-breakpoint-up(md) {
+        box-shadow: 0 0 0 100vmax rgba($black, 0.45);
+    }
+}
+
+// The page behind stays still; the gutter keeps it from shifting sideways
+:root:has(.solution-finder[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .solution-finder[open],
+    .solution-finder[open]::backdrop {
+        animation: finder-fade-in $finder-duration ease-out both;
+    }
+
+    .solution-finder[open] .solution-finder__panel {
+        animation: finder-rise-in $finder-duration cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+}
+
+@keyframes finder-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes finder-rise-in {
+    from {
+        transform: translateY(0.75rem);
+    }
+}
+
+.solution-finder__panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.solution-finder__header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1rem $finder-gutter 1.25rem;
+    border-bottom: 1px solid var(--home-border);
+    background-image: linear-gradient(var(--home-band-top), var(--home-band-soft));
+}
+
+h2.solution-finder__title {
+    margin: 0;
+    color: var(--home-text);
+    @include home-display-type;
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    line-height: 1.15;
+
+    // Focused by script on touch screens, only to start reading from here
+    &:focus {
+        outline: none;
+    }
+}
+
+a.solution-finder__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.625rem;
+    border-radius: 50%;
+    color: var(--home-text);
+    transition: background-color 0.2s ease-out;
+
+    &:hover {
+        background-color: var(--home-accent-soft);
+        color: var(--home-accent);
+    }
+}
+
+.solution-finder__close-icon {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+.solution-finder__search {
+    position: relative;
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.solution-finder__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--home-accent);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.solution-finder__input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem 0.5rem 3.125rem;
+    border: 1px solid var(--home-accent);
+    border-radius: 999px;
+    background-color: var(--home-raised);
+    color: var(--home-text);
+    font-size: 1.125rem;
+    text-overflow: ellipsis;
+
+    &::placeholder {
+        color: var(--home-muted);
+        opacity: 1;
+    }
+}
+
+.solution-finder__body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 0.75rem calc(#{$finder-gutter} - 0.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.finder-needs,
+.finder-results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+        margin: 0;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Needs: square buttons with the icons of the hero's services. Two by two on
+// phones; a fifth service starts a new row.
+
+.finder-needs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.5rem;
+
+    @include media-breakpoint-up(sm) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+// Stretches the buttons of a row to the tallest one
+.finder-needs > li {
+    display: grid;
+}
+
+a.finder-need {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+    // Measured from the top, so the icons line up whatever the text's length
+    padding: 1.25rem 0.5rem 0.75rem;
+    // Square unless the text needs more
+    aspect-ratio: 1;
+    border: 1px solid var(--home-border);
+    border-radius: $home-radius;
+    color: var(--home-text);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    text-decoration: none;
+    transition:
+        border-color 0.2s ease-out,
+        background-color 0.2s ease-out;
+
+    &:hover {
+        border-color: var(--home-accent);
+        background-color: var(--home-accent-soft);
+        color: var(--home-accent);
+    }
+}
+
+.finder-need__icon {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.5625rem;
+    border-radius: $home-radius-small;
+    background-color: var(--home-accent-soft);
+    color: var(--home-accent);
+}
+
+// ---------------------------------------------------------------------------
+// Suggestions
+
+.finder-result {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 0.75rem 0.5rem;
+    border-radius: $home-radius-small;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &:hover {
+        background-color: var(--home-accent-soft);
+    }
+
+    // What Enter opens
+    &.is-first {
+        background-color: var(--home-accent-soft);
+    }
+}
+
+// The link covers its whole row
+a.finder-result__link {
+    color: var(--home-text);
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: $home-radius-small;
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+
+    &:focus-visible::after {
+        outline: 2px solid var(--home-accent);
+        outline-offset: -2px;
+    }
+}
+
+.finder-result__text {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+// Muted text falls to 4.3:1 on the tinted row in dark mode
+.finder-result:hover .finder-result__text,
+.finder-result.is-first .finder-result__text {
+    color: var(--home-text);
+}
+
+// Above the title on phones, in a column of its own on wider screens
+.finder-result__kind {
+    flex: 0 0 100%;
+    color: var(--home-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    @include media-breakpoint-up(sm) {
+        flex-basis: 5rem;
+    }
+}
+
+.finder-result__body {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
+// Above the link covering the row
+a.finder-result__usage {
+    position: relative;
+    z-index: 1;
+    padding: 0.25rem 0;
+    color: var(--home-accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--home-border-strong);
+    text-underline-offset: 0.25em;
+
+    &:hover {
+        text-decoration-color: currentcolor;
+    }
+}
+
+.solution-finder__empty {
+    margin: 0.75rem 0.5rem 1rem;
+    color: var(--home-text);
+}
+
+.finder-site-search {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    border: 0;
+    border-top: 1px solid var(--home-border);
+    background: none;
+    color: var(--home-accent);
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    &:hover {
+        background-color: var(--home-accent-soft);
+    }
+}
+
+.finder-site-search__icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+// ---------------------------------------------------------------------------
+// Foot: a person, when no page answers
+
+.solution-finder__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem $finder-gutter;
+    border-top: 1px solid var(--home-border);
+    background-color: var(--home-tinted);
+}
+
+.solution-finder__help {
+    flex: 1 1 14rem;
+    margin: 0;
+    color: var(--home-text);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+a.finder-need,
+a.finder-result__usage,
+a.solution-finder__close,
+.solution-finder__input,
+.finder-site-search {
+    &:focus-visible {
+        outline: 2px solid var(--home-accent);
+        outline-offset: 2px;
+    }
+}
+
+.finder-site-search {
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+}

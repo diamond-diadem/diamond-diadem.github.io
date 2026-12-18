@@ -1,7 +1,7 @@
 {{- /*
   Home page opening: what DIAMOND does and for whom, in front of a landscape
-  of crystals, then a panel with links to its four services and who may use
-  them. The section draws its sky up behind the header, so the two read as one.
+  of crystals, then a panel with links to its four services and, under it,
+  who may use them. The section draws its sky up behind the header, so the two read as one.
 
   @param {page} . The home page; texts come from its "hero" front matter.
 */ -}}
@@ -34,20 +34,20 @@
         {{- end }}
       </ul>
       {{ end }}
-      {{ with .access }}
-      <ul class="home-access" role="list">
-        {{- range . }}
-        <li class="home-access__item">
-          {{ partial "home/icon.html" (dict "name" .icon "class" "home-access__icon") }}
-          <div>
-            <p class="home-access__title">{{ .title }}</p>
-            <p class="home-access__text">{{ .text }}</p>
-          </div>
-        </li>
-        {{- end }}
-      </ul>
-      {{ end }}
     </div>
+    {{ with .access }}
+    <ul class="home-access" role="list">
+      {{- range . }}
+      <li class="home-access__item">
+        {{ partial "home/icon.html" (dict "name" .icon "class" "home-access__icon") }}
+        <div>
+          <p class="home-access__title">{{ .title }}</p>
+          <p class="home-access__text">{{ .text }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{ end }}
   </div>
 </section>
 {{- end -}}

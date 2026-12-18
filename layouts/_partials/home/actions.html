@@ -1,13 +1,20 @@
 {{- /*
   Row of call-to-action buttons: the first one is primary, the others secondary.
 
-  @param {slice} . Actions from front matter, each with label and page (content path).
+  @param {slice} . Actions from front matter, each with label and either page
+                  (content path) or dialog (id of a dialog of the page, which its
+                  script opens; without JS the link targets it instead).
 */ -}}
 {{- with . -}}
 <div class="home-actions">
   {{- range $index, $action := . }}
-    {{- with partial "home/page-url.html" $action.page }}
-  <a class="home-button {{ if eq $index 0 }}home-button--primary{{ else }}home-button--secondary{{ end }}" href="{{ . }}">{{ $action.label }}</a>
+    {{- $class := cond (eq $index 0) "home-button--primary" "home-button--secondary" }}
+    {{- if $action.dialog }}
+  <a class="home-button {{ $class }}" href="#{{ $action.dialog }}" aria-haspopup="dialog">{{ $action.label }}</a>
+    {{- else }}
+      {{- with partial "home/page-url.html" $action.page }}
+  <a class="home-button {{ $class }}" href="{{ . }}">{{ $action.label }}</a>
+      {{- end }}
     {{- end }}
   {{- end }}
 </div>

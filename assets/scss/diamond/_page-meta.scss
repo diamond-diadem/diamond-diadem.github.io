@@ -119,8 +119,7 @@ h1:has(+ .page-meta) {
     margin-bottom: 0;
 }
 
-// Tinted banner backgrounds (page-hero) need the banner's own muted
-// color to keep contrast, the same way .page-hero__text already does
+// The same muted color as the .page-hero__text under it
 .page-hero .page-meta {
     color: var(--home-muted);
 }

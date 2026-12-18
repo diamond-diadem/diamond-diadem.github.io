@@ -54,6 +54,8 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
   downloads folder outside `static/downloads` needs a mount in `module.yaml`.
 - Page layout and navigation (content grid, breadcrumb trail, section
   sidebar, Services menu panel): skill `site-layout`.
+- The home page's solution finder lists new codes, workflows, notebooks, guides
+  and FAQ on its own; synonyms are optional (`data/finder.yaml`).
 - `content/privacy` and `content/terms` (legal notice) list every third-party
   service and storage key: update them when adding one.
 - Each layout's `<main>` carries `id="main-content"`, the skip link's

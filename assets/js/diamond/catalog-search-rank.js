@@ -13,7 +13,7 @@
  * Every typed word must match; the weakest one sets the rank.
  */
 
-const Tier = Object.freeze({
+export const Tier = Object.freeze({
     wholeName: 0,
     nameStart: 1,
     nameWord: 2,
@@ -84,7 +84,10 @@ export function rank(entry, query) {
     return weakest * TIER_WEIGHT + total;
 }
 
-function wordTier(entry, word) {
+/**
+ * @returns {number|null} How well one word of a query matches the entry.
+ */
+export function wordTier(entry, word) {
     if (entry.nameWords.includes(word)) {
         return Tier.nameWord;
     }

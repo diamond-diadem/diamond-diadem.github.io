@@ -23,7 +23,7 @@ $site-footer-sitemap-basis: 34rem;
         --footer-muted: #{$muted};
         --footer-accent: #{$accent};
         --footer-rule: #{rgba($accent, 0.22)};
-        --footer-lattice: #{site-header-lattice($accent, 0.1, 0.2)};
+        --footer-lattice: #{scenery-lattice($accent, 0.1, 0.2)};
     }
 }
 

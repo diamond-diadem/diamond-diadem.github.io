@@ -11,11 +11,16 @@ $home-breakpoint-lg: 62.5em;
 $home-breakpoint-xl: 76.25em;
 
 // Height of the site header, which the hero band reaches up behind
-$home-header-height: 4.3125rem;
+$home-header-height: 4.0625rem;
 
 $home-radius: 1rem;
 $home-radius-small: 0.625rem;
 $home-section-space: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+
+// What the hero's landscape leaves clear at its foot: who may use what, and the
+// lower part of the panel above it. Stacked in one column, the first is taller.
+$home-access-room: 9rem;
+$home-access-room-stacked: 14rem;
 
 // Air between the header and the hero, and between the last section and the
 // footer: both grow on wide screens, where the page has room to breathe
@@ -25,10 +30,10 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
 // ---------------------------------------------------------------------------
 // Tokens
 
-// The colors of the home page in one mode. The band tints match the header
-// (see _site-header.scss), so the hero continues it without a seam. Pages
+// The colors of the home page in one mode. The band tints are the sky
+// of the header and the hero (see _scenery.scss). Pages
 // built from home pieces, such as the FAQ, the news and the team, share them.
-@mixin home-skin($page, $text, $accent, $on-accent, $raised, $border, $tint, $shadow) {
+@mixin home-skin($page, $text, $accent, $on-accent, $raised, $border, $sky, $shadow) {
     .home-page,
     .faq-page,
     .news-list,
@@ -36,7 +41,8 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
     .team-person,
     .codes-catalog,
     .catalog-request,
-    .cookie-consent {
+    .cookie-consent,
+    .solution-finder {
         --home-page: #{$page};
         --home-text: #{$text};
         --home-muted: #{mix($text, $page, 72%)};
@@ -47,15 +53,15 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
         --home-border: #{$border};
         --home-border-strong: #{mix($accent, $border, 45%)};
         --home-tinted: #{mix($border, $page, 22%)};
-        --home-band-top: #{mix($accent, $page, $tint)};
-        --home-band-edge: #{mix($accent, $page, $tint * 0.4)};
-        --home-band-soft: #{mix($accent, $page, $tint * 0.2)};
-        --home-lattice: #{site-header-lattice($accent, 0.1, 0.16)};
+        --home-band-top: #{nth($sky, 1)};
+        --home-band-edge: #{mix(nth($sky, 1), nth($sky, 2))};
+        --home-band-soft: #{nth($sky, 2)};
+        --home-lattice: #{scenery-lattice($accent, 0.1, 0.16)};
         --home-shadow: #{$shadow};
     }
 }
 
-@include home-skin($body-bg, $body-color, $primary, #fff, $surface-raised, $border-color, 12%, rgba($primary, 0.14));
+@include home-skin($body-bg, $body-color, $primary, #fff, $surface-raised, $border-color, $scenery-sky, rgba($primary, 0.14));
 
 @include color-mode(dark) {
     @include home-skin(
@@ -65,7 +71,7 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
         $body-bg-dark,
         $surface-raised-dark,
         $border-color-dark,
-        16%,
+        $scenery-sky-dark,
         rgba($black, 0.45)
     );
 }
@@ -339,33 +345,10 @@ a.home-card__link {
     list-style: none;
 }
 
-// Band opening an inner page, tinted like the header and crossed by its lattice
+// Opening of the FAQ and the news: set on the sky of the page, with no frame
 .page-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+    margin-top: 2rem;
     margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
-    padding: clamp(2rem, 1.25rem + 4vw, 4rem) clamp(1.25rem, 5vw, 4rem);
-    border-radius: 1.5rem;
-    background-color: var(--home-band-edge);
-    background-image: linear-gradient(135deg, var(--home-band-top), var(--home-band-soft));
-
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-    }
-}
-
-// The lattice fades toward the text, as on the header.
-// Browsers without masks skip it; the band remains.
-@supports (mask-image: none) {
-    .page-hero::before {
-        background-image: var(--home-lattice);
-        mask-image: linear-gradient(to left, #000, transparent 75%);
-    }
 }
 
 h1.page-hero__title {
@@ -420,7 +403,7 @@ h1.page-hero__title {
 }
 
 @include home-scene-skin(
-    $sky: (#d5e2f3, #eef3f8, #fdf6ea),
+    $sky: $scenery-sky,
     $ranges: (#c3d4e8, #93b0d1, #5b83b3),
     $lit: #fff,
     $shaded: #0b2a66,
@@ -432,7 +415,7 @@ h1.page-hero__title {
 
 @include color-mode(dark) {
     @include home-scene-skin(
-        $sky: (#171b1f, #20282c, #2f3b3a),
+        $sky: $scenery-sky-dark,
         $ranges: (#34434a, #28383f, #1c2a31),
         $lit: $link-color-dark,
         $shaded: #060a0d,
@@ -441,17 +424,6 @@ h1.page-hero__title {
         $facets: (#dcefe5, #a9cdbb, #7dab9c, #54827c, #38615f, #264746, #193332),
         $edge: #e9fff4
     );
-}
-
-// The sky starts where the header starts: the header drops its own
-// background on the home page and the hero paints it for both
-.navbar.site-header.site-header--seamless {
-    background: none;
-    box-shadow: none;
-
-    &::before {
-        content: none;
-    }
 }
 
 .home-hero {
@@ -502,15 +474,20 @@ h1.page-hero__title {
 }
 
 // The landscape: ranges rising at both sides and a graphene sheet as the
-// valley floor. It stops short of the panel's foot and fades into the page.
+// valley floor. It fades into the page behind the panel, short of its foot, so
+// who may use what is read on the plain page under it.
 .home-scene {
     position: absolute;
-    inset: (-$home-header-height) 0 5rem;
+    inset: (-$home-header-height) 0 $home-access-room-stacked;
     z-index: -1;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 82%, transparent);
     mask-image: linear-gradient(#000 82%, transparent);
     pointer-events: none;
+
+    @media (min-width: $home-breakpoint-md) {
+        bottom: $home-access-room;
+    }
 
     // Light behind the text, which keeps it readable where the ranges pass
     &::after {
@@ -629,7 +606,7 @@ h1.home-hero__title {
     text-wrap: pretty;
 }
 
-// The services and who may use them, in one panel at the foot of the hero
+// The services in a panel at the foot of the hero, then who may use them
 .home-hero__services {
     position: relative;
     width: 100%;
@@ -762,40 +739,76 @@ a.home-shortcut__link {
 }
 
 // Who may use what: it answers "is this for me?" without competing with the
-// buttons
+// buttons. On the page itself rather than in the panel, since nothing here is
+// a link. Side by side, the two meet at the center line of the hero, marked by
+// the site's small diamond on a hairline that fades at both ends.
 .home-access {
+    position: relative;
     display: grid;
-    gap: 0.75rem 2.5rem;
-    margin: 0;
-    padding: 1rem 1.5rem;
+    gap: 1.25rem;
+    width: fit-content;
+    margin: 2rem auto 0;
+    padding: 0;
     list-style: none;
-    border-top: 1px solid var(--home-border);
 
     @media (min-width: $home-breakpoint-md) {
-        grid-template-columns: repeat(2, auto);
-        justify-content: space-around;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5rem;
+        width: auto;
+        margin-top: 2.5rem;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+        }
+
+        &::before {
+            width: 1px;
+            height: 5rem;
+            background-image: linear-gradient(transparent, var(--home-border-strong) 35% 65%, transparent);
+            transform: translate(-50%, -50%);
+        }
+
+        // The ring of page color parts the diamond from the hairline
+        &::after {
+            width: 0.4375rem;
+            height: 0.4375rem;
+            background-color: var(--home-accent);
+            box-shadow: 0 0 0 0.3125rem var(--home-page);
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
     }
 }
 
 .home-access__item {
     display: flex;
-    gap: 0.625rem;
-    align-items: flex-start;
+    gap: 0.875rem;
+    align-items: center;
     margin: 0;
-    font-family: $font-family-ui;
     font-size: 0.9375rem;
     line-height: 1.4;
+
+    @media (min-width: $home-breakpoint-md) {
+        &:first-child {
+            justify-self: end;
+        }
+    }
 }
 
 .home-access__icon {
     flex-shrink: 0;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.875rem;
+    height: 1.875rem;
     color: var(--home-accent);
+    stroke-width: 1.5;
 }
 
 .home-access__title {
     margin: 0;
+    font-size: 1.0625rem;
     font-weight: 600;
 }
 

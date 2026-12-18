@@ -1,0 +1,52 @@
+{{- /*
+  Solution finder: the dialog behind the hero's first button. It starts from
+  what the visitor needs, typed in a search field (solution-finder.js), or
+  picked among the services of the hero, shown as buttons: adding a service
+  there adds it here.
+
+  Without JavaScript the button's link targets the dialog, which CSS then
+  shows; only the search field is missing.
+
+  @param {page} . The home page; texts come from its "finder" and
+                  "hero.services" front matter.
+*/ -}}
+{{- $home := . -}}
+{{- $services := .Params.hero.services -}}
+{{- with .Params.finder -}}
+<dialog class="solution-finder" id="solution-finder" aria-labelledby="solution-finder-title">
+  <div class="solution-finder__panel">
+    <header class="solution-finder__header">
+      <h2 class="solution-finder__title" id="solution-finder-title" tabindex="-1">{{ partial "main/french-spacing.html" (dict "text" (.title | htmlEscape) "lang" $home.Language.Lang) }}</h2>
+      <a class="solution-finder__close" href="#" role="button" aria-label="{{ i18n "finder_close" }}" data-finder-close>
+        {{- partial "home/icon.html" (dict "name" "tabler-icons/outline/x" "class" "solution-finder__close-icon") -}}
+      </a>
+      <form class="solution-finder__search requires-js" role="search" data-finder-form>
+        <label class="visually-hidden" for="solution-finder-query">{{ .searchLabel }}</label>
+        {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/search" "class" "solution-finder__search-icon") }}
+        <input class="solution-finder__input" id="solution-finder-query" type="search" placeholder="{{ .placeholder }}" maxlength="128" autocomplete="off" spellcheck="false" enterkeyhint="go">
+      </form>
+    </header>
+
+    <div class="solution-finder__body" data-finder-body>
+      <div data-finder-needs>
+        <ul class="finder-needs" role="list">
+          {{- range $services }}
+          <li>
+            <a class="finder-need" href="{{ partial "home/page-url.html" .page }}">
+              {{ partial "home/icon.html" (dict "name" .icon "class" "finder-need__icon") }}
+              <span>{{ .need }}</span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{ partial "home/finder-results.html" $home }}
+    </div>
+
+    <footer class="solution-finder__footer">
+      <p class="solution-finder__help">{{ partial "main/french-spacing.html" (dict "text" (.help.text | htmlEscape) "lang" $home.Language.Lang) }}</p>
+      <a class="home-button home-button--secondary" href="{{ partial "home/page-url.html" .help.page }}" data-finder-help>{{ .help.label }}</a>
+    </footer>
+  </div>
+</dialog>
+{{- end -}}

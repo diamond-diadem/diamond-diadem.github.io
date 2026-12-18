@@ -26,6 +26,7 @@
 {{ if .IsHome -}}
   {{ partial "footer/esbuild" (dict "src" "js/diamond/hero-parallax.js" "load" "defer" "transpile" false) -}}
   {{ partial "footer/esbuild" (dict "src" "js/diamond/home-dock.js" "load" "defer" "transpile" false) -}}
+  {{ partial "footer/esbuild" (dict "src" "js/diamond/solution-finder.js" "load" "defer" "transpile" false) -}}
 {{ end -}}
 {{ if or (.HasShortcode "codes-catalog") (.HasShortcode "documentation-catalog") -}}
   {{ partial "footer/esbuild" (dict "src" "js/diamond/catalog-filter.js" "load" "defer" "transpile" false) -}}

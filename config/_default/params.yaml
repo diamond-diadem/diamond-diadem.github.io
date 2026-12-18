@@ -52,7 +52,7 @@ doks:
   showMissingLanguages: true
   docsVersioning: false
   docsVersion: "1.0"
-  headerBar: true
+  headerBar: false
   backgroundDots: false
   sectionFooter: false
   relatedPosts: false

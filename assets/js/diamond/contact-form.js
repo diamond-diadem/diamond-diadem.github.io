@@ -45,6 +45,23 @@ if (form) {
         }
     };
 
+    // Words typed in the solution finder of the home page (solution-finder.js)
+    // before asking for help: they open the message, and are used only once
+    const startMessageFromFinder = () => {
+        const message = document.getElementById('contact-message');
+        try {
+            const query = window.sessionStorage.getItem('solutionFinderQuery');
+            window.sessionStorage.removeItem('solutionFinderQuery');
+            if (query && !message.value) {
+                message.value = `${message.dataset.finderMessage.replace('{query}', () => query)}\n\n`;
+            }
+        } catch {
+            // Storage is blocked: the form simply starts empty
+        }
+    };
+
+    startMessageFromFinder();
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         showSending();

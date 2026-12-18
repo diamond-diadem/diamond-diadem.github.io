@@ -1,0 +1,92 @@
+# What people type when they look for a page, besides its title and its
+# one-line description: the solution finder of the home page searches these
+# words too (layouts/_partials/home/finder-entries.html).
+#
+# Keys are content paths, without language; questions of the FAQ are written
+# /faqs#<file name>. English and French go together, since many type English
+# jargon on the French site. No need for plurals, accents or capitals, nor for
+# words already in the title or the description.
+
+# Codes: electronic scale
+/codes/scientific-computing/abinit: [ab initio, first principles, premiers principes, band structure, structure de bandes, band gap, phonon, optical properties, propriétés optiques, excited states, états excités, density functional theory, plane waves]
+/codes/scientific-computing/cp2k: [ab initio, dft, first principles, premiers principes, aimd, liquid, liquide, interface, density functional theory]
+/codes/scientific-computing/dftbplus: [dftb, tight binding, semi-empirical, semi-empirique, large molecule]
+/codes/scientific-computing/nwchem: [dft, ab initio, molecule, spectra, spectre, coupled cluster, reaction energy, énergie de réaction, quantum chemistry]
+/codes/scientific-computing/quantum-espresso: [ab initio, first principles, premiers principes, band structure, structure de bandes, band gap, phonon, pwscf, vasp alternative, pseudopotential, density functional theory, magnetism, magnétisme]
+/codes/scientific-computing/wannier90: [tight binding, band structure, structure de bandes, topological, topologique, berry phase]
+/codes/scientific-computing/xtb: [semi-empirical, semi-empirique, conformer, conformère, fast geometry optimization, optimisation de géométrie, molecule]
+
+# Codes: atomic scale
+/codes/scientific-computing/gateway: [md, conformation, hydrogen bond, liaison hydrogène, post-processing, post-traitement]
+/codes/scientific-computing/gpumd: [md, gpu, thermal conductivity, conductivité thermique, neuroevolution potential, nep, mlip, heat transport]
+/codes/scientific-computing/gromacs: [md, protein, protéine, polymer, polymère, biomolecule, solvent, solvant, gpu]
+/codes/scientific-computing/lammps: [md, classical, force field, champ de force, interatomic potential, potentiel interatomique, defect, défaut, metal, métal, alloy, alliage, polymer, polymère, diffusion, melting, fusion]
+/codes/scientific-computing/n2p2: [mlip, machine learning, apprentissage automatique, force field, champ de force, ai, ia, training, entraînement]
+/codes/scientific-computing/ndm: [md, irradiation, cascade, nuclear, nucléaire]
+/codes/scientific-computing/plumed: [metadynamics, métadynamique, free energy, énergie libre, rare event, umbrella sampling, collective variable]
+/codes/scientific-computing/ptyrad: [ptychography, ptychographie, electron microscopy, microscopie électronique, stem, tem, 4d-stem, image]
+/codes/scientific-computing/raspa2: [mof, zeolite, zéolithe, porous, poreux, monte carlo, gcmc, gas storage, stockage de gaz, isotherm, isotherme, capture co2]
+/codes/scientific-computing/zeo++: [mof, zeolite, zéolithe, porosity, porosité, porous, poreux, surface area, surface spécifique, channel]
+
+# Codes: mesoscopic and microstructure scales
+/codes/scientific-computing/opendis: [plasticity, plasticité, ddd, metal, métal]
+/codes/scientific-computing/amitex-fftp: [homogenization, homogénéisation, composite, polycrystal, polycristal, plasticity, plasticité, stress, contrainte, strain, déformation, mechanics]
+/codes/scientific-computing/neper: [grain, microstructure, tessellation, voronoi, mesh]
+
+# Codes: macroscopic scale
+/codes/scientific-computing/calculix: [fem, fea, stress, contrainte, thermal, thermique, deformation, déformation, abaqus alternative, mechanics, mécanique]
+/codes/scientific-computing/fenics: [fem, pde, edp, python, heat equation, équation de la chaleur]
+/codes/scientific-computing/freefem: [fem, pde, edp, fluid, fluide, heat equation, équation de la chaleur]
+/codes/scientific-computing/gmsh: [mesh, mesher, maillage, geometry, géométrie, cad, cao, fem]
+/codes/scientific-computing/moose: [fem, multiphysics, coupled, couplage, phase field, champ de phase, nuclear, nucléaire]
+/codes/scientific-computing/opencalphad: [thermodynamics, thermodynamique, phase diagram, diagramme de phase, alloy, alliage, gibbs, thermo-calc alternative]
+/codes/scientific-computing/z-set: [fem, plasticity, plasticité, fatigue, crack, fissure, constitutive law, loi de comportement]
+
+# Codes: visualization
+/codes/visualisation/ovito: [visualize, visualiser, visualization, visualisation, view, see, voir, afficher, atom, atome, trajectory, trajectoire, md, defect, défaut, dislocation, render, image, plot]
+/codes/visualisation/paraview: [visualize, visualiser, visualization, visualisation, view, see, voir, afficher, vtk, mesh, maillage, field, champ, fem, render, image, plot, 3d]
+/codes/visualisation/vesta: [visualize, visualiser, visualization, visualisation, view, see, voir, afficher, crystal, cristal, cif, charge density, densité de charge, render, image, 3d]
+/codes/visualisation/vmd: [visualize, visualiser, visualization, visualisation, view, see, voir, afficher, trajectory, trajectoire, md, protein, protéine, molecule, render, image, 3d]
+/codes/visualisation/xcrysden: [visualize, visualiser, visualization, visualisation, view, see, voir, afficher, cif, fermi surface, surface de fermi, crystal, cristal, 3d]
+
+# Workflows and notebooks
+/workflows/aiida-diffusion-wf: [mof, porous, poreux, md, pipeline, automate, automatiser, hydrogen, hydrogène]
+/workflows/aiida-n2p2: [mlip, ai, ia, neural network, réseau de neurones, force field, champ de force, pipeline, automate, automatiser]
+/workflows/aiida-vasp: [aimd, dft, pipeline, automate, automatiser, first principles, premiers principes]
+/workflows/saw: [mof, zeolite, zéolithe, isotherm, isotherme, gcmc, pipeline, automate, automatiser, capture co2]
+/notebooks/ml-training: [ai, ia, learn, apprendre, course, cours, training, formation, jupyter, python, regression, prediction, machine learning, apprentissage automatique, beginner, débutant]
+/notebooks/ml-training/guide: [ai, ia, learn, apprendre, course, cours, jupyter, python, machine learning, apprentissage automatique, beginner, débutant]
+/notebooks/raman-denoising: [noise, bruit, spectra, spectre, autoencoder, autoencodeur, ai, ia, machine learning, apprentissage automatique, experimental, denoise, débruiter, signal]
+
+# Guides
+/documentation/aiida/aiida: [workflow, provenance, traceability, traçabilité, automate, automatiser, pipeline, learn, apprendre]
+/documentation/apptainer/apptainer: [singularity, sif, container, conteneur]
+/documentation/apptainer/apptainer-hpc: [supercomputer, supercalculateur, slurm, mpi, jean zay, node, nœud, job, parallel, parallèle, run, lancer, utiliser]
+/documentation/apptainer/apptainer-image: [run, launch, lancer, utiliser, exec, shell, bind, command, commande, start, démarrer]
+/documentation/apptainer/apptainer-isolation-flags: [environment variable, variable d'environnement, contain, home, conflict, conflit]
+/documentation/apptainer/apptainer-windows: [wsl, wsl2, pc, laptop, portable, installer, run, lancer]
+/documentation/apptainer/container-num-cost: [performance, overhead, surcoût, slow, lent, speed, vitesse]
+/documentation/apptainer/containers: [docker, what is, beginner, débutant, reproducibility, reproductibilité]
+/documentation/apptainer/install-apptainer: [ubuntu, debian, fedora, redhat, centos, mac, macos, linux, setup, singularity, laptop, portable]
+/documentation/guix/guix: [package manager, gestionnaire de paquets, reproducibility, reproductibilité]
+/documentation/guix/guix-package: [channel, canal, paquet, module]
+/documentation/guix/install-guix: [linux, setup]
+
+# Services and people
+/codes: [software, logiciel, catalog, catalogue, list, liste, download, télécharger, container, conteneur, image, simulation]
+/workflows: [automate, automatiser, automation, automatisation, pipeline, chain, chaîne, aiida]
+/notebooks: [ai, ia, machine learning, apprentissage automatique, jupyter, python]
+/data: [database, base de données, store, stocker, stockage, share, partager, upload, déposer, backup, data lake, fair, mongodb, dataset, jeu de données]
+/documentation: [doc, tutorial, tutoriel, manual, manuel, learn, apprendre]
+/contact: [help, aide, support, question, email, problem, problème, bug, error, erreur, fail, failed, échouer, échec, crash, crashes, plante, calculation, calcul, stuck, bloqué, request, demande]
+/team: [who, people, person, personne, engineer, ingénieur, member, membre]
+
+# Questions of the FAQ
+/faqs#administrator-rights: [root, sudo, admin, permission]
+/faqs#computing-resources: [cpu, gpu, hours, heures, allocation, cluster, machine, server, serveur]
+/faqs#get-a-container-image: [download, télécharger, pull, sif, obtenir]
+/faqs#get-help: [support, bug, error, erreur, fail, failed, échouer, échec, crash, crashes, plante, calculation, calcul, gitlab, issue, ticket]
+/faqs#request-a-code: [new, nouveau, missing, manquant, absent, suggest, proposer, request, demander]
+/faqs#visualisation-on-hpc-frontends: [view, voir, result, résultat, cluster, remote, distance, supercomputer, supercalculateur, gui, interface graphique, x11, vnc, display]
+/faqs#visualisation-without-superuser-rights: [root, sudo, admin, gui, interface graphique]
+/faqs#why-not-docker: [singularity, apptainer, root]

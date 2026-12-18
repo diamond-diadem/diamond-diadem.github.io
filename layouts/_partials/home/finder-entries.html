@@ -1,0 +1,67 @@
+{{- /*
+  Lists what the solution finder can suggest: every code, workflow, notebook,
+  guide and FAQ, then the service pages. New pages join on their own.
+
+  Besides the title and the text, the search looks at the words of
+  data/finder.yaml, and at the name and the button of each service.
+
+  @param {page} . The home page.
+  @returns {slice} Dicts with url, title, text, kind, labels, words
+                   and, for a code with a tutorial, usage (the URL of the tutorial).
+*/ -}}
+{{- $home := . -}}
+{{- $keywords := hugo.Data.finder -}}
+
+{{- $labels := newScratch -}}
+{{- range .Params.hero.services }}{{ $labels.Set .page (slice .title .need) }}{{ end -}}
+
+{{- $pages := slice -}}
+{{- range where (where site.Pages "Section" "codes") "Params.scale" "ne" nil -}}
+  {{- $usage := "" -}}
+  {{- with .GetPage "usage" }}{{ $usage = .RelPermalink }}{{ end -}}
+  {{- $pages = $pages | append (dict "path" .Path "page" . "text" .Params.tagline "usage" $usage) -}}
+{{- end -}}
+{{- range slice "workflows" "notebooks" -}}
+  {{- with site.GetPage (printf "/%s" .) -}}
+    {{- range .Sections }}{{ $pages = $pages | append (dict "path" .Path "page" . "text" .RawSummary) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- range slice "/notebooks/ml-training/guide" "/codes" "/workflows" "/notebooks" "/data" "/documentation" "/contact" "/team" -}}
+  {{- with site.GetPage . }}{{ $pages = $pages | append (dict "path" .Path "page" . "text" .Description) }}{{ end -}}
+{{- end -}}
+{{- with site.GetPage "/documentation" -}}
+  {{- range .RegularPagesRecursive }}{{ $pages = $pages | append (dict "path" .Path "page" . "text" .Description) }}{{ end -}}
+{{- end -}}
+{{- with site.GetPage "/faqs" -}}
+  {{- $faqs := .RelPermalink -}}
+  {{- range .Pages -}}
+    {{- $anchor := printf "#%s" .File.ContentBaseName -}}
+    {{- $pages = $pages | append (dict
+      "path" (printf "/faqs%s" $anchor)
+      "page" .
+      "url" (printf "%s%s" $faqs $anchor)
+      "text" (.Plain | truncate 130)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $entries := slice -}}
+{{- $paths := slice -}}
+{{- range $pages -}}
+  {{- $paths = $paths | append .path -}}
+  {{- $words := index $keywords .path | default slice -}}
+  {{- $isServicePage := eq .page.Parent $home -}}
+  {{- $entries = $entries | append (dict
+    "url" (.url | default .page.RelPermalink)
+    "title" (cond (eq .page.Section "codes") .page.LinkTitle .page.Title)
+    "text" .text
+    "kind" (i18n (printf "finder_kind_%s" (cond $isServicePage "page" .page.Section)))
+    "labels" (delimit ($labels.Get .path | default slice) " ")
+    "words" (delimit $words " ")
+    "usage" .usage
+  ) -}}
+{{- end -}}
+{{- range $path, $_ := $keywords -}}
+  {{- if not (in $paths $path) }}{{ warnf "data/finder.yaml: no page at %q" $path }}{{ end -}}
+{{- end -}}
+{{- return $entries -}}

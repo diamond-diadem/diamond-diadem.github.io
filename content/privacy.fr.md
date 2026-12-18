@@ -128,11 +128,13 @@ IP pour fournir le fichier. Aucun cookie n'est déposé.
 | `analyticsConsent`, `youtubeConsent`, `consentRecordedAt` (stockage local) | DIAMOND | Mémoriser vos choix en matière de cookies et leur date | 6 mois, après quoi nous vous le demandons à nouveau | Non requis : strictement nécessaire |
 | `theme` (stockage local) | DIAMOND | Mémoriser le mode clair ou sombre | Jusqu'à ce que vous effaciez les données de votre navigateur | Non requis : demandé par vous |
 | Choix d'onglets et recherches récentes (stockage local) | DIAMOND | Mémoriser l'onglet choisi (Apptainer ou Docker, par exemple) et les résultats de recherche ouverts | Jusqu'à ce que vous effaciez les données de votre navigateur | Non requis : demandé par vous |
+| `solutionFinderQuery` (stockage de session) | DIAMOND | Reporter dans le formulaire de contact les mots saisis dans « Trouver ma solution », si vous demandez de l'aide depuis cette fenêtre | Supprimé dès l'ouverture du formulaire, ou à la fermeture de l'onglet | Non requis : demandé par vous |
 | `_ga`, `_ga_<ID>` (cookies) | Google Analytics | Distinguer les visiteurs à des fins statistiques | 13 mois | **Requis** |
 | Cookies et stockage YouTube | YouTube | Lire les vidéos, finalités propres à YouTube | Fixée par Google | **Requis** |
 | Turnstile, dans son propre cadre | Cloudflare | Distinguer les personnes des robots sur la page de contact | Fixée par Cloudflare | Non requis : sécurité |
 
-Les données du stockage local ne quittent jamais votre navigateur.
+Les données du stockage local ou de session ne quittent jamais votre
+navigateur, sauf si vous envoyez le message dans lequel elles ont été reportées.
 
 ### Modifier vos choix
 

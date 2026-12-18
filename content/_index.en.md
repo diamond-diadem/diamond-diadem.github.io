@@ -16,27 +16,32 @@ hero:
     Ready-to-use codes, reproducible workflows and a platform for your data,
     with technical support.
   actions:
+    - label: Find my solution
+      dialog: solution-finder
     - label: Ask for help
       page: /contact
-    - label: Read the docs
-      page: /documentation
+  # "need" words the service as its button in the solution finder
   services:
     - icon: tabler-icons/outline/box
       title: Containerized codes
       text: Ready-to-use versions of the codes you use.
       page: /codes
+      need: I’m looking for a code
     - icon: tabler-icons/outline/route
       title: Workflows
       text: Automated, traceable simulation pipelines.
       page: /workflows
+      need: I’d like a workflow
     - icon: tabler-icons/outline/notebook
       title: ML notebooks
       text: Machine learning applied to materials data.
       page: /notebooks
+      need: I want to try machine learning
     - icon: tabler-icons/outline/database
       title: Data
       text: Store, share and analyze your data.
       page: /data
+      need: I have data to manage
   # Who may use what, so that no visitor has to write in to find out
   access:
     - icon: tabler-icons/outline/world
@@ -45,6 +50,21 @@ hero:
     - icon: tabler-icons/outline/users-group
       title: Priority to PEPR DIADEM members
       text: Direct support and the data platform
+
+# The popup behind "Find my solution": a search field, then the services of the
+# hero above as buttons. What the search finds, every
+# code, workflow, notebook, guide and FAQ, needs no upkeep; synonyms can be
+# added in data/finder.yaml.
+finder:
+  title: Tell us what brings you here
+  searchLabel: Describe your need
+  placeholder: "Molecular dynamics, phase diagram, Windows…"
+  empty: Nothing matches these words yet. Try a method, a material or the name of a code, or ask us directly.
+  siteSearch: Search every page for
+  help:
+    text: Can’t find it? Our engineers can point you in the right direction.
+    label: Ask for help
+    page: /contact
 
 codes:
   eyebrow: Containerized codes

@@ -7,26 +7,17 @@
 $home-ridge-height: clamp(1.75rem, 4vw, 4rem);
 $home-facet-height: clamp(1.75rem, 5vw, 5rem);
 
-// A low range of mountains: a back range with one shaded face per peak, and
-// a front one in the color of the section below, which it merges with
-@function home-ridge($front, $back, $shade) {
-    $front: site-header-svg-color($front);
-    $back: site-header-svg-color($back);
-    $shade: site-header-svg-color($shade);
-    @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 64' preserveAspectRatio='none'%3E%3Cpath fill='#{$back}' d='M-40 40L40 33L133 49L226 7L284 44L334 31L408 38L475 6L577 49L672 21L761 48L846 25L939 43L998 29L1076 42L1136 32L1244 48L1297 10L1400 45L1454 21L1549 43L1620 20L1696 45V64H-40Z'/%3E%3Cpath fill='#{$shade}' d='M40 33L133 49L133 64L38 64L50 47ZM226 7L284 44L284 64L227 64L245 32ZM334 31L408 38L408 64L336 64L353 46ZM475 6L577 49L577 64L472 64L494 32ZM672 21L761 48L761 64L672 64L681 41ZM846 25L939 43L939 64L852 64L865 42ZM998 29L1076 42L1076 64L992 64L1007 45ZM1136 32L1244 48L1244 64L1142 64L1146 47ZM1297 10L1400 45L1400 64L1295 64L1303 34ZM1454 21L1549 43L1549 64L1449 64L1469 41ZM1620 20L1696 45L1696 64L1630 64L1640 40Z'/%3E%3Cpath fill='#{$front}' d='M-40 57L26 45L150 59L294 48L439 59L558 46L651 57L744 50L865 59L985 49L1057 58L1140 50L1233 60L1339 46L1470 58L1575 50L1641 59L1641 64L-40 64Z'/%3E%3C/svg%3E");
-}
-
 // The foot of a band: the underside of a cut stone, two long faces meeting at
 // a low point, under the ground of the band
 @function home-facet($ground, $lit, $shade) {
-    $ground: site-header-svg-color($ground);
-    $lit: site-header-svg-color($lit);
-    $shade: site-header-svg-color($shade);
+    $ground: scenery-svg-color($ground);
+    $lit: scenery-svg-color($lit);
+    $shade: scenery-svg-color($shade);
     @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 80' preserveAspectRatio='none'%3E%3Cpath fill='#{$lit}' d='M0 0H1040V80L0 22Z'/%3E%3Cpath fill='#{$shade}' d='M1600 0H1030L1040 80L1600 16Z'/%3E%3Cpath fill='#{$ground}' d='M0 0H1600V6L1030 50L0 10Z'/%3E%3C/svg%3E");
 }
 
 // $text and $accent are the colors of the page, from which the band derives its own
-@mixin home-sections-skin($text, $accent, $band, $raised, $range, $shade, $sky, $horizon) {
+@mixin home-sections-skin($text, $accent, $band, $raised, $range, $sky, $horizon) {
     .home-page {
         --home-band: #{$band};
         --home-band-raised: #{$raised};
@@ -34,8 +25,8 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
         --home-band-soft-accent: #{mix($accent, $band, 16%)};
         // At least 4.7:1 on the band, its cards and its soft accent
         --home-band-muted: #{mix($text, $band, 80%)};
-        --home-ridge: #{home-ridge($band, $range, $shade)};
-        --home-facet: #{home-facet($band, $range, $shade)};
+        --home-ridge: #{scenery-ridge($band, nth($range, 1), nth($range, 2))};
+        --home-facet: #{home-facet($band, nth($range, 1), nth($range, 2))};
         --home-closing-sky: #{$sky};
         --home-closing-horizon: #{$horizon};
     }
@@ -46,8 +37,7 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
     $accent: $primary,
     $band: #e6eef8,
     $raised: $surface-raised,
-    $range: #b9cde6,
-    $shade: #a3bddc,
+    $range: $scenery-ridge,
     $sky: #d5e2f3,
     $horizon: #fdf6ea
 );
@@ -58,8 +48,7 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
         $accent: $link-color-dark,
         $band: #1c2625,
         $raised: #26322f,
-        $range: #40544f,
-        $shade: #354843,
+        $range: $scenery-ridge-dark,
         $sky: #1c2625,
         $horizon: #33413f
     );

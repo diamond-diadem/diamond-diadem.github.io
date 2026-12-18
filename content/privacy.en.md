@@ -120,11 +120,13 @@ file. No cookie is set.
 | `analyticsConsent`, `youtubeConsent`, `consentRecordedAt` (local storage) | DIAMOND | Remember your cookie choices and when you made them | 6 months, after which we ask you again | Not needed: strictly necessary |
 | `theme` (local storage) | DIAMOND | Remember light or dark mode | Until you clear your browser data | Not needed: requested by you |
 | Tab choices and recent searches (local storage) | DIAMOND | Remember the tab you chose (Apptainer or Docker, for instance) and the search results you opened | Until you clear your browser data | Not needed: requested by you |
+| `solutionFinderQuery` (session storage) | DIAMOND | Carry the words you typed in “Find my solution” to the contact form, when you ask for help from there | Deleted as soon as the form opens, or when you close the tab | Not needed: requested by you |
 | `_ga`, `_ga_<ID>` (cookies) | Google Analytics | Distinguish visitors for statistics | 13 months | **Required** |
 | YouTube cookies and storage | YouTube | Play videos, YouTube's own purposes | Set by Google | **Required** |
 | Turnstile, within its own frame | Cloudflare | Tell people from bots on the contact page | Set by Cloudflare | Not needed: security |
 
-Data in local storage never leaves your browser.
+Data in local or session storage never leaves your browser, unless you send the
+message it was copied into.
 
 ### Changing your choices
 

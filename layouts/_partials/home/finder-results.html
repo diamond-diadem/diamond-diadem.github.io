@@ -1,0 +1,31 @@
+{{- /*
+  Everything the search field of the solution finder can suggest, hidden until
+  something is typed: solution-finder.js then keeps the best matches and puts
+  them in order. Rendered here rather than in the script, so the links follow
+  the language and the base URL like any other.
+
+  @param {page} . The home page; texts come from its "finder" front matter.
+*/ -}}
+{{- $finder := .Params.finder -}}
+<div class="requires-js" data-finder-results hidden>
+  <p class="solution-finder__empty" data-finder-empty hidden>{{ $finder.empty }}</p>
+  <ul class="finder-results" role="list" data-finder-list>
+    {{- range partial "home/finder-entries.html" . }}
+    <li class="finder-result" data-labels="{{ .labels }}" data-words="{{ .words }}" hidden>
+      <span class="finder-result__kind">{{ .kind }}</span>
+      <div class="finder-result__body">
+        <a class="finder-result__link" href="{{ .url }}" data-finder-title>{{ .title }}</a>
+        <p class="finder-result__text" data-finder-text>{{ .text }}</p>
+      </div>
+      {{- with .usage }}
+      <a class="finder-result__usage" href="{{ . }}">{{ i18n "finder_usage" }}</a>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  <button class="finder-site-search" type="button" data-finder-site-search>
+    {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/search" "class" "finder-site-search__icon") }}
+    <span>{{ $finder.siteSearch }} <q><strong data-finder-query></strong></q></span>
+  </button>
+</div>
+<p class="visually-hidden" aria-live="polite" data-finder-status data-count-one="{{ i18n "finder_count" 1 }}" data-count-other="{{ i18n "finder_count" 2 }}"></p>
