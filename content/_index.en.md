@@ -48,6 +48,7 @@ hero:
 
 codes:
   eyebrow: Containerized codes
+  icon: tabler-icons/outline/box
   title: Containerized, ready-to-use, and reproducible software
   text: >-
     Codes and software covering a wide range of applications: numerical simulation
@@ -105,6 +106,7 @@ codes:
 
 workflows:
   eyebrow: Workflows
+  icon: tabler-icons/outline/route
   title: From isolated tasks to automated, traceable pipelines
   text: >-
     Examples of workflows that automate and orchestrate chains of tasks by combining different
@@ -147,6 +149,7 @@ workflows:
 
 notebooks:
   eyebrow: ML notebooks
+  icon: tabler-icons/outline/notebook
   title: Machine learning on materials data, ready to run
   text: >-
     We put machine learning into practice on materials science data:
@@ -178,6 +181,7 @@ notebooks:
 
 data:
   eyebrow: Data
+  icon: tabler-icons/outline/database
   title: A home for your materials data, from raw files to searchable records
   text: >-
     The DIAMOND data platform lets PEPR DIADEM projects upload, structure,
@@ -224,6 +228,7 @@ data:
 
 news:
   eyebrow: News
+  icon: tabler-icons/outline/news
   title: Latest from DIAMOND
   count: 4
   link:
@@ -232,6 +237,7 @@ news:
 
 faq:
   eyebrow: FAQ
+  icon: tabler-icons/outline/help-circle
   title: Frequently asked questions
   text: The questions we hear most often. Can't find yours? Read the full FAQ or write to us.
   link:

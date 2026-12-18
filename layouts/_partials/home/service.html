@@ -6,7 +6,7 @@
   diagram are of similar height, so the two columns stay balanced, which a
   short list of pages beside a tall introduction was not. Data, workflows
   and ML notebooks share it; successive services alternate the side of the
-  schema and the band tint, so they read as distinct sections.
+  schema, so they read as distinct sections.
 
   @param {map}    content     The service's home front matter: eyebrow,
                               title, text, points, featured (content paths)
@@ -14,12 +14,11 @@
   @param {string} id          Short name of the service, used in ids and classes.
   @param {string} defaultIcon Tabler icon for a featured page without a tablerIcon.
   @param {bool}   [mirrored]  Puts the list before the introduction on wide screens.
-  @param {bool}   [tinted]    Lays the section on a full-bleed tinted band.
 */ -}}
 {{- $titleId := printf "home-%s-title" .id -}}
 {{- $schema := printf "home/schema-%s.html" .id -}}
 {{- with .content -}}
-<section id="home-{{ $.id }}" class="home-section home-service home-{{ $.id }}{{ if $.tinted }} home-section--tinted{{ end }}{{ if $.mirrored }} home-service--mirrored{{ end }}" aria-labelledby="{{ $titleId }}">
+<section id="home-{{ $.id }}" class="home-section home-service home-{{ $.id }}{{ if $.mirrored }} home-service--mirrored{{ end }}" aria-labelledby="{{ $titleId }}">
   <div class="home-container">
   <div class="home-service__layout">
     <div class="home-service__intro scroll-fade">

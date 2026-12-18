@@ -49,6 +49,7 @@ hero:
 
 codes:
   eyebrow: Codes conteneurisés
+  icon: tabler-icons/outline/box
   title: Des logiciels conteneurisés, prêts à l’emploi et reproductibles
   text: >-
     Des codes et logiciels couvrant un large spectre d’applications : simulation
@@ -108,6 +109,7 @@ codes:
 
 workflows:
   eyebrow: Workflows
+  icon: tabler-icons/outline/route
   title: Des tâches isolées aux chaînes automatisées et traçables
   text: >-
     Des exemples de workflows permettant d’automatiser et d’orchestrer
@@ -153,6 +155,7 @@ workflows:
 
 notebooks:
   eyebrow: Notebooks ML
+  icon: tabler-icons/outline/notebook
   title: L'apprentissage automatique sur les données matériaux, prêt à l'emploi
   text: >-
     Nous mettons l’apprentissage automatique en pratique sur des données de science
@@ -185,6 +188,7 @@ notebooks:
 
 data:
   eyebrow: Données
+  icon: tabler-icons/outline/database
   title: Un espace pour vos données matériaux, des fichiers bruts aux fiches consultables
   text: >-
     La plateforme de données DIAMOND permet aux projets du PEPR DIADEM de
@@ -232,6 +236,7 @@ data:
 
 news:
   eyebrow: Actualités
+  icon: tabler-icons/outline/news
   title: Les dernières nouvelles de DIAMOND
   count: 4
   link:
@@ -240,6 +245,7 @@ news:
 
 faq:
   eyebrow: FAQ
+  icon: tabler-icons/outline/help-circle
   title: Foire aux questions
   text: Les questions que l'on nous pose le plus souvent. Vous ne trouvez pas la vôtre ? Lisez la FAQ complète ou écrivez-nous.
   link:

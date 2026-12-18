@@ -110,13 +110,6 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
     padding-block: $home-section-space;
 }
 
-// Full-bleed band: reaches the viewport edges through the page gutter
-.home-section--tinted {
-    margin-inline: calc(var(--bs-gutter-x) * -0.5);
-    padding-inline: calc(var(--bs-gutter-x) * 0.5);
-    background-color: var(--home-tinted);
-}
-
 .home-section-header {
     max-width: 40rem;
     margin-bottom: 2.5rem;
@@ -1519,12 +1512,6 @@ h3.catalog-group__title {
 // ---------------------------------------------------------------------------
 // FAQ
 
-// Where untinted sections follow one another, each drops its top padding and
-// leaves a single gap (the preceding section's bottom padding) between them
-.home-section:not(.home-section--tinted) + .home-section:not(.home-section--tinted) {
-    padding-top: 0;
-}
-
 .home-faq__layout {
     display: grid;
     gap: 2rem;
@@ -1626,7 +1613,8 @@ details.home-faq__item {
     padding-bottom: $home-footer-space;
 }
 
-// Tinted and crossed by the lattice like the header of the other pages
+// Tinted and crossed by the lattice like the header of the FAQ page, which it
+// closes. The home page drops the panel for a sky (see _home-sections.scss).
 .home-contact__panel {
     position: relative;
     isolation: isolate;

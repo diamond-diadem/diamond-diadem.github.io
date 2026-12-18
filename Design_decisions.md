@@ -376,9 +376,41 @@ pages beside it, one column was three times the height of the other, and
 centring or top-aligning the short one only moved the empty space around.
 Text and diagram are of similar height, so the columns now balance.
 
-**Band tint.** Services alternate band tint (Workflows and Data tinted)
-and side (ML notebooks mirrored); untinted sections that follow each other
-share a single gap.
+**Side.** ML notebooks is mirrored, so consecutive services swap sides.
+
+## Home services alternate with a band of the hero's sky
+
+**Decision.** Every other service of the home page (Workflows, Data) lies on
+a pale blue band (deep green in dark mode). The band rises from the section
+above it as a low faceted ridge and ends on one long, shallow facet, like the
+underside of a cut stone. News and FAQ are not services and stay on the page
+color, sharing a single gap. Every section opens on its icon and name, the
+same as in the hero panel. The last one, the call to contact, has no panel:
+its title is set like the hero's, on a sky running down behind the mountains
+of the footer.
+
+**Why.** Readers could not tell when they had moved from one service to the
+next: the beige tint was barely visible in light mode and invisible in dark
+mode, and the name of each section was a small line of capitals. The ridge and the sky also tie the sections to the
+hero above and the footer below.
+
+**One palette, not a color per service.** Suggested and not kept (December
+2026): four hues would compete with the logos of the codes, the diagrams and
+the news pictures, mean nothing to a newcomer, and need a checked pair for
+each color mode. Tone, ridge and icon mark the change without relying on hue.
+
+**One ridge per band, at its top.** One at every boundary was tried: six in a
+page turned a landmark into a pattern. At the foot, a straight edge looked
+like a cut, and a fade into the page left no break before the next section;
+the facet is a clear edge that does not repeat the ridge.
+
+**Progressive enhancement.** The ridge and the facet are backgrounds drawn
+in the stylesheet: no request, script or animation.
+
+**Custom over Doks.** Doks has no section dividers or bands, so this is custom.
+
+**Where in the code.** `assets/scss/diamond/_home-sections.scss`; `icon` of
+each section in the home front matter, `home/section-header.html`.
 
 ## The home shortcuts lead to the services' pages
 

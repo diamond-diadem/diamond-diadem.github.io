@@ -51,7 +51,14 @@ $site-footer-sitemap-basis: 34rem;
     );
 }
 
+// Read by the home page too, whose last section runs down behind the skyline
+:root {
+    --footer-skyline-height: clamp(5.5rem, 15vw, 15rem);
+}
+
 .site-footer {
+    // Above the last section of the home page, which reaches under it
+    position: relative;
     margin-top: auto;
     color: var(--footer-text);
 }
@@ -60,10 +67,16 @@ $site-footer-sitemap-basis: 34rem;
 .site-footer-skyline {
     display: block;
     width: 100%;
-    height: clamp(5.5rem, 15vw, 15rem);
+    height: var(--footer-skyline-height);
     // Covers the hairline some browsers leave between the two blocks
     margin-bottom: -1px;
     pointer-events: none;
+
+    // Wider than the drawing, its height stops growing: let the highest peaks
+    // stand out of the box rather than cut them flat
+    @media (min-width: 100em) {
+        overflow: visible;
+    }
 }
 
 .skyline-far {
