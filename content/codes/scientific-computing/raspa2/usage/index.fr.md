@@ -8,13 +8,13 @@ description: "Tutoriel sur l'image Apptainer RASPA2 de DIAMOND : récupération 
 
 {{< callout context="note" title="Prérequis" >}}
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - L'image [`raspa2.sif`]({{% ref "/codes/scientific-computing/raspa2/" %}})
 - Les [fichiers d'entrée](/downloads/raspa2-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/use/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/use/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
@@ -36,7 +36,7 @@ apptainer exec raspa2.sif simulate -i MC_methane.input -d /
 
 ## Utilisation détaillée du conteneur RASPA2
 
-Cette section explique comment utiliser le conteneur RASPA2. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/use/apptainer-image/#apptainer--cours-accéléré).
+Cette section explique comment utiliser le conteneur RASPA2. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
 
 ### Introduction
 

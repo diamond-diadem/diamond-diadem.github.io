@@ -1,7 +1,8 @@
 ---
 title: AiiDA tutorial
-weight: 10
+weight: 1
 aliases:
+  - /documentation/use/aiida/
   - /documentation/by-container/aiida/
 author: Yaidel Toledo
 description: "Tutorial on using AiiDA via the DIAMOND Apptainer container to automate materials calculation workflows with automated provenance tracking."
@@ -9,7 +10,7 @@ description: "Tutorial on using AiiDA via the DIAMOND Apptainer container to aut
 
 {{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
 
-Before following these instructions, you must have Apptainer installed on your machine; see [this link]({{% ref "/documentation/install/install-apptainer/" %}}) for more details.
+Before following these instructions, you must have Apptainer installed on your machine; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
 
 This tutorial explains how to interact with AiiDA's Apptainer image.
 

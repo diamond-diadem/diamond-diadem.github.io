@@ -1,11 +1,11 @@
 ---
 title: About Apptainer
-linkTitle: Apptainer
 seo:
   description: Apptainer (Singularity) containers for high-performance computing, delivering
     portable, reproducible scientific workflows through modern containerization.
 weight: 2
 aliases:
+  - /documentation/use/apptainer/
   - /about/apptainer/
 ---
 

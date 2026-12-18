@@ -1,12 +1,14 @@
 ---
 title: Comment interagir avec une image Apptainer ?
-weight: 3
+weight: 5
 description: "Guide des commandes Apptainer essentielles pour interagir avec les images de conteneurs scientifiques de DIAMOND : shell, exec et run."
+aliases:
+  - /documentation/use/apptainer-image/
 ---
 
 {{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
 
-En préalable de ces explications, il est nécessaire d'avoir installé Apptainer sur votre machine ; voir [ce lien](/documentation/install/install-apptainer/) pour plus de détails.
+En préalable de ces explications, il est nécessaire d'avoir installé Apptainer sur votre machine ; voir [ce lien](/documentation/apptainer/install-apptainer/) pour plus de détails.
 
 Ce tutoriel explicite les principales commandes permettant d'interagir avec une image Apptainer pour générer et manipuler des conteneurs. Les instructions présentées ici sont en principe valables pour tout conteneur Apptainer.
 
@@ -124,7 +126,7 @@ WARNING: Environment variable USER already has value [newusername], will not for
 
 ## Isolation entre l'hôte et le conteneur
 
-Par défaut, Apptainer n'isole pas totalement le conteneur du système de la machine hôte, mais il existe des options permettant d'altérer plus ou moins finement ce comportement. Ces options, ainsi que les répertoires partagés par défaut, sont discutés extensivement dans une [section dédiée de la documentation](/documentation/use/apptainer-isolation-flags/).
+Par défaut, Apptainer n'isole pas totalement le conteneur du système de la machine hôte, mais il existe des options permettant d'altérer plus ou moins finement ce comportement. Ces options, ainsi que les répertoires partagés par défaut, sont discutés extensivement dans une [section dédiée de la documentation](/documentation/apptainer/apptainer-isolation-flags/).
 
 Ici, on se contente de présenter l'option la plus générale (`--containall`) permettant d'isoler à la fois l'environnement logiciel et le système de fichiers du conteneur vis-à-vis de ceux de l'hôte.
 
@@ -152,8 +154,8 @@ cat $PWD/test-host.txt $PWD/test-container.txt
 
 Si ce tutoriel vous a été utile pour découvrir les bases d'Apptainer, vous pouvez également consulter les pages suivantes afin de mieux vous approprier les outils de la plateforme :
 
-- [Comment utiliser les conteneurs sur clusters HPC ?](/documentation/use/apptainer-hpc/)
-- [Quelles sont les options d'isolation entre un conteneur et sa machine hôte ?](/documentation/use/apptainer-isolation-flags/)
-- [Et pour les paquets Guix ?](/documentation/use/guix-package)
+- [Comment utiliser les conteneurs sur clusters HPC ?](/documentation/apptainer/apptainer-hpc/)
+- [Quelles sont les options d'isolation entre un conteneur et sa machine hôte ?](/documentation/apptainer/apptainer-isolation-flags/)
+- [Et pour les paquets Guix ?](/documentation/guix/guix-package)
 - [Comment demander de l'aide ?](/contact/)
 

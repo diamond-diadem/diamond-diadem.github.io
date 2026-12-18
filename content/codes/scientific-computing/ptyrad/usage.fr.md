@@ -8,12 +8,12 @@ description: "Tutoriel du conteneur PtyRAD de DIAMOND : récupération de l'imag
 
 {{< callout title="Prérequis" >}}
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - L'image [`ptyrad.sif`](/codes/scientific-computing/ptyrad/)
 
 {{< /callout >}}
 
-Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/use/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/use/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Démarrage rapide
 
@@ -56,7 +56,7 @@ Le seconde consiste à utiliser l'interface en ligne de commande (reconstruction
 
 ## Utilisation détaillée du conteneur PtyRAD
 
-Cette section présente d'autres façons d'utiliser l'image PtyRAD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/use/apptainer-image/#apptainer--crash-course).
+Cette section présente d'autres façons d'utiliser l'image PtyRAD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--crash-course).
 
 ### Lancer avec GPU
 

@@ -8,7 +8,7 @@ description: "Tutorial on using the DIAMOND GPUMD Apptainer container: pulling t
 
 {{< callout context="note" title="Prerequisites" >}}
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 
 {{< /callout >}}
 
@@ -19,7 +19,7 @@ The image contains the following tools:
 - `gpumd`, the molecular dynamics executable;
 - `nep`, the Neuroevolution Potential executable;
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/use/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/use/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Recovering the image
 
@@ -68,7 +68,7 @@ The `--nv` flag gives the container access to NVIDIA GPU devices and drivers fro
 
 ## Detailed usage for the GPUMD container
 
-This section presents different ways to use the GPUMD image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/use/apptainer-image/#apptainer-crash-course" %}}).
+This section presents different ways to use the GPUMD image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer-crash-course" %}}).
 
 ### Using the GPUMD container
 
@@ -126,7 +126,7 @@ apptainer inspect $HOME/apptainer-images/gpumd.sif
 
 ### Partial or total isolation
 
-By default, Apptainer does not fully isolate the container from the host system. One can either have partial or total isolation using respectively the flags `--no-mount` or `--no-home` and `--containall` (see [this link]({{% ref "/documentation/use/apptainer-isolation-flags/" %}}) for more information).
+By default, Apptainer does not fully isolate the container from the host system. One can either have partial or total isolation using respectively the flags `--no-mount` or `--no-home` and `--containall` (see [this link]({{% ref "/documentation/apptainer/apptainer-isolation-flags/" %}}) for more information).
 
 Whenever `--containall` is activated, the directory on the host machine containing the GPUMD input files cannot be accessed from the container unless it is explicitly mounted.
 

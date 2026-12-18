@@ -1,11 +1,11 @@
 ---
 title: About Guix
-linkTitle: Guix
 seo:
   description: GNU Guix delivers reproducible HPC software stacks for DIAMOND, providing
     a dependable package manager for scientific tooling distribution.
-weight: 7
+weight: 1
 aliases:
+  - /documentation/use/guix/
   - /about/guix/
 ---
 

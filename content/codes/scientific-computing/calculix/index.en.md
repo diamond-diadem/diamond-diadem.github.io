@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://www.calculix.de/"
 ---
 
-Below are the commands to download the container images. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/use/apptainer-image" %}}) page.
+Below are the commands to download the container images. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/apptainer/apptainer-image" %}}) page.
 
 CalculiX has two independent parts: CrunchiX and GraphiX.
 

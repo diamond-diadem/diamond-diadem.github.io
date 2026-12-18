@@ -8,13 +8,13 @@ description: "Tutorial on the DIAMOND OpenDiS Apptainer container: pulling the i
 
 {{< callout title="Prerequisites" >}}
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - The [`opendis.sif` image]({{% ref "/codes/scientific-computing/opendis/" %}})
 - The [input files](/downloads/opendis-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/use/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/use/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
@@ -39,7 +39,7 @@ apptainer exec opendis.sif python3 test_frank_read_src_exadis.py
 
 ## Detailed usage for the OpenDiS container
 
-This section presents different ways to use the OpenDiS image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/use/apptainer-image/#apptainer--crash-course" %}}).
+This section presents different ways to use the OpenDiS image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 ### Introduction
 

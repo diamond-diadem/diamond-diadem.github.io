@@ -7,7 +7,7 @@ scale: electronic
 website: "http://www.xcrysden.org/"
 ---
 
-Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/use/apptainer-image" %}}) page.
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/apptainer/apptainer-image" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}

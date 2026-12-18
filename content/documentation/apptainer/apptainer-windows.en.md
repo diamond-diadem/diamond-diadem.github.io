@@ -1,7 +1,9 @@
 ---
 title: "Using Apptainer on Windows"
-weight: 2
+weight: 4
 description: "How to install and use Apptainer on Windows via WSL2 to access the scientific containers and codes available on the DIAMOND platform."
+aliases:
+  - /documentation/install/apptainer-windows/
 ---
 
 Designed primarily for high-performance computing, Apptainer — the containerization solution chosen for the DIAMOND project — natively works only on Linux. If it cannot be used on a Linux distribution, it is necessary to use a virtual machine that emulates a Linux system as an intermediary between Apptainer and the kernel of any other operating system (like Windows).
@@ -10,7 +12,7 @@ Designed primarily for high-performance computing, Apptainer — the containeriz
 
 The official Apptainer documentation recommends **Windows Subsystem for Linux (WSL2)** as the solution to virtualize a Linux kernel on all versions of Windows 10 and later.
 
-For more information on installing WSL2 on a Windows system, you can refer to the [official Windows documentation](https://learn.microsoft.com/fr-fr/windows/wsl/install) or [Apptainer's documentation](https://apptainer.org/docs/admin/1.3/installation.html#windows).
+For more information on installing WSL2 on a Windows system, you can refer to the [official Windows documentation](https://learn.microsoft.com/fr-fr/windows/wsl/install) or [Apptainer's documentation](https://apptainer.org/docs/admin/latest/installation.html#windows).
 
 In summary, for all recent versions of Windows (build `19041` and later), installation is done with a single line in PowerShell (with administrator rights):
 
@@ -35,7 +37,7 @@ Once this is done, you can launch WSL2 from any PowerShell or Windows terminal w
 wsl.exe
 ```
 
-Once WSL2 is available with the ability to emulate any Linux distribution, you can install Apptainer just like on any other Linux operating system by following the [official documentation](https://apptainer.org/docs/admin/1.3/installation.html#installation-on-linux).
+Once WSL2 is available with the ability to emulate any Linux distribution, you can install Apptainer just like on any other Linux operating system by following the [official documentation](https://apptainer.org/docs/admin/latest/installation.html#installation-on-linux).
 
 ## Performance Overhead
 

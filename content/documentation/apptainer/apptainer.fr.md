@@ -1,11 +1,11 @@
 ---
 title: À propos d'Apptainer
-linkTitle: Apptainer
 seo:
   description: Apptainer (Singularity) apporte des conteneurs HPC portables pour garantir
     la reproductibilité scientifique et la portabilité des applications.
 weight: 2
 aliases:
+  - /documentation/use/apptainer/
   - /about/apptainer/
 ---
 

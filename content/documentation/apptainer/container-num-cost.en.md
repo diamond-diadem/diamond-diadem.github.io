@@ -1,7 +1,9 @@
 ---
 title: "Numerical cost of container use"
-weight: 5
+weight: 8
 description: "Analysis of the numerical performance cost of using Apptainer containers and Guix packages for scientific simulations on the DIAMOND platform."
+aliases:
+  - /documentation/use/container-num-cost/
 ---
 
 A user may wonder whether switching to the use of containers via Apptainer or packages via Guix will change the computational performance.

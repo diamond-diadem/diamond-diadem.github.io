@@ -1,5 +1,5 @@
 ---
-title: Utiliser les outils de la plateforme
+title: AiiDA
 weight: 3
 exclude_search: true
 build:

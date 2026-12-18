@@ -8,12 +8,12 @@ description: "Tutorial on using the DIAMOND FEniCS container image with Apptaine
 
 {{< callout context="note" title="Prerequisites" >}}
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation)) or Docker (see [the official installation guide](https://docs.docker.com/engine/install/))
+- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation)) or Docker (see [the official installation guide](https://docs.docker.com/engine/install/))
 - The [input files](/downloads/fenics-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/use/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/use/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 {{< callout context="tip" title="Apptainer or Docker?" icon="tabler-icons/outline/help-circle" >}}
 
@@ -74,7 +74,7 @@ Here, `-v "$PWD":/work -w /work` makes the current directory available inside th
 
 ## Detailed usage for the FEniCS container
 
-This section presents different ways to use the FEniCS image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/use/apptainer-image/#apptainer--crash-course" %}}).
+This section presents different ways to use the FEniCS image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 ### Introduction
 

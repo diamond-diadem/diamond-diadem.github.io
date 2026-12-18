@@ -1,8 +1,10 @@
 ---
 title: Using containers on HPC clusters
 linkTitle: Using containers on HPC clusters
-weight: 4
+weight: 7
 description: "Guide for using DIAMOND Apptainer containers on high-performance computing clusters, covering both interactive and batch execution modes."
+aliases:
+  - /documentation/use/apptainer-hpc/
 ---
 
 An important part of the codes provided by the DIAMOND platform are compatible with and designed to run on High Performance Computing (HPC) platforms. There are multiple ways of using HPC clusters, and we will differentiate between two cases:

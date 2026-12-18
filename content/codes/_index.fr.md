@@ -31,7 +31,7 @@ Les codes sont mis à disposition sous forme conteneurisée. Pourquoi ? Pour pou
 {{< details "Comment l'utiliser ?" >}}
 Tous les conteneurs ci-dessous sont prêts à être téléchargés et utilisés immédiatement. Un seul prérequis : avoir accès sur la machine au logiciel de conteneurisation dont vous allez vous servir. Nous vous proposons des conteneurs Apptainer (conçu pour le HPC) et Docker (plus répandu).
 
-Vous n'avez jamais utilisé de conteneur ? Il y a un petit temps d’apprentissage, et nous avons tout prévu : des tutoriels pas à pas sur l'[installation d'Apptainer]({{% ref "documentation/install/install-apptainer" %}}) et l'[utilisation des codes conteneurisés]({{% ref "documentation/use/apptainer-image" %}}), ainsi qu'un exemple concret pour chaque conteneur.
+Vous n'avez jamais utilisé de conteneur ? Il y a un petit temps d’apprentissage, et nous avons tout prévu : des tutoriels pas à pas sur l'[installation d'Apptainer]({{% ref "documentation/apptainer/install-apptainer" %}}) et l'[utilisation des codes conteneurisés]({{% ref "documentation/apptainer/apptainer-image" %}}), ainsi qu'un exemple concret pour chaque conteneur.
 
 Toujours bloqué ? Nous sommes toujours là pour [vous aider]({{% ref "/contact" %}}).
 {{< /details >}}

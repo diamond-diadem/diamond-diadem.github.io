@@ -16,7 +16,7 @@ Ce tutoriel propose une série de notebooks pédagogiques pour découvrir l’ap
 
 Au choix :
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - Docker
 - Python 3.10+ avec `uv` et Graphviz (les instructions d'installation sont fournies dans le tutoriel)
 

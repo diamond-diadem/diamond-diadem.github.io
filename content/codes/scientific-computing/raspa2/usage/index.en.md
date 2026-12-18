@@ -8,13 +8,13 @@ description: "Tutorial on using the DIAMOND RASPA2 Apptainer container: pulling 
 
 {{< callout context="note" title="Prerequisites" >}}
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - The [`raspa2.sif` image]({{% ref "/codes/scientific-computing/raspa2/" %}})
 - The [input files](/downloads/raspa2-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/use/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/use/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
@@ -36,7 +36,7 @@ apptainer exec raspa2.sif simulate -i MC_methane.input -d /
 
 ## Detailed usage for the RASPA2 container
 
-This section explains how to use the RASPA2 image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/use/apptainer-image/#apptainer--crash-course" %}}).
+This section explains how to use the RASPA2 image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 ### Introduction
 

@@ -1,11 +1,11 @@
 ---
 title: À propos de Guix
-linkTitle: Guix
 seo:
   description: GNU Guix, le gestionnaire de paquets HPC choisi par DIAMOND, garantit
     des distributions reproductibles pour les logiciels scientifiques.
-weight: 7
+weight: 1
 aliases:
+  - /documentation/use/guix/
   - /about/guix/
 ---
 

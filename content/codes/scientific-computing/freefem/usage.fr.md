@@ -8,13 +8,13 @@ description: "Tutoriel sur l'utilisation du conteneur Apptainer FreeFEM de DIAMO
 
 {{< callout context="note" title="Prérequis" >}}
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - L'image [`freefem.sif`]({{% ref "/codes/scientific-computing/freefem/" %}})
 - Les [fichiers d'entrée](/downloads/freefem-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/use/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/use/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
@@ -41,13 +41,13 @@ apptainer exec freefem.sif ff-mpirun -np N MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 
 
 ## Utilisation détaillée du conteneur FreeFEM
 
-Cette section présente différentes façons d'utiliser l'image FreeFEM. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/use/apptainer-image/#apptainer--cours-accéléré).
+Cette section présente différentes façons d'utiliser l'image FreeFEM. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
 
 ### Introduction
 
 FreeFEM est un logiciel open-source pour résoudre les équations aux dérivées partielles en utilisant la méthode des éléments finis, avec un langage de script dédié pour définir les géométries, les maillages et les solveurs. Il prend en charge une large gamme d'éléments finis, la génération adaptative de maillages et le calcul parallèle (via PETSc, HPDDM, etc.), et fonctionne sur Windows, macOS et Linux.
 
-L'exécutable séquentiel principal de l'image est `FreeFem++`. L'exécutable parallèle (MPI) est `FreeFem++-mpi`. Il peut être exécuté avec les modes parallèles hybride et embarqué d'Apptainer (voir [cette page](/documentation/use/apptainer-hpc) pour plus de détails sur ces modes). L'image contient également un exécutable raccourci vers `FreeFem++-mpi` appelé `ff-mpirun` qui ne peut être appelé que depuis l'intérieur du conteneur (mode embarqué uniquement). Ainsi, les commandes suivantes sont équivalentes :
+L'exécutable séquentiel principal de l'image est `FreeFem++`. L'exécutable parallèle (MPI) est `FreeFem++-mpi`. Il peut être exécuté avec les modes parallèles hybride et embarqué d'Apptainer (voir [cette page](/documentation/apptainer/apptainer-hpc) pour plus de détails sur ces modes). L'image contient également un exécutable raccourci vers `FreeFem++-mpi` appelé `ff-mpirun` qui ne peut être appelé que depuis l'intérieur du conteneur (mode embarqué uniquement). Ainsi, les commandes suivantes sont équivalentes :
 
 ```bash
 apptainer exec freefem.sif mpirun -np N FreeFem++-mpi # Exécutable parallèle
@@ -103,5 +103,5 @@ apptainer exec freefem.sif ff-mpirun -np N MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 
 mpirun -np N apptainer exec freefem.sif FreeFem++-mpi MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 50
 ```
 
-Plus d'informations sur l'utilisation des conteneurs Apptainer en parallèle, y compris sur les clusters et la différence entre les modes parallèle embarqué et hybride, sont disponibles sur [cette page](/documentation/use/apptainer-hpc).
+Plus d'informations sur l'utilisation des conteneurs Apptainer en parallèle, y compris sur les clusters et la différence entre les modes parallèle embarqué et hybride, sont disponibles sur [cette page](/documentation/apptainer/apptainer-hpc).
 

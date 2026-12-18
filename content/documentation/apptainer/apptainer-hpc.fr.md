@@ -1,8 +1,10 @@
 ---
 title: Utilisation des conteneurs sur les clusters HPC
 linkTitle: Utilisation des conteneurs sur les clusters HPC
-weight: 4
+weight: 7
 description: "Guide d'utilisation des conteneurs Apptainer de DIAMOND sur les clusters de calcul haute performance : modes d'accès interactif et batch."
+aliases:
+  - /documentation/use/apptainer-hpc/
 ---
 
 Une partie importante des codes fournis par la plateforme DIAMOND est conçue pour fonctionner sur les plateformes de calcul haute performance (**HPC — High Performance Computing**). Il existe plusieurs façons d’utiliser les clusters HPC, et nous distinguerons deux cas :

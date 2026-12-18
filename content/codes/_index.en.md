@@ -31,7 +31,7 @@ The codes are provided in containerized form. Why? So that they run identically 
 {{< details "How to use it?" >}}
 Every container below is ready to download and use right away. There is only one prerequisite: having access, on the machine, to the containerization software you will use. We provide Apptainer containers (designed for HPC) and Docker containers (more widely used).
 
-Never used a container before? There is a small learning curve, and we have you covered: step-by-step tutorials on [installing Apptainer]({{% ref "documentation/install/install-apptainer" %}}) and [using containerized codes]({{% ref "documentation/use/apptainer-image" %}}), plus a real-world example for each container.
+Never used a container before? There is a small learning curve, and we have you covered: step-by-step tutorials on [installing Apptainer]({{% ref "documentation/apptainer/install-apptainer" %}}) and [using containerized codes]({{% ref "documentation/apptainer/apptainer-image" %}}), plus a real-world example for each container.
 
 Still stuck? We are always [here to help]({{% ref "/contact" %}}).
 {{< /details >}}

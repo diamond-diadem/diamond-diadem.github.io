@@ -1,7 +1,9 @@
 ---
 title: "Apptainer sous Windows ?"
-weight: 2
+weight: 4
 description: "Comment installer et utiliser Apptainer sous Windows via WSL2 pour accéder aux conteneurs et codes scientifiques de la plateforme DIAMOND."
+aliases:
+  - /documentation/install/apptainer-windows/
 ---
 
 Étant orientée par construction vers le calcul haute performance, Apptainer - la solution de conteneurisation choisie dans le cadre de DIAMOND - ne fonctionne nativement que sur Linux. Dans le cas où l'on ne peut pas l'utiliser sur une distribution Linux, il est nécessaire de passer par une machine virtuelle émulant un système Linux comme intermédiaire entre Apptainer et le noyau de tout autre système d'exploitation (comme Windows).
@@ -10,7 +12,7 @@ description: "Comment installer et utiliser Apptainer sous Windows via WSL2 pour
 
 La documentation officielle d'Apptainer préconise **Windows Subsystem for Linux (WSL2)** comme solution pour virtualiser un noyau Linux sur toutes les versions de Windows 10 et ultérieures.
 
-Pour plus d'informations sur l'installation de WSL2 sur un système Windows, on peut se référer à la [documentation officielle de Windows](https://learn.microsoft.com/fr-fr/windows/wsl/install) ou à [celle d'Apptainer](https://apptainer.org/docs/admin/1.3/installation.html#windows).
+Pour plus d'informations sur l'installation de WSL2 sur un système Windows, on peut se référer à la [documentation officielle de Windows](https://learn.microsoft.com/fr-fr/windows/wsl/install) ou à [celle d'Apptainer](https://apptainer.org/docs/admin/latest/installation.html#windows).
 
 En résumé, pour toutes les versions récentes de Windows (build `19041` et ultérieurs), l'installation se fait en une ligne au sein d'un PowerShell (avec droits administrateur) :
 
@@ -35,7 +37,7 @@ Dès lors, on peut lancer WSL2 depuis n'importe quel PowerShell ou terminal Wind
 wsl.exe
 ```
 
-Une fois WSL2 disponible avec la possibilité d'émuler une distribution Linux quelconque, on peut y installer Apptainer comme on le ferait sur n'importe quelle autre système d'exploitation Linux [en suivant la documentation officielle](https://apptainer.org/docs/admin/1.3/installation.html#installation-on-linux).
+Une fois WSL2 disponible avec la possibilité d'émuler une distribution Linux quelconque, on peut y installer Apptainer comme on le ferait sur n'importe quelle autre système d'exploitation Linux [en suivant la documentation officielle](https://apptainer.org/docs/admin/latest/installation.html#installation-on-linux).
 
 ## Coût numérique
 

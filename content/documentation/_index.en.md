@@ -9,13 +9,25 @@ seo:
 
 The main purpose of this documentation is to help you get to grips with the various platform tools offered by [DIAMOND]({{% ref "/about/diamond/" %}}).
 
-Here are the links for quick access to the documentation section for the tools you are interested in:
+Here are the links for quick access to the documentation of the tools you are interested in.
 
-- [Installing Apptainer]({{% ref "/documentation/install/install-apptainer/" %}})
-- [Installing Guix]({{% ref "/documentation/install/install-guix/" %}})
-- [Using an Apptainer image]({{% ref "/documentation/use/apptainer-image/" %}})
-- [Using a Guix package]({{% ref "/documentation/use/guix-package/" %}})
-- [Using AiiDA]({{% ref "/documentation/use/aiida" %}})
+## Apptainer
+
+- [Installing Apptainer]({{% ref "/documentation/apptainer/install-apptainer" %}})
+- [Using an Apptainer image]({{% ref "/documentation/apptainer/apptainer-image" %}})
+- [Using containers on HPC clusters]({{% ref "/documentation/apptainer/apptainer-hpc" %}})
+
+## Guix
+
+- [Installing Guix]({{% ref "/documentation/guix/install-guix" %}})
+- [Using a Guix package]({{% ref "/documentation/guix/guix-package" %}})
+
+## AiiDA
+
+- [Using AiiDA]({{% ref "/documentation/aiida/aiida" %}})
+
+## Other resources
+
 - [Frequently asked questions (FAQ)]({{% ref "/faqs" %}})
 - [ML notebooks]({{% ref "/notebooks/ml-training" %}}): ML applied to materials science, from data quality to Bayesian optimization
 

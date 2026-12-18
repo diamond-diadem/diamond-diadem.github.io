@@ -8,13 +8,13 @@ description: "Tutorial on the DIAMOND n2p2 Apptainer container: training a neura
 
 {{< callout context="note" title="Prerequisites" >}}
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - The [`n2p2.sif`]({{% ref "/codes/scientific-computing/n2p2/" %}})
 - The [input files](/downloads/n2p2-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/use/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/use/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
@@ -54,7 +54,7 @@ apptainer exec ../n2p2.sif nnp-predict 1
 
 ## Detailed usage for the n2p2 container
 
-This section presents a step-by-step guide to using the n2p2 image for training a neural network potential (NNP) for Cu2S and predicting energies and forces. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/use/apptainer-image/#apptainer--crash-course" %}}).
+This section presents a step-by-step guide to using the n2p2 image for training a neural network potential (NNP) for Cu2S and predicting energies and forces. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 ### Introduction
 
@@ -232,5 +232,5 @@ For further reading, refer to the [n2p2 documentation](https://compphysvienna.gi
 - [nnp-train](https://compphysvienna.github.io/n2p2/tools/nnp-train.html#nnp-train)
 - [nnp-predict](https://compphysvienna.github.io/n2p2/tools/nnp-predict.html#nnp-predict)
 
-The commands above use Apptainer "embedded" parallel mode. More information on using Apptainer containers in parallel, including usage on clusters and the difference between embedded and hybrid parallel modes, can be found on [this page]({{% ref "/documentation/use/apptainer-hpc" %}}).
+The commands above use Apptainer "embedded" parallel mode. More information on using Apptainer containers in parallel, including usage on clusters and the difference between embedded and hybrid parallel modes, can be found on [this page]({{% ref "/documentation/apptainer/apptainer-hpc" %}}).
 

@@ -9,5 +9,5 @@ build:
 {{< details "What is a container?" >}}
 A container is a box that holds a piece of software with everything it needs to run. You download it and run it: nothing to install, and the software behaves the same on your laptop, on a lab server or on a supercomputer.
 
-[Learn more about containers]({{% ref "/documentation/use/containers" %}})
+[Learn more about containers]({{% ref "/documentation/apptainer/containers" %}})
 {{< /details >}}

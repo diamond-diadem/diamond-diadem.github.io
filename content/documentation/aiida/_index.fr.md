@@ -1,5 +1,5 @@
 ---
-title: Use the platform tools
+title: AiiDA
 weight: 3
 exclude_search: true
 build:

@@ -1,7 +1,8 @@
 ---
 title: Tutoriel AiiDA
-weight: 10
+weight: 1
 aliases:
+  - /documentation/use/aiida/
   - /documentation/by-container/aiida/
 author: Yaidel Toledo
 description: "Tutoriel sur l'utilisation d'AiiDA via le conteneur Apptainer de DIAMOND pour automatiser des workflows de calcul de matériaux avec traçabilité."
@@ -9,7 +10,7 @@ description: "Tutoriel sur l'utilisation d'AiiDA via le conteneur Apptainer de D
 
 {{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
 
-En préalable de ces explications, il est nécessaire d'avoir installé Apptainer sur votre machine ; voir [ce lien](/documentation/install/install-apptainer/) pour plus de détails.
+En préalable de ces explications, il est nécessaire d'avoir installé Apptainer sur votre machine ; voir [ce lien](/documentation/apptainer/install-apptainer/) pour plus de détails.
 
 Ce tutoriel explicite la démarche à suivre pour interagir avec l'image Apptainer d'AiiDA.
 

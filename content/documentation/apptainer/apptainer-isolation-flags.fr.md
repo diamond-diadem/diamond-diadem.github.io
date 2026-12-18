@@ -3,6 +3,8 @@ title: Options d'isolation avancées pour Apptainer
 linkTitle: Options d'isolation avancées pour Apptainer
 weight: 6
 description: "Guide avancé sur les options d'isolation des conteneurs Apptainer : contrôle du partage entre hôte et conteneur pour les simulations sur DIAMOND."
+aliases:
+  - /documentation/use/apptainer-isolation-flags/
 ---
 
 Cette page est dédiée aux discussions autour de l'isolation des conteneurs Apptainer. Ce point est évoqué rapidement dans la plupart des tutoriels de la plateforme ; cette page couvre les tenants et les aboutissants de l'isolation plus en profondeur, avec l'objectif de permettre un contrôle plus fin du partage entre hôte et conteneur.

@@ -10,12 +10,12 @@ description: "Tutoriel sur l’utilisation de l’image Apptainer Wannier90 de D
 
 {{< callout context="note" title="Prérequis" icon="tabler-icons/outline/info-circle" >}}
 
-- Avoir installé **Apptainer** [(guide d'installation)]({{% ref "/documentation/install/install-apptainer" %}})
+- Avoir installé **Apptainer** [(guide d'installation)]({{% ref "/documentation/apptainer/install-apptainer" %}})
 - Avoir téléchargé l'image **wannier90.sif** [disponible ici]({{% ref "/codes/scientific-computing/wannier90/" %}})
 - Avoir téléchargé les **fichiers d’entrée** [disponibles ici](/downloads/wannier90-tutorial-inputs.tar.gz)
 - Optionnellement, avoir téléchargé [l'image XCrySDen]({{% ref "/codes/visualisation/xcrysden/" %}}) pour visualiser les fonctions de Wannier
 
-Pour plus d'informations sur les conteneurs Apptainer, veuillez consulter la [page dédiée]({{% ref "/documentation/use/apptainer" %}}) ou suivre [ce tutoriel]({{% ref "/documentation/use/apptainer-image" %}}) pour s'approprier les principales commandes d'Apptainer.
+Pour plus d'informations sur les conteneurs Apptainer, veuillez consulter la [page dédiée]({{% ref "/documentation/apptainer/apptainer" %}}) ou suivre [ce tutoriel]({{% ref "/documentation/apptainer/apptainer-image" %}}) pour s'approprier les principales commandes d'Apptainer.
 {{< /callout >}}
 
 
@@ -56,7 +56,7 @@ apptainer exec ../wannier90.sif wannier90.x lead
 
 ## Utilisation détaillée du conteneur Wannier90
 
-Cette section présente différentes façons d'utiliser l'image Wannier90. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel]({{% ref "/documentation/use/apptainer-image/#apptainer--cours-accéléré" %}}).
+Cette section présente différentes façons d'utiliser l'image Wannier90. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré" %}}).
 
 ### Introduction
 

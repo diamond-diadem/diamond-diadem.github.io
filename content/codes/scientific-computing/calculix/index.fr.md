@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://www.calculix.de/"
 ---
 
-Voici les commandes pour télécharger les images des conteneurs. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Comment interagir avec une image Apptainer ?]({{% ref "/documentation/use/apptainer-image" %}}).
+Voici les commandes pour télécharger les images des conteneurs. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Comment interagir avec une image Apptainer ?]({{% ref "/documentation/apptainer/apptainer-image" %}}).
 
 CalculiX a deux composants indépendants : CrunchiX et GraphiX.
 

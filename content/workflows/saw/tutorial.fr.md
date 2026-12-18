@@ -6,7 +6,7 @@ description: "Tutoriel du workflow simple-adsorption-workflow : simulation Monte
 
 ## Pré-requis
 
-- [Installer Apptainer](/documentation/install/install-apptainer)
+- [Installer Apptainer](/documentation/apptainer/install-apptainer)
 - Télécharger l'image Apptainer :
 
 ```bash

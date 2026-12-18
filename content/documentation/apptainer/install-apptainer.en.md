@@ -1,19 +1,16 @@
 ---
 title: How to install Apptainer?
-weight: 1
+weight: 3
 description: "Installation guide for the Apptainer containerization software on Linux to access scientific code images available on the DIAMOND platform."
+aliases:
+  - /documentation/install/install-apptainer/
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+This tutorial summarizes how to install the container management software [Apptainer](https://apptainer.org/). It is largely based on [official installation instructions](https://apptainer.org/docs/admin/latest/installation.html), and one should read these more exhaustive resources for more details.
 
-This tutorial summarizes how to install the container management software [Apptainer](https://apptainer.org/). It is largely based on [official installation instructions](https://apptainer.org/docs/admin/1.2/installation.html#install-from-pre-built-packages), and one should read these more exhaustive resources for more details.
-
-Apptainer works on any modern Linux distribution ; however, it is not compatible with Windows and MacOS host kernels and does not run natively on those. It is recommended to use virtualization solutions or a Docker container in such cases, which will not be covered in this topic : see more information [here](https://apptainer.org/docs/admin/1.2/installation.html#installation-on-windows-or-mac).
+Apptainer works on any modern Linux distribution ; however, it is not compatible with Windows and MacOS host kernels and does not run natively on those. It is recommended to use virtualization solutions or a Docker container in such cases, which will not be covered in this topic : see more information [here](https://apptainer.org/docs/admin/latest/installation.html#installation-on-windows-or-mac).
 
 Finally, this tutorial focuses on currently supported versions: if you are using a Linux distribution version that is no longer supported (for example, CentOS 7 or Ubuntu 18.04) and you encounter a difficult-to-resolve error, do not hesitate to [contact us]({{% ref "/contact/" %}})!
-
-{{< /callout >}}
-
 
 {{< video-with-consent id="0mDywp6CN30" >}}
 
@@ -136,7 +133,7 @@ Please note the global `apptainer` command will not be available with this insta
 
 ## Install on Windows/MacOS
 
-For Windows user, a dedicated documentation page can be found [here]({{% ref "/documentation/install/apptainer-windows/" %}}).
+For Windows user, a dedicated documentation page can be found [here]({{% ref "/documentation/apptainer/apptainer-windows/" %}}).
 
 For Mac users, it is recommended to use Lima via Homebrew on the [Apptainer documentation](https://apptainer.org/docs/admin/main/installation.html#mac).
 

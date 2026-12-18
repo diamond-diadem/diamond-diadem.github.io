@@ -8,13 +8,13 @@ description: "Tutoriel du conteneur DIAMOND n2p2 : entraîner un potentiel par r
 
 {{< callout context="note" title="Prérequis" >}}
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - L'image [`n2p2.sif`]({{% ref "/codes/scientific-computing/n2p2/" %}})
 - Les [fichiers d'entrée](/downloads/n2p2-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/use/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/use/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
@@ -54,7 +54,7 @@ apptainer exec ../n2p2.sif nnp-predict 1
 
 ## Utilisation détaillée du conteneur n2p2
 
-Cette section présente un guide détaillé expliquant, étape par étape, comment utiliser l'image n2p2 pour entraîner un réseau de neurones pour le Cu2S et prédire les énergies et les forces. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/use/apptainer-image/#apptainer--cours-accéléré).
+Cette section présente un guide détaillé expliquant, étape par étape, comment utiliser l'image n2p2 pour entraîner un réseau de neurones pour le Cu2S et prédire les énergies et les forces. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
 
 ### Introduction
 
@@ -232,5 +232,5 @@ Pour plus d’informations, consulter la [documentation n2p2](https://compphysvi
 - [nnp-train](https://compphysvienna.github.io/n2p2/tools/nnp-train.html#nnp-train)
 - [nnp-predict](https://compphysvienna.github.io/n2p2/tools/nnp-predict.html#nnp-predict)
 
-Les commandes ci-dessus utilisent le mode parallèle « embarqué » d'Apptainer. Plus d'informations sur l'utilisation des conteneurs Apptainer en parallèle, y compris sur les clusters, sont disponibles sur [cette page](/documentation/use/apptainer-hpc).
+Les commandes ci-dessus utilisent le mode parallèle « embarqué » d'Apptainer. Plus d'informations sur l'utilisation des conteneurs Apptainer en parallèle, y compris sur les clusters, sont disponibles sur [cette page](/documentation/apptainer/apptainer-hpc).
 

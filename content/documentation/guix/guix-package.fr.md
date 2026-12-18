@@ -1,12 +1,14 @@
 ---
 title: Accéder aux paquets Guix de DIAMOND
-weight: 8
+weight: 3
 description: "Comment accéder et utiliser les paquets Guix de codes scientifiques de la plateforme DIAMOND pour des simulations de matériaux reproductibles."
+aliases:
+  - /documentation/use/guix-package/
 ---
 
 {{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
 
-En préalable de ces explications, il est nécessaire d'avoir installé Guix sur votre machine ; voir [ce lien](/documentation/install/install-guix/) pour plus de détails.
+En préalable de ces explications, il est nécessaire d'avoir installé Guix sur votre machine ; voir [ce lien](/documentation/guix/install-guix/) pour plus de détails.
 
 Ce tutoriel explicite les principales commandes permettant d'interagir avec les paquets Guix pour générer et interagir avec des environnements logiciels temporaires.
 

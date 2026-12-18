@@ -8,13 +8,13 @@ description: "Tutorial on using the DIAMOND AMITEX_FFTP Apptainer container: pul
 
 {{< callout context="note" title="Prerequisites" >}}
 
-- Apptainer or Docker (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or the corresponding official documentation)
+- Apptainer or Docker (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or the corresponding official documentation)
 - The [`amitex_fftp.sif` image]({{% ref "/codes/scientific-computing/amitex-fftp/" %}})
 - The [input files](/downloads/amitex-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/use/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/use/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 {{< callout context="tip" title="Apptainer or Docker?" icon="tabler-icons/outline/help-circle" >}}
 

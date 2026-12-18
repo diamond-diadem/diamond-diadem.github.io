@@ -16,7 +16,7 @@ Through practical examples, the notebooks progressively introduce different appr
 
 One of the following:
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - Docker
 - Python 3.10+ with `uv` and Graphviz (installation instructions are provided in the tutorial)
 

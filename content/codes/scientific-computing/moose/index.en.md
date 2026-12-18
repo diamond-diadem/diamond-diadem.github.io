@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://mooseframework.inl.gov/"
 ---
 
-Below are the commands to download the container images. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/use/apptainer-image" %}}) page.
+Below are the commands to download the container images. If you don't know how to use the container once downloaded, refer to the [How to interact with an Apptainer image?]({{% ref "/documentation/apptainer/apptainer-image" %}}) page.
 
 Two container images are available:
 

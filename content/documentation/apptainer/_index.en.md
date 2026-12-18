@@ -1,6 +1,6 @@
 ---
-title: Install the platform tools
-weight: 2
+title: Apptainer
+weight: 1
 exclude_search: true
 build:
   render: never

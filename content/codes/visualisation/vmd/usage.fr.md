@@ -8,13 +8,13 @@ description: "Tutoriel sur l'utilisation de l'image Apptainer VMD de DIAMOND : r
 
 {{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
 
-En préalable de ces explications, il est nécessaire d'avoir installé Apptainer sur votre machine ; voir [ce lien](/documentation/install/install-apptainer/) pour plus de détails.
+En préalable de ces explications, il est nécessaire d'avoir installé Apptainer sur votre machine ; voir [ce lien](/documentation/apptainer/install-apptainer/) pour plus de détails.
 
 Ce tutoriel détaille l'utilisation de l'image de conteneur du code VMD téléchargeable à [cette adresse](/codes/visualisation/vmd/). En suivant ce lien, vous récupérez une image Apptainer (format de fichier `.sif`) qui vous permettra de créer des conteneurs à même de faire tourner VMD.
 
-Pour plus d'informations sur les conteneurs Apptainer, veuillez consulter la [page dédiée](/documentation/use/apptainer/).
+Pour plus d'informations sur les conteneurs Apptainer, veuillez consulter la [page dédiée](/documentation/apptainer/apptainer/).
 
-Pour rapidement s'approprier les principales commandes d'Apptainer, vous pouvez vous référer à [ce tutoriel](/documentation/use/apptainer-image/).
+Pour rapidement s'approprier les principales commandes d'Apptainer, vous pouvez vous référer à [ce tutoriel](/documentation/apptainer/apptainer-image/).
 
 {{< /callout >}}
 
@@ -52,7 +52,7 @@ apptainer run $HOME/apptainer-images/vmd.sif <input.file>
 
 ## Détail d'utilisation du conteneur VMD
 
-Cette section présente les différentes manières d'utiliser l'image VMD. Pour plus de détails sur les commandes Apptainer, veuillez vous référer à [ce tutoriel](/documentation/use/apptainer-image/#apptainer--cours-accéléré).
+Cette section présente les différentes manières d'utiliser l'image VMD. Pour plus de détails sur les commandes Apptainer, veuillez vous référer à [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
 
 Pour exécuter VMD sans aucune conteneurisation, on utiliserait la commande :
 
@@ -102,7 +102,7 @@ $HOME/apptainer-images/vmd.sif tutorial-ubiquitin.psf tutorial-pulling.dcd
 
 ### Isolation entre le conteneur et la machine hôte
 
-Par défaut, Apptainer n'isole pas totalement le conteneur du système de la machine hôte ; pour une isolation partielle ou totale, il faut utiliser respectivement les flags `--no-mount` ou `--no-home` et `--containall` (voir [ce lien](/documentation/use/apptainer-isolation-flags) pour plus d'informations). Dans le cas où l'option `--containall` est activée, nous rencontrons deux difficultés.
+Par défaut, Apptainer n'isole pas totalement le conteneur du système de la machine hôte ; pour une isolation partielle ou totale, il faut utiliser respectivement les flags `--no-mount` ou `--no-home` et `--containall` (voir [ce lien](/documentation/apptainer/apptainer-isolation-flags) pour plus d'informations). Dans le cas où l'option `--containall` est activée, nous rencontrons deux difficultés.
 
 #### Partage des ressources graphiques
 

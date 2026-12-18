@@ -8,13 +8,13 @@ description: "Tutorial on using the DIAMOND FreeFEM Apptainer container: pulling
 
 {{< callout context="note" title="Prerequisites" >}}
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/install/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - The [`freefem.sif` image]({{% ref "/codes/scientific-computing/freefem/" %}})
 - The [input files](/downloads/freefem-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/use/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/use/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
@@ -41,13 +41,13 @@ apptainer exec freefem.sif ff-mpirun -np N MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 
 
 ## Detailed usage for the FreeFEM container
 
-This section presents different ways to use the FreeFEM image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/use/apptainer-image/#apptainer--crash-course" %}}).
+This section presents different ways to use the FreeFEM image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 ### Introduction
 
 FreeFEM is an open-source software package for solving partial differential equations using the finite element method, with a dedicated scripting language for defining geometries, meshes, and solvers. It supports a wide range of finite elements, adaptive mesh generation, and parallel computing (via PETSc, HPDDM, and more), running on Windows, macOS, and Linux.
 
-The main sequential executable in the image is `FreeFem++`. The parallel (MPI) executable is `FreeFem++-mpi`. It can be run with both the hybrid and embedded Apptainer parallel modes (see [this page]({{% ref "/documentation/use/apptainer-hpc" %}}) for more details on those modes). The image also contains a shortcut executable to `FreeFem++-mpi` called `ff-mpirun` that can only be called from within the container (embedded mode only). Hence, the following commands are equivalent:
+The main sequential executable in the image is `FreeFem++`. The parallel (MPI) executable is `FreeFem++-mpi`. It can be run with both the hybrid and embedded Apptainer parallel modes (see [this page]({{% ref "/documentation/apptainer/apptainer-hpc" %}}) for more details on those modes). The image also contains a shortcut executable to `FreeFem++-mpi` called `ff-mpirun` that can only be called from within the container (embedded mode only). Hence, the following commands are equivalent:
 
 ```bash
 apptainer exec freefem.sif mpirun -np N FreeFem++-mpi # Parallel executable
@@ -102,5 +102,5 @@ apptainer exec freefem.sif ff-mpirun -np N MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 
 mpirun -np N apptainer exec freefem.sif FreeFem++-mpi MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 50
 ```
 
-More information on using Apptainer containers in parallel, including usage on clusters and the difference between embedded and hybrid parallel modes, can be found on [this page]({{% ref "/documentation/use/apptainer-hpc" %}}).
+More information on using Apptainer containers in parallel, including usage on clusters and the difference between embedded and hybrid parallel modes, can be found on [this page]({{% ref "/documentation/apptainer/apptainer-hpc" %}}).
 

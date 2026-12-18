@@ -9,12 +9,12 @@ description: "Tutoriel sur l'utilisation de l'image Apptainer xTB de DIAMOND : r
 
 {{< callout context="note" title="Prérequis" >}}
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - L'image [`xtb.sif`]({{% ref "/codes/scientific-computing/xtb/" %}})
 
 {{< /callout >}}
 
-Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/use/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/use/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 Cette image est un fichier relocalisable et renommable, qu’il est recommandé de placer dans un répertoire dédié pour facilement la retrouver ; celui-ci peut-être quelconque, et dans le cadre de ce tutoriel nous assumerons que vous l’avez placée dans un répertoire nommé `$HOME/apptainer-images`:
 
@@ -58,7 +58,7 @@ La structure optimisée sera écrite par xTB dans le répertoire courant, géné
 
 ## Mode d'emploi du conteneur xTB
 
-Cette section présente différentes façons d'utiliser l'image GPUMD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/use/apptainer-image/#apptainer-crash-course).
+Cette section présente différentes façons d'utiliser l'image GPUMD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer-crash-course).
 
 ### Utilisation du conteneur xTB
 
@@ -187,7 +187,7 @@ apptainer inspect $HOME/apptainer-images/xtb.sif
 
 ## Isolation partielle ou totale
 
-Par défaut, Apptainer n’isole pas complètement le conteneur du système hôte. Il est possible d’opter pour un isolement partiel ou total en utilisant respectivement les options `--no-mount` ou `--no-home` et `--containall` (voir [ce lien]({{% ref "/documentation/use/apptainer-isolation-flags/" %}}) pour plus d’informations).
+Par défaut, Apptainer n’isole pas complètement le conteneur du système hôte. Il est possible d’opter pour un isolement partiel ou total en utilisant respectivement les options `--no-mount` ou `--no-home` et `--containall` (voir [ce lien]({{% ref "/documentation/apptainer/apptainer-isolation-flags/" %}}) pour plus d’informations).
 
 Lorsque l'option `--containall` est activée, le répertoire de la machine hôte contenant les fichiers d'entrée xTB n'est pas automatiquement accessible depuis le conteneur.
 

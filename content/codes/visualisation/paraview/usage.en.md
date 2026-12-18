@@ -8,13 +8,13 @@ description: "Tutorial on using the DIAMOND ParaView Apptainer container for sci
 
 {{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
 
-Before proceeding with these explanations, it is necessary to have installed Apptainer on your machine; see [this link]({{% ref "/documentation/install/install-apptainer/" %}}) for more details.
+Before proceeding with these explanations, it is necessary to have installed Apptainer on your machine; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
 
 This tutorial details the usage of the container image of the ParaView code downloadable at [this address]({{% ref "/codes/visualisation/paraview/" %}}). By following this link, you obtain an Apptainer image (file format `.sif`) that allows you to create containers capable of running ParaView.
 
-For more information about Apptainer containers, please consult the [dedicated page]({{% ref "/documentation/use/apptainer/" %}}).
+For more information about Apptainer containers, please consult the [dedicated page]({{% ref "/documentation/apptainer/apptainer/" %}}).
 
-To quickly grasp the main commands of Apptainer, you can refer to [this tutorial]({{% ref "/documentation/use/apptainer-image/" %}}).
+To quickly grasp the main commands of Apptainer, you can refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/" %}}).
 
 {{< /callout >}}
 
@@ -51,7 +51,7 @@ apptainer run $HOME/apptainer-images/paraview.sif <input.file>
 
 ### Detail of using the ParaView container
 
-This section presents the various ways to use the ParaView image. For more details on Apptainer commands, please refer to [this tutorial]({{% ref "/documentation/use/apptainer-image/#apptainer--crash-course" %}}).
+This section presents the various ways to use the ParaView image. For more details on Apptainer commands, please refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 To run ParaView without any containerization, one would use the command:
 
@@ -100,7 +100,7 @@ $HOME/apptainer-images/paraview.sif tutorial-can.ex2
 
 ### Isolation between the container and the host machine
 
-By default, Apptainer does not fully isolate the container from the host machine's system; for partial or total isolation, respectively, the `--no-mount` or `--no-home` and `--containall` flags should be used (see [this link]({{% ref "/documentation/use/apptainer-isolation-flags/" %}}) for more information). In cases where the `--containall` option is activated, we encounter two difficulties.
+By default, Apptainer does not fully isolate the container from the host machine's system; for partial or total isolation, respectively, the `--no-mount` or `--no-home` and `--containall` flags should be used (see [this link]({{% ref "/documentation/apptainer/apptainer-isolation-flags/" %}}) for more information). In cases where the `--containall` option is activated, we encounter two difficulties.
 
 #### Sharing graphical resources
 

@@ -1,5 +1,5 @@
 ---
-title: Installer les outils de la plateforme
+title: Guix
 weight: 2
 exclude_search: true
 build:

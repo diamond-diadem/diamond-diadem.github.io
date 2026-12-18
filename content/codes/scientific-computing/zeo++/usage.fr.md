@@ -8,13 +8,13 @@ description: "Tutoriel sur l'utilisation de l'image Apptainer Zeo++ de DIAMOND :
 
 {{< callout context="note" title="Prérequis" >}}
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/install/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
 - L'image [`zeoplusplus.sif`]({{% ref "/codes/scientific-computing/zeo++/" %}})
 - Les [fichiers d'entrée](/downloads/zeo++-tutorial-inputs.tar.gz)
 
 {{< /callout >}}
 
-Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/use/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/use/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
@@ -28,7 +28,7 @@ tar -xzf zeo++-tutorial-inputs.tar.gz
 
 ## Utilisation détaillée du conteneur Zeo++
 
-Cette section explique comment utiliser l'image Zeo++. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/use/apptainer-image/#apptainer--cours-accéléré).
+Cette section explique comment utiliser l'image Zeo++. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
 
 Zeo++ est un logiciel open-source conçu pour l'analyse et la caractérisation des matériaux poreux. L'exécutable principal de l'image se nomme `network`. Cet exemple est adapté de la [documentation officielle](https://www.zeoplusplus.org/examples.html) de Zeo++.
 
