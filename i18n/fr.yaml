@@ -178,6 +178,9 @@ consent_preferences_button: Modifier mes choix de cookies
 consent_privacy_link: Lire notre politique de confidentialité
 contact_form_privacy: Le traitement de votre message est expliqué dans notre <a href="%s">politique de confidentialité</a>.
 
+# Names the dock of the home page for screen readers
+home_dock_label: Rubriques principales
+
 # The label before the link to the other language is written in that language,
 # not the page's: whoever switches reads it. One key per target language
 # (available_in_<lang>); the link itself is only the language's name.

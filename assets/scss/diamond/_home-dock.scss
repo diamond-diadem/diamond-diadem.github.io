@@ -1,0 +1,236 @@
+// The dock of the home page: the hero's shortcuts, kept at hand once scrolled
+// past. home-dock.js sets .is-docked on the dock and on the shortcuts, and
+// flies the icons between the two. Both places keep their size at all times,
+// so nothing on the page shifts.
+// On wide screens it stands on the left edge, in a lane the sections leave
+// free; below, where a lane would squeeze the text, it lies at the bottom.
+
+$home-dock-tile: 2.75rem;
+$home-dock-padding: 0.375rem;
+$home-dock-inset: 1rem;
+$home-dock-lane: $home-dock-inset + $home-dock-tile + $home-dock-padding * 2 + 1rem;
+$home-dock-fade: 0.3s;
+// Overshoots a little, as the flight does
+$home-dock-spring: cubic-bezier(0.3, 1.5, 0.6, 1);
+
+.home-dock {
+    position: fixed;
+    // Level with the back-to-top button: under the drawers and the cookie banner
+    z-index: 500;
+    bottom: calc(#{$home-dock-inset} + env(safe-area-inset-bottom, 0px));
+    // Clear of the back-to-top button, in the other corner
+    left: $home-dock-inset;
+    padding: $home-dock-padding;
+    visibility: hidden;
+    // Waits for the plate to fade before hiding
+    transition: visibility 0s $home-dock-fade;
+
+    // The plate is a layer of its own, so it can grow without moving the
+    // tiles, whose place the script measures
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--home-border);
+        border-radius: $home-radius-small + $home-dock-padding;
+        background-color: var(--home-raised);
+        box-shadow:
+            0 1rem 2rem -0.75rem var(--home-shadow),
+            0 0.125rem 0.5rem -0.125rem var(--home-shadow);
+        opacity: 0;
+        transform: scale(0.85);
+        transition:
+            opacity $home-dock-fade ease-out,
+            transform 0.5s $home-dock-spring;
+    }
+
+    &.is-docked {
+        visibility: visible;
+        transition-delay: 0s;
+
+        &::before {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    // At once, as the hero's icons take over from them
+    &:not(.is-docked) .home-dock__item {
+        visibility: hidden;
+    }
+
+    @media (min-width: $home-breakpoint-xl) {
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+
+    @media print {
+        display: none;
+    }
+}
+
+// Frosted glass, where the text passing behind can be blurred
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .home-dock::before {
+        background-color: color-mix(in srgb, var(--home-raised) 72%, transparent);
+        -webkit-backdrop-filter: blur(1rem) saturate(1.6);
+        backdrop-filter: blur(1rem) saturate(1.6);
+    }
+}
+
+.home-dock__list {
+    position: relative;
+    display: flex;
+    gap: $home-dock-padding;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $home-breakpoint-xl) {
+        flex-direction: column;
+    }
+}
+
+.home-dock__item {
+    margin: 0;
+    transform-origin: 50% 100%;
+    transition: transform 0.35s $home-dock-spring;
+
+    @media (min-width: $home-breakpoint-xl) {
+        transform-origin: 0 50%;
+    }
+}
+
+a.home-dock__link {
+    position: relative;
+    display: block;
+    border-radius: $home-radius-small;
+    color: var(--home-accent);
+    text-decoration: none;
+
+    &:focus-visible {
+        outline: 2px solid var(--home-accent);
+        outline-offset: 2px;
+    }
+}
+
+// The same tile as in the hero, on an opaque ground to keep its contrast over
+// whatever scrolls behind the glass
+.home-dock__icon {
+    display: block;
+    width: $home-dock-tile;
+    height: $home-dock-tile;
+    padding: 0.5625rem;
+    border-radius: $home-radius-small;
+    background-color: var(--home-accent-soft);
+    transition:
+        background-color 0.3s ease-out,
+        color 0.3s ease-out;
+}
+
+// The service being read takes the filled icon that opens its section
+.home-dock__link.is-current .home-dock__icon {
+    background-color: var(--home-accent);
+    color: var(--home-on-accent);
+}
+
+// Transparent rather than hidden: it names the link for screen readers
+.home-dock__label {
+    position: absolute;
+    bottom: calc(100% + 0.875rem);
+    left: 0;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--home-border);
+    border-radius: $home-radius-small;
+    background-color: var(--home-raised);
+    box-shadow: 0 0.5rem 1rem -0.5rem var(--home-shadow);
+    color: var(--home-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(0.375rem);
+    transition:
+        opacity 0.15s ease-out,
+        transform 0.3s $home-dock-spring;
+
+    @media (min-width: $home-breakpoint-xl) {
+        top: 50%;
+        bottom: auto;
+        left: calc(100% + 0.875rem);
+        transform: translate(-0.375rem, -50%);
+    }
+}
+
+@mixin home-dock-label-shown {
+    opacity: 1;
+    transform: none;
+
+    @media (min-width: $home-breakpoint-xl) {
+        transform: translateY(-50%);
+    }
+}
+
+.home-dock__link:focus-visible .home-dock__label {
+    @include home-dock-label-shown;
+}
+
+// Touch screens keep a hover after a tap, which would leave the label behind
+@media (hover: hover) {
+    .home-dock__link:hover .home-dock__label {
+        @include home-dock-label-shown;
+    }
+
+    // The tile under the pointer swells, and its neighbours lean in with it
+    .home-dock__item:hover {
+        transform: scale(1.2);
+    }
+
+    .home-dock__item:hover + .home-dock__item,
+    .home-dock__item:has(+ .home-dock__item:hover) {
+        transform: scale(1.08);
+    }
+}
+
+// The icons have left for the dock
+.home-shortcuts.is-docked .home-shortcut__icon {
+    visibility: hidden;
+}
+
+// On their way back the icons cross the sections, which come later in the page
+.home-hero__services.is-landing {
+    z-index: 1;
+}
+
+// Room for the dock: beside the sections and the footer on wide screens, under
+// the last lines of the footer on the others
+.home .site-footer-ground {
+    padding-bottom: $home-dock-tile + $home-dock-inset * 2 + 1rem;
+}
+
+@media (min-width: $home-breakpoint-xl) {
+    .home-page > .home-section,
+    .home .site-footer-ground {
+        padding-inline: $home-dock-lane;
+    }
+
+    .home .site-footer-ground {
+        padding-bottom: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-dock::before,
+    .home-dock__item,
+    .home-dock__icon,
+    .home-dock__label {
+        transition: none;
+    }
+
+    .home-dock .home-dock__item {
+        transform: none;
+    }
+}

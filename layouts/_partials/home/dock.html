@@ -1,0 +1,22 @@
+{{- /*
+  The hero's shortcuts again, as a dock that stays on screen once the hero's
+  own have scrolled away. js/diamond/home-dock.js reveals it and flies the
+  icons from one to the other; without it the dock stays hidden, since it
+  would only repeat the hero.
+
+  @param {page} . The home page; links come from its "hero.services" front matter.
+*/ -}}
+{{- with .Params.hero.services -}}
+<nav class="home-dock" aria-label="{{ i18n "home_dock_label" }}" hidden>
+  <ul class="home-dock__list" role="list">
+    {{- range . }}
+    <li class="home-dock__item">
+      <a class="home-dock__link" href="{{ partial "home/page-url.html" .page }}" data-home-section="home-{{ path.Base .page }}">
+        {{ partial "home/icon.html" (dict "name" .icon "class" "home-dock__icon") }}
+        <span class="home-dock__label">{{ .title }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}

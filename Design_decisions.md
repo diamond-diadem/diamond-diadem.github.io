@@ -444,6 +444,42 @@ the others meet the sections by scrolling.
 **Where in the code.** `page` of each entry of `hero.services` in the home
 front matter, `home/hero.html`.
 
+## The home shortcuts follow the reader as a dock
+
+**Decision.** Once the four shortcuts of the hero scroll off the screen, their
+icons fly to a dock that stays in view, and fly back when the visitor returns.
+From `xl` (1220px) up the dock stands on the left edge; below, it lies at the
+bottom left. The icon of the service being read is filled, like the one opening
+its section. Labels show on hover and keyboard focus. The links are the
+shortcuts' own, to the services' pages.
+
+**Why.** The home page is long and the header scrolls away with it, so the main
+sections were out of reach after the first screen. The flight shows that the
+dock is the same four buttons, not a new menu.
+
+**A lane, not an overlap.** On a 1280px laptop the margin beside the text is
+33px, narrower than the dock: from `xl` up the sections and the footer of the
+home page leave it a lane on each side. Under that a lane would squeeze the
+text, hence the bottom, where the footer has room under its last line.
+
+**Two sets of icons.** The shortcuts stay in the hero and the dock has its own
+copies; only the set in use is visible and focusable. Nothing on the page
+shifts, and each icon is animated in the place it reaches, so it lands exactly
+even while the page scrolls or the flight is interrupted.
+
+**Progressive enhancement and accessibility.** Without JavaScript the dock
+stays hidden, as it would only repeat the hero. Under
+`prefers-reduced-motion: reduce` the icons change place without flying.
+Keyboard focus in the dock goes to the matching shortcut when the dock hides.
+Icons on their tiles: at least 6.2:1 in both color modes.
+
+**Custom over Doks.** Doks has no dock, and Bootstrap's scrollspy only follows
+links to anchors of the same page, so this is custom.
+
+**Where in the code.** `home/dock.html`, `assets/scss/diamond/_home-dock.scss`,
+`assets/js/diamond/home-dock.js`; links from `hero.services` in the home front
+matter.
+
 ## Authors link to the team, forgiving how their name is written
 
 **Decision.** A page's `author` front matter links to the matching member's
