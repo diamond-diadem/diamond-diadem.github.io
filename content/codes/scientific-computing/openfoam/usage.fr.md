@@ -1,23 +1,21 @@
 ---
-title: How to use the OpenFOAM Apptainer image?
-linkTitle: Usage
-weight: 2
-aliases:
-  - /documentation/by-container/openfoam/
-description: "Guide to running the OpenFOAM 14 Apptainer image, testing it with the pitzDailySteady tutorial, and retrieving simulation results."
+title: Comment utiliser l'image Apptainer d'OpenFOAM ?
+linkTitle: Utilisation
+description: "Lancez l'image Apptainer d'OpenFOAM 14, testez-la avec le cas tutoriel pitzDailySteady, visualisez les résultats avec ParaView et récupérez-les."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+Ce guide explique comment lancer le conteneur OpenFOAM 14, exécuter un cas de test fourni avec OpenFOAM et récupérer les résultats.
 
-Ce guide suppose qu'Apptainer est déjà installé et que l'image OpenFOAM 14 (`openfoam14.sif`) est disponible. Il explique comment lancer le conteneur, exécuter un cas de test fourni avec OpenFOAM et récupérer les résultats.
+## Prérequis
 
-Pour plus d'informations sur Apptainer, consulter la [documentation dédiée]({{% ref "/documentation/use/apptainer/" %}}) et le [tutoriel sur les images Apptainer]({{% ref "/documentation/use/apptainer-image/" %}}).
+- Apptainer installé sur votre machine.
+- L'image OpenFOAM 14 (`openfoam14.sif`), récupérée comme indiqué sur la [page OpenFOAM]({{% ref "/codes/scientific-computing/openfoam/" %}}).
 
-{{< /callout >}}
+Pour plus d'informations sur Apptainer, consultez la [page dédiée]({{% ref "/documentation/use/apptainer/" %}}) et le [tutoriel sur les images Apptainer]({{% ref "/documentation/use/apptainer-image/" %}}).
 
 ## Préparer un répertoire de travail
 
-Les fichiers de simulation doivent être écrits dans un répertoire de l'hôte (la machine sur laquelle Apptainer est lancé), afin de rester disponibles après l'arrêt du conteneur.
+Écrivez les fichiers de simulation dans un répertoire de l'hôte (la machine sur laquelle Apptainer est lancé), afin qu'ils restent disponibles après l'arrêt du conteneur.
 
 Par exemple :
 
@@ -26,26 +24,24 @@ mkdir -p "$HOME/OpenFOAM/run"
 cd "$HOME/OpenFOAM/run"
 ```
 
-Le script `launch.sh` est fourni directement dans l'image : il n'est pas nécessaire de le télécharger séparément.
-
-Depuis le répertoire contenant `openfoam14.sif`, extraire le script vers le répertoire courant :
+Le script `launch.sh` est fourni dans l'image : il n'est pas nécessaire de le télécharger séparément. Depuis le répertoire contenant `openfoam14.sif`, extrayez-le vers le répertoire courant :
 
 ```bash
 apptainer exec openfoam14.sif cp /opt/launch.sh ./launch.sh
 chmod +x ./launch.sh
 ```
 
-Si l'image se trouve ailleurs, utiliser son chemin complet dans la commande `apptainer exec`.
+Si l'image se trouve ailleurs, utilisez son chemin complet dans la commande `apptainer exec`.
 
 ## Démarrage rapide
 
-Depuis le répertoire de travail, lancer le script en indiquant le chemin de l'image :
+Depuis le répertoire de travail, lancez le script en lui indiquant le chemin de l'image :
 
 ```bash
 OPENFOAM_SIF="path/to/openfoam14.sif" /path/to/launch.sh
 ```
 
-Si l'image sif est au même endroit que le script launch.sh alors on entre simplement :
+Si `openfoam14.sif` se trouve dans le même répertoire que `launch.sh`, la variable est inutile :
 
 ```bash
 bash launch.sh
@@ -53,9 +49,7 @@ bash launch.sh
 
 Le script démarre un shell interactif dans le conteneur, initialise l'environnement OpenFOAM 14 et monte le répertoire courant de l'hôte sous `/home/openfoam`. Les fichiers créés dans ce répertoire sont donc conservés sur l'hôte.
 
-Le paramètre `OPENFOAM_SIF` indique l'emplacement de l'image. Il peut être omis si `openfoam14.sif` se trouve dans le même répertoire que `launch.sh`.
-
-Pour vérifier l'installation, dans le conteneur :
+Pour vérifier l'installation, exécutez dans le conteneur :
 
 ```bash
 echo "$WM_PROJECT_VERSION"
@@ -72,13 +66,13 @@ exit
 
 ## Exécuter un tutoriel OpenFOAM
 
-OpenFOAM fournit des cas de démonstration dans le répertoire indiqué par `$FOAM_TUTORIALS`. Le cas `pitzDailySteady` est utilisé ici pour vérifier la génération du maillage et l'exécution d'une simulation.
+OpenFOAM fournit des cas tutoriels dans le répertoire indiqué par `$FOAM_TUTORIALS`. Le cas `pitzDailySteady` est utilisé ici pour vérifier la génération du maillage et l'exécution d'une simulation.
 
 Toutes les commandes de cette section sont à exécuter **dans le conteneur**.
 
 ### Copier le cas tutoriel
 
-Copier le tutoriel dans le répertoire de travail monté, afin de ne pas modifier les fichiers fournis avec OpenFOAM :
+Copiez le cas tutoriel dans le répertoire de travail monté, afin de ne pas modifier les fichiers fournis avec OpenFOAM :
 
 ```bash
 cp -r "$FOAM_TUTORIALS/incompressibleFluid/pitzDailySteady" .
@@ -108,18 +102,18 @@ tail -n 30 log.blockMesh
 checkMesh
 ```
 
-Pour conserver et consulter le journal :
+Pour enregistrer et consulter le journal :
 
 ```bash
 checkMesh > log.checkMesh 2>&1
 tail -n 40 log.checkMesh
 ```
 
-Vérifier que la commande se termine sans erreur fatale (`FOAM FATAL ERROR`).
+Vérifiez que la commande se termine sans erreur fatale (`FOAM FATAL ERROR`).
 
 ### Lancer la simulation
 
-Le solveur configuré pour ce cas est lancé avec `foamRun` :
+`foamRun` lance le solveur configuré pour ce cas :
 
 ```bash
 foamRun
@@ -132,25 +126,21 @@ foamRun > log.foamRun 2>&1
 tail -n 40 log.foamRun
 ```
 
-Une exécution normale se termine généralement par la ligne `End`. Vérifier également l'absence de `FOAM FATAL ERROR`.
+Une exécution normale se termine généralement par la ligne `End`. Vérifiez également l'absence de `FOAM FATAL ERROR`.
 
-Les résultats sont écrits dans les répertoires correspondant aux temps de simulation. Pour les lister :
+Les résultats sont écrits dans un répertoire par pas de temps enregistré. Pour les lister :
 
 ```bash
 find . -maxdepth 1 -type d -printf '%f\n' | sort -V
 ```
 
-Le test est concluant si le maillage a été généré, `checkMesh` s'est terminé sans erreur fatale et `foamRun` a terminé normalement.
+Le test est concluant si le maillage a été généré, si `checkMesh` s'est terminé sans erreur fatale et si `foamRun` s'est terminé normalement.
 
 ## Visualiser les résultats avec ParaView
 
-Si un affichage graphique est disponible, démarrer le conteneur avec le transfert X11 pris en charge par `launch.sh`, puis lancer ParaView depuis le répertoire du cas :
+Si un affichage graphique est disponible, démarrez le conteneur comme d'habitude, puis lancez ParaView depuis le répertoire du cas.
 
-```bash
-OPENFOAM_SIF="path/to/openfoam14.sif" /path/to/launch.sh
-```
-
-Dans le cas d'une connexion distante utilisant `ssh -X`, l'option `-x` de `launch.sh` permet de créer un fichier d'autorisation X11 adapté :
+Lorsque vous êtes connecté à une machine distante avec `ssh -X`, ajoutez l'option `-x` de `launch.sh`, qui crée un fichier d'autorisation X11 adapté :
 
 ```bash
 OPENFOAM_SIF="path/to/openfoam14.sif" /path/to/launch.sh -x
@@ -163,24 +153,24 @@ cd pitzDailySteady
 paraFoam
 ```
 
-ParaView permet d'inspecter le maillage et les champs calculés. L'accès à l'affichage dépend de la configuration graphique de la machine hôte et du transfert X11.
+ParaView permet d'inspecter le maillage et les champs calculés. Le fonctionnement de l'affichage dépend de la configuration graphique de la machine hôte et du transfert X11.
 
-Sur un nœud de calcul sans serveur graphique, il est normal que ParaView ne puisse pas ouvrir de fenêtre. Les résultats restent disponibles dans le répertoire de travail et peuvent être visualisés depuis un poste disposant de ParaView.
+Sur un nœud de calcul sans serveur graphique, ParaView ne peut pas ouvrir de fenêtre. Les résultats restent disponibles dans le répertoire de travail et peuvent être visualisés depuis un poste disposant de ParaView.
 
 ## Récupérer les résultats depuis une machine distante
 
-Si le calcul a été exécuté sur un cluster ou une machine distante, les résultats peuvent être copiés vers le PC local avec `scp`. Cette commande est à lancer **depuis un terminal du PC local** :
+Si le calcul a été exécuté sur un cluster ou une machine distante, les résultats peuvent être copiés vers votre PC local avec `scp`. Cette commande est à lancer **depuis un terminal du PC local** :
 
 ```bash
 scp -r username@cluster.example.org:/path/to/OpenFOAM/run/pitzDailySteady \
   "$HOME/OpenFOAM/"
 ```
 
-Remplacer `username`, `cluster.example.org` et `/path/to/OpenFOAM/run/` par l'identifiant, le nom d'hôte et le chemin réels sur la machine distante. Les fichiers sont copiés dans `$HOME/OpenFOAM/` sur le PC local.
+Remplacer `username`, `cluster.example.org` et `/path/to/OpenFOAM/run/` par votre identifiant, le nom d'hôte et le chemin sur la machine distante. Les fichiers sont copiés dans `$HOME/OpenFOAM/` sur le PC local.
 
-Pour un port SSH différent du port standard, ajouter `-P <port>` à la commande `scp`.
+Si SSH utilise un port autre que le port par défaut, ajoutez `-P <port>` à la commande `scp`.
 
-Une fois les fichiers récupérés, ouvrir le cas avec ParaView installé sur le PC local.
+Une fois les fichiers récupérés, ouvrez le cas avec ParaView sur le PC local.
 
 ## Exécuter une commande sans shell interactif
 
@@ -191,10 +181,10 @@ OPENFOAM_SIF="path/to/openfoam14.sif" \
   /path/to/launch.sh -c 'cd pitzDailySteady && foamRun'
 ```
 
-Le script monte le répertoire courant de l'hôte sous `/home/openfoam`, de sorte que les résultats restent accessibles après la fin du conteneur.
+Comme précédemment, le répertoire courant de l'hôte est monté sous `/home/openfoam`, de sorte que les résultats restent accessibles après la fin du conteneur.
 
 ## Références
 
-- [OpenFOAM Foundation — OpenFOAM 14 on Ubuntu](https://openfoam.org/download/14-ubuntu/) — installation and first-run tutorial.
-- [OpenFOAM User Guide v14 — Tutorials](https://doc.cfd.direct/openfoam/user-guide-v14/tutorials) — tutorial cases and their organization.
-- [OpenFOAM User Guide v14 — Case management](https://doc.cfd.direct/openfoam/user-guide-v14/case-management) — working with simulation cases.
+- [OpenFOAM Foundation — OpenFOAM 14 on Ubuntu](https://openfoam.org/download/14-ubuntu/) — installation et première exécution.
+- [OpenFOAM User Guide v14 — Tutorials](https://doc.cfd.direct/openfoam/user-guide-v14/tutorials) — les cas tutoriels et leur organisation.
+- [OpenFOAM User Guide v14 — Case management](https://doc.cfd.direct/openfoam/user-guide-v14/case-management) — structure et gestion d'un cas de simulation.

@@ -1,23 +1,21 @@
 ---
 title: How to use the OpenFOAM Apptainer image?
 linkTitle: Usage
-weight: 2
-aliases:
-  - /documentation/by-container/openfoam/
-description: "Guide to running the OpenFOAM 14 Apptainer image, testing it with the pitzDailySteady tutorial, and retrieving simulation results."
+description: "Run the OpenFOAM 14 Apptainer image, test it with the pitzDailySteady tutorial case, visualize the results with ParaView and retrieve them."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+This guide explains how to start the OpenFOAM 14 container, run a test case provided with OpenFOAM and retrieve the results.
 
-This guide assumes that Apptainer is already installed and that the OpenFOAM 14 image (`openfoam14.sif`) is available. It explains how to start the container, run a test case provided with OpenFOAM, and retrieve the results.
+## Prerequisites
 
-For more information about Apptainer, see the [dedicated documentation]({{% ref "/documentation/use/apptainer/" %}}) and the [tutorial on Apptainer images]({{% ref "/documentation/use/apptainer-image/" %}}).
+- Apptainer installed on your machine.
+- The OpenFOAM 14 image (`openfoam14.sif`), pulled as described on the [OpenFOAM page]({{% ref "/codes/scientific-computing/openfoam/" %}}).
 
-{{< /callout >}}
+For more information about Apptainer, see the [dedicated page]({{% ref "/documentation/use/apptainer/" %}}) and the [tutorial on Apptainer images]({{% ref "/documentation/use/apptainer-image/" %}}).
 
 ## Preparing a working directory
 
-Simulation files should be written to a directory on the host (the machine on which Apptainer is run), so that they remain available after the container stops.
+Write the simulation files to a directory on the host (the machine on which Apptainer runs), so that they remain available after the container stops.
 
 For example:
 
@@ -26,9 +24,7 @@ mkdir -p "$HOME/OpenFOAM/run"
 cd "$HOME/OpenFOAM/run"
 ```
 
-The `launch.sh` script is included directly in the image, so there is no need to download it separately.
-
-From the directory containing `openfoam14.sif`, extract the script to the current directory:
+The `launch.sh` script is included in the image, so there is no need to download it separately. From the directory containing `openfoam14.sif`, extract it to the current directory:
 
 ```bash
 apptainer exec openfoam14.sif cp /opt/launch.sh ./launch.sh
@@ -39,21 +35,19 @@ If the image is stored elsewhere, use its full path in the `apptainer exec` comm
 
 ## Quick start
 
-From the working directory, run the script and specify the path to the image:
+From the working directory, run the script and give it the path to the image:
 
 ```bash
 OPENFOAM_SIF="path/to/openfoam14.sif" /path/to/launch.sh
 ```
 
-If the SIF image is in the same directory as the `launch.sh` script, simply run:
+If `openfoam14.sif` is in the same directory as `launch.sh`, the variable is not needed:
 
 ```bash
 bash launch.sh
 ```
 
-The script starts an interactive shell inside the container, initializes the OpenFOAM 14 environment, and mounts the current host directory at `/home/openfoam`. Files created in this directory are therefore preserved on the host.
-
-The `OPENFOAM_SIF` variable specifies the location of the image. It can be omitted if `openfoam14.sif` is in the same directory as `launch.sh`.
+The script starts an interactive shell inside the container, initializes the OpenFOAM 14 environment and mounts the current host directory at `/home/openfoam`. Files created in this directory are therefore preserved on the host.
 
 To check the installation, run the following commands inside the container:
 
@@ -72,13 +66,13 @@ exit
 
 ## Running an OpenFOAM tutorial
 
-OpenFOAM provides tutorial cases in the directory specified by `$FOAM_TUTORIALS`. The `pitzDailySteady` case is used here to check mesh generation and run a simulation.
+OpenFOAM provides tutorial cases in the directory given by `$FOAM_TUTORIALS`. The `pitzDailySteady` case is used here to check mesh generation and run a simulation.
 
 All commands in this section must be run **inside the container**.
 
 ### Copying the tutorial case
 
-Copy the tutorial case to the mounted working directory to avoid modifying the files provided with OpenFOAM:
+Copy the tutorial case to the mounted working directory, so that the files provided with OpenFOAM stay unchanged:
 
 ```bash
 cp -r "$FOAM_TUTORIALS/incompressibleFluid/pitzDailySteady" .
@@ -119,7 +113,7 @@ Make sure the command finishes without a fatal error (`FOAM FATAL ERROR`).
 
 ### Running the simulation
 
-The solver configured for this case is run with `foamRun`:
+`foamRun` runs the solver configured for this case:
 
 ```bash
 foamRun
@@ -134,23 +128,19 @@ tail -n 40 log.foamRun
 
 A successful run usually ends with the line `End`. Also check that no `FOAM FATAL ERROR` message was reported.
 
-The results are written to directories corresponding to the simulation time steps. To list them:
+The results are written to one directory per saved time step. To list them:
 
 ```bash
 find . -maxdepth 1 -type d -printf '%f\n' | sort -V
 ```
 
-The test is successful if the mesh has been generated, `checkMesh` has finished without a fatal error, and `foamRun` has completed normally.
+The test is successful if the mesh was generated, `checkMesh` finished without a fatal error and `foamRun` completed normally.
 
 ## Visualizing the results with ParaView
 
-If graphical display is available, start the container with the X11 forwarding support provided by `launch.sh`, then launch ParaView from the case directory:
+If a graphical display is available, start the container as usual, then launch ParaView from the case directory.
 
-```bash
-OPENFOAM_SIF="path/to/openfoam14.sif" /path/to/launch.sh
-```
-
-When using a remote connection with `ssh -X`, the `-x` option of `launch.sh` creates a suitable X11 authorization file:
+When connected to a remote machine with `ssh -X`, add the `-x` option of `launch.sh`, which creates a suitable X11 authorization file:
 
 ```bash
 OPENFOAM_SIF="path/to/openfoam14.sif" /path/to/launch.sh -x
@@ -163,38 +153,38 @@ cd pitzDailySteady
 paraFoam
 ```
 
-ParaView can be used to inspect the mesh and the computed fields. Display access depends on the host machine's graphical configuration and X11 forwarding.
+ParaView lets you inspect the mesh and the computed fields. Whether the display works depends on the graphical configuration of the host machine and on X11 forwarding.
 
-On a compute node without a graphical server, ParaView will normally be unable to open a window. The results remain available in the working directory and can be visualized from a machine with ParaView installed.
+On a compute node without a graphical server, ParaView cannot open a window. The results remain in the working directory and can be visualized from a machine with ParaView installed.
 
 ## Retrieving results from a remote machine
 
-If the simulation was run on a cluster or remote machine, the results can be copied to the local PC using `scp`. Run this command **from a terminal on the local PC**:
+If the simulation was run on a cluster or remote machine, the results can be copied to your local PC with `scp`. Run this command **from a terminal on the local PC**:
 
 ```bash
 scp -r username@cluster.example.org:/path/to/OpenFOAM/run/pitzDailySteady \
   "$HOME/OpenFOAM/"
 ```
 
-Replace `username`, `cluster.example.org`, and `/path/to/OpenFOAM/run/` with the actual username, hostname, and path on the remote machine. The files are copied to `$HOME/OpenFOAM/` on the local PC.
+Replace `username`, `cluster.example.org` and `/path/to/OpenFOAM/run/` with your username, the hostname and the path on the remote machine. The files are copied to `$HOME/OpenFOAM/` on the local PC.
 
-If SSH uses a port other than the default port, add `-P <port>` to the `scp` command.
+If SSH listens on a port other than the default one, add `-P <port>` to the `scp` command.
 
-Once the files have been retrieved, open the case with ParaView installed on the local PC.
+Once the files are retrieved, open the case with ParaView on the local PC.
 
 ## Running a command without an interactive shell
 
-The `-c` option of `launch.sh` allows you to run a command inside the container without opening an interactive shell:
+The `-c` option of `launch.sh` runs a command inside the container without opening an interactive shell:
 
 ```bash
 OPENFOAM_SIF="path/to/openfoam14.sif" \
   /path/to/launch.sh -c 'cd pitzDailySteady && foamRun'
 ```
 
-The script mounts the current host directory at `/home/openfoam`, so the results remain accessible after the container exits.
+As before, the current host directory is mounted at `/home/openfoam`, so the results remain accessible after the container exits.
 
 ## References
 
-- [OpenFOAM Foundation — OpenFOAM 14 on Ubuntu](https://openfoam.org/download/14-ubuntu/) — installation and first-run tutorial.
-- [OpenFOAM User Guide v14 — Tutorials](https://doc.cfd.direct/openfoam/user-guide-v14/tutorials) — tutorial cases and their organization.
-- [OpenFOAM User Guide v14 — Case management](https://doc.cfd.direct/openfoam/user-guide-v14/case-management) — working with simulation cases.
+- [OpenFOAM Foundation — OpenFOAM 14 on Ubuntu](https://openfoam.org/download/14-ubuntu/) — installation and first run.
+- [OpenFOAM User Guide v14 — Tutorials](https://doc.cfd.direct/openfoam/user-guide-v14/tutorials) — the tutorial cases and how they are organized.
+- [OpenFOAM User Guide v14 — Case management](https://doc.cfd.direct/openfoam/user-guide-v14/case-management) — how a simulation case is structured and managed.
