@@ -342,7 +342,8 @@ landscape leaves clear) in `assets/scss/diamond/_home.scss`; `home/hero.html`.
 
 **Decision.** The header has no background, edge or shadow of its own. Every
 page opens under the sky of the home hero, which dissolves into the page over
-24rem, behind the title. The menu is set at 17px, smaller than the text, with
+15rem, so it is nearly gone at the title (24rem at first, which tinted the
+text below). The menu is set at 17px, smaller than the text, with
 lighter icons and brand. The colored strip above the header is off
 (`headerBar: false`, a Doks option), and the titles of the FAQ and the news
 stand on the sky instead of in a tinted panel.
@@ -363,6 +364,26 @@ muted text of the pages at least 5.3:1.
 
 **Where in the code.** `assets/scss/diamond/_site-header.scss`, `.page-hero`
 in `_home.scss`; the sky's colors in `_scenery.scss`.
+
+## A stalactite drips in the header of content pages
+
+**Decision.** From `xl` (1220px) up, a small, uneven cluster of crystals hangs
+from the top of every page but the home page, between the menu and the header actions
+(December 2026). Every 14 seconds a drop swells at its tip, falls into the
+empty sky above the title and leaves a ripple.
+
+**Why.** The header is only words on the sky: this brings the crystals of the
+home hero to the other pages, in the same colors, in room nothing else uses.
+
+**Progressive enhancement and accessibility.** Inline SVG moved by CSS alone,
+hidden from assistive technologies, and it takes no clicks. The drop moves for
+under four seconds, then rests for ten. Under `prefers-reduced-motion: reduce`
+it stays hanging from the tip.
+
+**Custom over Doks.** Doks has no header illustration, so this is custom.
+
+**Where in the code.** `assets/svgs/header-stalactite.svg`,
+`assets/scss/diamond/_header-stalactite.scss`, `header/header.html`.
 
 ## The hero's first button finds a solution, not a page
 

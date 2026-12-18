@@ -1,0 +1,108 @@
+// Crystals hanging from the top of the content pages, between the menu and the
+// header actions, which let a drop fall now and then. They take the facet
+// colors of the home hero's crystals (home-scene-skin in _home.scss).
+
+$stalactite-width: 6rem;
+// Ends above the titles of the news, the highest text under the header
+$stalactite-fall: 3rem;
+// Mostly rest: the drop moves for about three seconds of each cycle, so it
+// never holds the eye of someone reading
+$stalactite-cycle: 14s;
+
+.header-stalactite {
+    display: none;
+}
+
+// Narrower headers have no free room beside the menu
+@include media-breakpoint-up(xl) {
+    // Holds the place in the row, centered in the free room
+    .header-stalactite {
+        display: block;
+        width: $stalactite-width;
+        margin-inline: auto;
+        pointer-events: none;
+    }
+}
+
+// Positioned against the header, to hang from the top of the page
+.header-stalactite__crystals {
+    --scene-edge: #{$white};
+
+    position: absolute;
+    top: 0;
+    width: $stalactite-width;
+    height: auto;
+    overflow: visible;
+
+    .home-crystal__edge {
+        stroke-width: 0.6;
+    }
+}
+
+// Without motion the drop stays hanging from the tip, and nothing ripples
+.header-stalactite__ripple {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .header-stalactite__drop {
+        animation: header-stalactite-drop $stalactite-cycle 2s infinite backwards;
+    }
+
+    .header-stalactite__ripple {
+        animation: header-stalactite-ripple $stalactite-cycle 2s infinite backwards;
+    }
+}
+
+// Swells at the tip, stretches, then falls faster and faster
+@keyframes header-stalactite-drop {
+    0% {
+        opacity: 1;
+        transform: scale(0);
+        animation-timing-function: ease-out;
+    }
+
+    11% {
+        transform: scale(1);
+        animation-timing-function: ease-in-out;
+    }
+
+    14% {
+        transform: scale(0.9, 1.2);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    }
+
+    18% {
+        opacity: 1;
+        transform: translateY($stalactite-fall) scale(0.85, 1.25);
+        animation-timing-function: step-start;
+    }
+
+    18.1%,
+    100% {
+        opacity: 0;
+        transform: translateY($stalactite-fall) scale(0);
+    }
+}
+
+// Opens where the drop lands
+@keyframes header-stalactite-ripple {
+    0%,
+    18% {
+        opacity: 0;
+        transform: translateY($stalactite-fall + 0.5rem) scale(0.1);
+        animation-timing-function: ease-out;
+    }
+
+    18.1% {
+        opacity: 0.8;
+        transform: translateY($stalactite-fall + 0.5rem) scale(0.1);
+        animation-timing-function: ease-out;
+    }
+
+    26%,
+    100% {
+        opacity: 0;
+        transform: translateY($stalactite-fall + 0.5rem) scale(1);
+    }
+}

@@ -131,6 +131,12 @@
 
         <!-- Header actions desktop: search, color mode, language -->
         <div class="navbar-actions d-none d-lg-flex">
+          {{/* The home page has its own crystals, right below */}}
+          {{ if not .IsHome -}}
+            <span class="header-stalactite" aria-hidden="true">
+              {{ partial "home/icon.html" (dict "resource" (resources.Get "svgs/header-stalactite.svg") "class" "header-stalactite__crystals") }}
+            </span>
+          {{ end -}}
           {{ partial "main/showFlexSearch" . }}
           {{ if .Scratch.Get "showFlexSearch" -}}
             {{ partial "header/search-toggle.html" (dict "id" "searchToggleDesktop" "class" "btn btn-link nav-link requires-js") }}
