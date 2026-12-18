@@ -7,7 +7,7 @@ scale: electronic
 website: "https://www.dftbplus.org/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/dftbplus/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **DFTB+ (Density Functional Tight Binding Plus)** is an open-source software designed for computational chemistry and materials physics simulations. It is based on the Tight Binding method derived from Density Functional Theory (DFT), providing an efficient balance between accuracy and computational cost for studying electronic systems. DFTB+ is used to model electronic, geometric, and dynamic properties of molecules and materials, including large atomic structures. The software supports calculations in areas such as energy, forces, vibrations, and electronic transitions. DFTB+ is highly extensible and compatible with a wide range of interaction types through its modular framework and comprehensive documentation.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/dftbplus/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## DFTB+ documentation
 

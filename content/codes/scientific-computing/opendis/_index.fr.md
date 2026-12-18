@@ -7,7 +7,7 @@ scale: mesoscopic
 website: "https://opendis.github.io/OpenDiS/"
 ---
 
-## Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/opendis/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -24,10 +24,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **OpenDiS (Open Dislocation Simulator)** est un logiciel open-source conçu pour simuler et analyser les dislocations dans les matériaux cristallins à l'échelle mésoscopique. Ce programme est utilisé principalement dans les domaines de la physique des matériaux et de la science des matériaux pour modéliser les interactions complexes entre les dislocations, les défauts cristallins, et les contraintes externes appliquées. Basé sur des méthodes numériques avancées, OpenDiS permet de visualiser les mouvements des dislocations et d'étudier leurs impacts sur les propriétés mécaniques et thermiques des matériaux. Le logiciel est compatible avec plusieurs plateformes et dispose d’une interface flexible pour l’intégration avec d’autres outils de simulation et d’analyse.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/opendis/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation OpenDiS
 

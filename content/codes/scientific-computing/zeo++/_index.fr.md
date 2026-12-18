@@ -7,7 +7,7 @@ scale: atomic
 website: "https://www.zeoplusplus.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/zeo++/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 Zeo++ est un outil informatique conçu pour l’analyse et la caractérisation des matériaux poreux. Il est particulièrement utilisé en science des matériaux, où il fournit des informations sur les propriétés structurelles de matériaux tels que les zéolithes, les cadres organométalliques (MOFs) et d’autres structures nanoporeuses. Zeo++ calcule diverses propriétés géométriques, y compris les surfaces accessibles, les distributions de tailles de pores et le volume libre au sein du matériau. Le logiciel utilise des algorithmes basés sur la décomposition de Voronoï pour identifier les espaces vides et leur connectivité. Ses résultats aident les chercheurs à optimiser les matériaux pour des applications telles que le stockage de gaz, la séparation et la catalyse. Zeo++ prend en charge les formats de fichiers couramment utilisés dans les simulations moléculaires, tels que CIF et XYZ, garantissant une compatibilité avec d’autres outils de modélisation.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/zeo++/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation Zeo++
 

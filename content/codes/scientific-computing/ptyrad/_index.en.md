@@ -7,7 +7,7 @@ scale: atomic
 website: "https://github.com/chiahao3/ptyrad"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/ptyrad/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 
@@ -35,13 +35,7 @@ PtyRAD integrates various features into the reconstruction, including:
 
 PtyRAD also supports hyperparameter tuning and running on multi-GPU. Additional features include JIT compilation with `torch.compile`.
 
-### Tutorial
-
-{{< link-card title="Learn to use this container image"
-    href="/codes/scientific-computing/ptyrad/usage"
-    icon="tabler-icons/outline/package" >}}
-
-### PtyRAD documentation
+## PtyRAD documentation
 
 {{< card-grid >}}
 

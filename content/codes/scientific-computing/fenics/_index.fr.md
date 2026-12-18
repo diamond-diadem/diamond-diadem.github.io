@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://fenicsproject.org/"
 ---
 
-## Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/fenics/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **FEniCS** est une plateforme logicielle open source conçue pour la résolution numérique des équations aux dérivées partielles (EDP) à l'aide de méthodes des éléments finis. Elle offre un environnement complet pour la définition, la discrétisation et la résolution de problèmes complexes en mathématiques appliquées, physique et ingénierie. FEniCS repose sur une approche automatisée qui permet aux utilisateurs de spécifier des équations mathématiques de haut niveau tout en bénéficiant de calculs performants et optimisés. Le logiciel est composé de plusieurs modules intégrés, notamment **DOLFIN**, une bibliothèque pour la gestion des calculs et des maillages, et **UFL**, un langage pour définir les formulations faibles. Il est écrit principalement en C++ avec des interfaces Python conviviales et supporte des systèmes de calcul parallèles.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/fenics/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation FEniCS
 

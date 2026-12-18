@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://gmsh.info/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/gmsh/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -27,10 +27,6 @@ Gmsh is an open-source 3D finite element mesh generator widely recognized for it
 Gmsh’s CAD engine supports the creation of geometries using basic shapes and advanced features like Boolean operations, splines, and NURBS, as well as the import of external CAD models in popular formats such as STEP, IGES, and STL. The mesh generation capabilities of Gmsh are highly flexible, supporting structured, unstructured, and hybrid meshing algorithms. This flexibility enables the generation of high-quality meshes suitable for a wide range of simulation requirements, from simple academic problems to complex industrial applications.
 
 Moreover, Gmsh includes a powerful scripting language that allows users to automate repetitive tasks, customize the meshing process, and integrate Gmsh into larger workflows. The software also supports parameterized geometries, which can be crucial for optimization studies and parametric analyses. Gmsh can export meshes in numerous formats, making it compatible with various finite element analysis (FEA) and computational fluid dynamics (CFD) solvers, such as Abaqus, ANSYS, and OpenFOAM. Additionally, Gmsh’s post-processing features allow for the visualization and analysis of simulation results, providing users with a comprehensive tool for the entire meshing and analysis pipeline.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/gmsh/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Gmsh documentation
 

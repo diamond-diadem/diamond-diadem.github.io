@@ -13,7 +13,6 @@ written_by: Par
 and: et
 last_updated: Dernière mise à jour le
 updated_on: Mis à jour le
-read_in: Aussi disponible en
 location: à
 minute: minutes
 on_this_page: Sur cette page
@@ -178,3 +177,8 @@ consent_decline: Refuser
 consent_preferences_button: Modifier mes choix de cookies
 consent_privacy_link: Lire notre politique de confidentialité
 contact_form_privacy: Le traitement de votre message est expliqué dans notre <a href="%s">politique de confidentialité</a>.
+
+# The label before the link to the other language is written in that language,
+# not the page's: whoever switches reads it. One key per target language
+# (available_in_<lang>); the link itself is only the language's name.
+available_in_en: Available in

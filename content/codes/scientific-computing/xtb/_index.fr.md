@@ -7,7 +7,7 @@ scale: electronic
 website: "https://github.com/grimme-lab/xtb"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/xtb/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **xTB** est un logiciel open source de calcul scientifique conçu pour effectuer des simulations atomistiques dans le domaine de la chimie quantique. Il peut notamment être utilisé pour l'optimisation de géométrie ou de la dynamique moléculaire. xTB est paramétré pour une grande partie du tableau périodique, jusqu'au Radon (Rn, Z=86).
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/xtb/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation xTB
 

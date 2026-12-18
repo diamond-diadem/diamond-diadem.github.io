@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://freefem.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/freefem/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -31,10 +31,6 @@ L'une des forces clés de FreeFEM réside dans ses capacités intégrées de gé
 La polyvalence de FreeFEM est également démontrée par sa compatibilité avec plusieurs systèmes d'exploitation, y compris Windows, macOS et Linux. Il prend en charge le calcul parallèle, permettant la résolution de problèmes à grande échelle en tirant parti des processeurs multi-cœurs modernes et des environnements de calcul distribué. Le logiciel fournit également des outils pour le post-traitement et la visualisation des résultats, facilitant l'interprétation et la présentation des données.
 
 Avec une communauté active et un développement continu, FreeFEM reste à la pointe des logiciels de FEM, incorporant les dernières avancées en méthodes numériques et en technologie informatique. Il est largement utilisé dans le milieu académique et industriel pour la recherche, l'enseignement et les applications pratiques, offrant un outil puissant mais accessible pour la résolution des EDP.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/freefem/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation FreeFEM
 

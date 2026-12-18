@@ -7,7 +7,7 @@ scale: electronic
 website: "https://wannier.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/wannier90/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **Wannier90** est un logiciel de calcul conçu pour la génération et la manipulation efficace des fonctions de Wannier maximales localisées (MLWF) en physique de la matière condensée. Il offre un cadre polyvalent pour interpoler des structures de bande, calculer des propriétés électroniques et étudier les comportements électroniques des matériaux avec une grande précision. Ce logiciel est souvent utilisé comme un outil de post-traitement en combinaison avec des codes de structure électronique ab initio tels que Quantum ESPRESSO, VASP ou Abinit. Wannier90 est adapté à des systèmes complexes, qu'il s'agisse de métaux, d'isolants ou de matériaux topologiques, et prend en charge des calculs à petite comme à grande échelle. Son architecture modulaire et open-source garantit une grande adaptabilité et encourage les contributions actives de la communauté de recherche.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/wannier90/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation Wannier90
 

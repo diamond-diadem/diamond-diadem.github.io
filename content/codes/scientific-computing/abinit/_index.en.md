@@ -7,7 +7,7 @@ scale: electronic
 website: "https://www.abinit.org/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/abinit/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -31,10 +31,6 @@ Abinit is highly versatile, accommodating calculations with periodic boundary co
 The software is designed to run efficiently on high-performance computing platforms, leveraging parallel computing techniques to handle large-scale simulations. Abinit is written in Fortran and C, with a modular architecture that allows for easy expansion and integration with other computational tools. It features a robust input/output framework and a suite of pre- and post-processing utilities to aid users in setting up simulations and analyzing results.
 
 As an open-source project, Abinit benefits from an active community of developers and users. Contributions from this community have extended the software's capabilities and ensured its continual improvement. Abinit's comprehensive documentation, tutorials, and user forums provide ample support for both novice and experienced users, making it a valuable tool for researchers in the fields of materials science, chemistry, physics, and engineering.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/abinit/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Abinit documentation
 

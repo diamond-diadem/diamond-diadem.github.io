@@ -7,7 +7,7 @@ scale: microstructure
 website: "https://amitexfftp.github.io/AMITEX/index.html"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/amitex-fftp/usage" %}}).
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
 ```bash
@@ -47,10 +47,6 @@ Le code combine une **implémentation massivement parallèle** avec une **interf
      ├── g++
      └── gfortran
 ```
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/amitex-fftp/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation AMITEX_FFTP
 

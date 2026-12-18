@@ -7,7 +7,7 @@ scale: electronic
 website: "https://github.com/grimme-lab/xtb"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/xtb/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -23,10 +23,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **xTB** is an open-source scientific computing software designed to perform atomistic simulations in the field of quantum chemistry. It can be used, in particular, for geometry optimization or molecular dynamics. xTB is parameterized for a large part of the periodic table, up to Radon (Rn, Z=86).
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/xtb/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## xTB documentation
 

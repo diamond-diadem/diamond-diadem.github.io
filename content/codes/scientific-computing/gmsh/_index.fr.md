@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://gmsh.info/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/gmsh/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -27,10 +27,6 @@ Gmsh est un générateur de maillage éléments finis 3D open-source, largement 
 Le moteur CAD de Gmsh prend en charge la création de géométries utilisant des formes de base et des fonctionnalités avancées telles que les opérations booléennes, les splines et les NURBS, ainsi que l'importation de modèles CAD externes dans des formats populaires tels que STEP, IGES et STL. Les capacités de génération de maillage de Gmsh sont hautement flexibles, prenant en charge des algorithmes de maillage structuré, non structuré et hybride. Cette flexibilité permet de générer des maillages de haute qualité adaptés à une large gamme de besoins en simulation, allant des problèmes académiques simples aux applications industrielles complexes.
 
 En outre, Gmsh comprend un puissant langage de script qui permet aux utilisateurs d'automatiser les tâches répétitives, de personnaliser le processus de maillage et d'intégrer Gmsh dans des flux de travail plus larges. Le logiciel prend également en charge les géométries paramétrées, ce qui peut être crucial pour les études d'optimisation et les analyses paramétriques. Gmsh peut exporter des maillages dans de nombreux formats, ce qui le rend compatible avec divers solveurs d'analyse par éléments finis (FEA) et de dynamique des fluides computationnelle (CFD), tels qu'Abaqus, ANSYS et OpenFOAM. De plus, les fonctionnalités de post-traitement de Gmsh permettent la visualisation et l'analyse des résultats de simulation, offrant ainsi aux utilisateurs un outil complet pour l'ensemble du processus de maillage et d'analyse.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/gmsh/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation Gmsh
 

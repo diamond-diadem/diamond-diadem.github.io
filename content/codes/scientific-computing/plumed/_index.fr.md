@@ -10,7 +10,7 @@ website: "https://www.plumed.org/"
 <h3 style="font-weight: 500;" align="center">The community-developed PLUgin for MolEcular Dynamics</h3>
 
 ---
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/plumed/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -32,10 +32,6 @@ La fonctionnalité principale de Plumed repose sur le calcul et la manipulation 
 Plumed est également équipé d'un ensemble complet d'outils d'analyse permettant le post-traitement des données de simulation. Cela inclut le calcul de surfaces d'énergie libre, de coordonnées de réaction, ainsi que de diverses propriétés thermodynamiques. L'architecture modulaire du logiciel permet aux utilisateurs de personnaliser et d'étendre ses capacités en ajoutant de nouvelles variables collectives, des méthodes de biais ou en l'intégrant à d'autres logiciels.
 
 En outre, Plumed prend en charge une interface de script qui permet aux utilisateurs de configurer et de contrôler des protocoles de simulation complexes, automatisant ainsi le flux de travail et réduisant le risque d'erreur humaine. Le développement communautaire de Plumed assure des mises à jour et des améliorations continues, soutenu par une documentation exhaustive et une communauté d'utilisateurs robuste qui facilite le dépannage et le partage de connaissances.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/plumed/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation PLUMED
 

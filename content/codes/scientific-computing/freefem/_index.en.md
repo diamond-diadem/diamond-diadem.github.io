@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://freefem.org/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/freefem/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -31,10 +31,6 @@ One of the key strengths of FreeFEM is its built-in mesh generation and adaptati
 FreeFEM's versatility is further demonstrated by its compatibility with multiple operating systems, including Windows, macOS, and Linux. It supports parallel computing, enabling the solution of large-scale problems by leveraging modern multi-core processors and distributed computing environments. The software also provides tools for post-processing and visualization of results, facilitating the interpretation and presentation of data.
 
 With an active community and continuous development, FreeFEM remains at the forefront of FEM software, incorporating the latest advancements in numerical methods and computational technology. It is widely used in academia and industry for research, teaching, and practical applications, offering a powerful yet accessible tool for solving PDEs.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/freefem/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## FreeFEM documentation
 

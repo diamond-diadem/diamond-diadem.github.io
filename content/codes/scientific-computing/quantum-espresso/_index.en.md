@@ -7,7 +7,7 @@ scale: electronic
 website: "https://www.quantum-espresso.org/"
 ---
 
-### Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/quantum-espresso/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -25,10 +25,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 Quantum ESPRESSO is an electronic structure calculation software based on density functional theory (DFT) and electronic perturbation theory. It is designed to perform simulations of electronic and structural properties of atomic and molecular systems. Quantum ESPRESSO offers a comprehensive set of tools for studying materials at the atomic scale, including crystals, surfaces, and nanostructures.
 
 The software supports various calculation methods, such as plane-wave DFT, density functional perturbation theory (DFPT), and time-dependent DFT (TDDFT). It enables researchers to model and analyze electronic properties, forces, and energies associated with the studied systems. Quantum ESPRESSO is commonly utilized in condensed matter physics research, theoretical chemistry, and materials science to understand and predict the quantum-scale behavior of materials. It is primarily intended for scientists and researchers working in the field of quantum simulation and modeling.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/quantum-espresso/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Quantum ESPRESSO documentation
 

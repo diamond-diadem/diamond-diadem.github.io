@@ -7,7 +7,7 @@ scale: electronic
 website: "https://www.abinit.org/"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/abinit/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -31,10 +31,6 @@ Abinit est hautement polyvalent, capable de gérer des calculs avec des conditio
 Le logiciel est conçu pour fonctionner efficacement sur des plateformes de calcul haute performance, en utilisant des techniques de calcul parallèle pour gérer des simulations à grande échelle. Abinit est écrit en Fortran et en C, avec une architecture modulaire qui permet une expansion et une intégration faciles avec d'autres outils computationnels. Il dispose d'un cadre robuste d'entrée/sortie et d'une suite d'utilitaires de pré- et post-traitement pour aider les utilisateurs à configurer les simulations et à analyser les résultats.
 
 En tant que projet open-source, Abinit bénéficie d'une communauté active de développeurs et d'utilisateurs. Les contributions de cette communauté ont étendu les capacités du logiciel et assuré son amélioration continue. La documentation complète d'Abinit, ses tutoriels et ses forums utilisateurs offrent un support ample pour les utilisateurs novices et expérimentés, faisant de lui un outil précieux pour les chercheurs dans les domaines de la science des matériaux, de la chimie, de la physique et de l'ingénierie.
-
-## Tutoriel
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/abinit/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation Abinit
 

@@ -6,7 +6,7 @@ scale: atomic
 website: "https://github.com/CompPhysVienna/n2p2"
 ---
 
-## Retrieve the container image
+Below is the command to download the container image. If you don't know how to use the container once downloaded, refer to the [Usage]({{% ref "/codes/scientific-computing/n2p2/usage" %}}) page.
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -22,10 +22,6 @@ docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-s
 {{< /tabs >}}
 
 **n2p2** is a software package designed to generate and utilize neural network-based energy potentials for atomistic and molecular modeling. It enables the training of models on data derived from ab initio calculations, such as those from Density Functional Theory (DFT), to accurately predict the energetic and structural properties of atomic systems. The package supports standard data formats, incorporates advanced optimization techniques, and is compatible with high-performance molecular simulations through interfaces with tools like LAMMPS. n2p2 is particularly suitable for research in computational chemistry, materials science, and solid-state physics.
-
-## Tutorial
-
-{{< link-card title="Learn to use this container image" href="/codes/scientific-computing/n2p2/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## n2p2 documentation
 

@@ -7,7 +7,7 @@ scale: atomic
 website: "https://github.com/chiahao3/ptyrad"
 ---
 
-### Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/ptyrad/usage" %}}).
 
 {{< tabs "apptainer_docker" >}}
 {{< tab "Apptainer" >}}
@@ -31,10 +31,6 @@ PtyRAD effectue une reconstruction ptychographique à l'aide d'un cadre de diff�
 PtyRAD intègre diverses fonctionnalités dans la reconstruction, notamment la détection d'objets à états mixtes, la correction de position et la correction de l'inclinaison des objets en fonction de leur position. Il permet également l'interopérabilité avec PtychoShelves (fold_slice) et py4DSTEM. Il fournit en outre un ensemble de fonctions utilitaires destinées à rationaliser le prétraitement des ensembles de données afin de faciliter leur traitement.
 
 PtyRAD prend également en charge le réglage des hyperparamètres et l'exécution sur plusieurs GPU. Parmi les fonctionnalités supplémentaires, on trouve notamment la compilation JIT avec `torch.compile`.
-
-## Tutorial
-
-{{< link-card title="Apprenez à utiliser cette image de conteneur" href="/codes/scientific-computing/ptyrad/usage" icon="tabler-icons/outline/package" class="mb-0" >}}
 
 ## Documentation PtyRAD
 
