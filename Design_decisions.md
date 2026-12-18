@@ -620,3 +620,27 @@ embed, a storage key or changing a retention setting.
 `layouts/_partials/footer/nav-column.html`,
 `layouts/_shortcodes/cookie-preferences.html`,
 `assets/js/diamond/cookies-consent.js`, `assets/scss/diamond/_site-footer.scss`.
+
+## The footer is the home landscape at dusk
+
+**Decision.** Every page ends on a faceted mountain skyline whose foot is the
+dark ground holding the footer: the summary, the four link columns and the
+supporters strip, unchanged in content. The ground is navy in light mode and
+deep green in dark mode, with the header's lattice fading in on the right.
+The France 2030 logo is larger (6rem) so its small print can be read. The
+back-to-top button has a light ring that sets it off from the ground.
+
+**Why.** The footer was a pale tint of the page with nothing to look at. The
+skyline takes up the home hero's mountains, so the first and last things seen
+belong together, and a dark ground marks clearly where the page ends. Doks
+only offers a one-line footer with no illustration, so this stays custom. It
+is one inline SVG (1.2 KB compressed) colored by CSS: no image request,
+no script, no animation.
+
+**Keep in step.** The footer carries a fixed `data-bs-theme="dark"`, since
+its ground is dark in both modes: logos there always show their `logoDark`
+variant. Give every new supporter one if its logo is dark.
+
+**Where in the code.** `layouts/_partials/footer/footer.html`,
+`assets/svgs/footer/skyline.svg`, `assets/scss/diamond/_site-footer.scss`,
+`data/supporters.yaml`.

@@ -33,10 +33,11 @@
 @import "diamond/page-meta";
 @import "diamond/contact-form";
 @import "diamond/syntax-contrast";
-@import "diamond/site-footer";
 @import "diamond/page-body";
 @import "diamond/language-toggle";
 @import "diamond/site-header";
+// Crossed by the lattice of the header, so it comes after it
+@import "diamond/site-footer";
 @import "diamond/home";
 // The consent banner and dialogs are built from the home page's pieces
 @import "diamond/cookies-consent";
@@ -240,6 +241,11 @@ u {
 
 #totopbutton.fade {
     opacity: 1;
+}
+
+// Sets the button off from the dark ground of the footer; unseen on the page
+#totopbutton {
+    box-shadow: 0 0 0 2px rgba($white, 0.6);
 }
 
 .to-top-container {

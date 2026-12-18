@@ -1,21 +1,116 @@
-// Site footer: project summary and link columns, then a slim supporters strip.
-// No breakpoints: the summary and the link columns sit side by side only when
-// both reach their comfortable width, so the text never gets squeezed.
-// Without flexbox or grid support the blocks simply stack.
-
-$site-footer-rule: 1px solid rgba($body-color, 0.12);
-$site-footer-rule-dark: 1px solid rgba($white, 0.12);
+// Site footer: a mountain skyline at dusk, the one of the home hero, settling
+// into the dark ground that holds the project summary, the link columns and a
+// slim supporters strip.
+// No breakpoints for the text: the summary and the link columns sit side by
+// side only when both reach their comfortable width, so it never gets
+// squeezed. Without flexbox or grid support the blocks simply stack.
 
 // Ems follow the text size, so these keep about 50 characters per line
 $site-footer-about-basis: 24em;
 $site-footer-description-measure: 30em;
 $site-footer-sitemap-basis: 34rem;
 
+// The colors of the footer in one mode. The ground is dark in both; text
+// colors hold AA on its lightest part (measured ratios beside each use).
+@mixin site-footer-skin($ranges, $ground, $depth, $text, $muted, $accent) {
+    .site-footer {
+        --footer-far: #{nth($ranges, 1)};
+        --footer-middle: #{nth($ranges, 2)};
+        --footer-near: #{nth($ranges, 3)};
+        --footer-ground: #{$ground};
+        --footer-depth: #{$depth};
+        --footer-text: #{$text};
+        --footer-muted: #{$muted};
+        --footer-accent: #{$accent};
+        --footer-rule: #{rgba($accent, 0.22)};
+        --footer-lattice: #{site-header-lattice($accent, 0.1, 0.2)};
+    }
+}
+
+// On the ground #143063: text 12.8:1, muted 8.6:1, accent 7.6:1; at least
+// 4.6:1 on the brightest dots of the lattice
+@include site-footer-skin(
+    $ranges: (#c3d4e8, #86a6cc, #3f69a6),
+    $ground: #143063,
+    $depth: #0a1a3c,
+    $text: #fff,
+    $muted: #c9d5ea,
+    $accent: #a9cbf5
+);
+
+// On the ground #16211f: text 10.3:1, muted 8.7:1, accent 9.2:1; at least
+// 4.9:1 on the brightest dots of the lattice
+@include color-mode(dark) {
+    @include site-footer-skin(
+        $ranges: (#37454a, #2b3b40, #1f2d30),
+        $ground: #16211f,
+        $depth: #0e1514,
+        $text: $body-color-dark,
+        $muted: $body-secondary-color-dark,
+        $accent: $link-color-dark
+    );
+}
+
 .site-footer {
     margin-top: auto;
-    padding: 3.5rem 0 1.5rem;
-    border-top: $site-footer-rule;
-    background-color: rgba($primary, 0.035);
+    color: var(--footer-text);
+}
+
+// Cropped, not squeezed, on narrow screens: the peaks keep their slopes
+.site-footer-skyline {
+    display: block;
+    width: 100%;
+    height: clamp(5.5rem, 15vw, 15rem);
+    // Covers the hairline some browsers leave between the two blocks
+    margin-bottom: -1px;
+    pointer-events: none;
+}
+
+.skyline-far {
+    fill: var(--footer-far);
+}
+
+.skyline-middle {
+    fill: var(--footer-middle);
+}
+
+.skyline-near {
+    fill: var(--footer-near);
+}
+
+.skyline-ground {
+    fill: var(--footer-ground);
+}
+
+.skyline-shade {
+    fill: #000;
+    opacity: 0.1;
+}
+
+.skyline-light {
+    fill: #fff;
+    opacity: 0.12;
+}
+
+.site-footer-ground {
+    position: relative;
+    isolation: isolate;
+    padding: 2rem 0 1.5rem;
+    background-color: var(--footer-ground);
+    background-image: linear-gradient(var(--footer-ground), var(--footer-depth));
+}
+
+@supports (mask-image: none) or (-webkit-mask-image: none) {
+    .site-footer-ground::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--footer-lattice);
+        -webkit-mask-image: linear-gradient(105deg, transparent 45%, #000);
+        mask-image: linear-gradient(105deg, transparent 45%, #000);
+        pointer-events: none;
+    }
 }
 
 .site-footer-main {
@@ -35,11 +130,13 @@ $site-footer-sitemap-basis: 34rem;
     gap: 2rem 1.5rem;
 }
 
-.site-footer-brand {
+// Qualified with the element, like the headings below: that matches the
+// weight of the theme's dark mode colors, and coming later it wins
+a.site-footer-brand {
     display: inline-flex;
     align-items: center;
-    color: $body-color;
-    font-size: 1.375rem;
+    color: var(--footer-text);
+    font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.005em;
     text-decoration: none;
@@ -48,15 +145,15 @@ $site-footer-sitemap-basis: 34rem;
 .site-footer-description {
     max-width: $site-footer-description-measure;
     margin: 0.75rem 0 0;
-    color: $body-secondary-color;
+    color: var(--footer-muted);
     font-family: $font-family-body;
     line-height: 1.55;
 }
 
 // Headings share the look of the drawer's eyebrow label
-.site-footer-heading {
+h2.site-footer-heading {
     margin: 0 0 0.75rem;
-    color: $body-secondary-color;
+    color: var(--footer-accent);
     font-family: $font-family-ui;
     font-size: 0.8125rem;
     font-weight: 700;
@@ -84,7 +181,7 @@ $site-footer-sitemap-basis: 34rem;
 .site-footer-link-button {
     display: inline-block;
     padding: 0.3rem 0;
-    color: $body-color;
+    color: var(--footer-text);
     line-height: 1.3;
     text-decoration: none;
     text-underline-offset: 0.2em;
@@ -95,12 +192,12 @@ $site-footer-sitemap-basis: 34rem;
 .site-footer-links a:focus-visible,
 .site-footer-link-button:hover,
 .site-footer-link-button:focus-visible {
-    color: $link-color;
+    color: var(--footer-accent);
     text-decoration: underline;
 }
 
 .site-footer-links a[aria-current="page"] {
-    color: $link-color;
+    color: var(--footer-accent);
     font-weight: 700;
 }
 
@@ -109,7 +206,7 @@ $site-footer-sitemap-basis: 34rem;
 .site-footer-link-button:focus-visible,
 .site-footer-logo-link:focus-visible {
     border-radius: 0.25rem;
-    outline: 2px solid $link-color;
+    outline: 2px solid var(--footer-accent);
     outline-offset: 3px;
 }
 
@@ -124,7 +221,7 @@ $site-footer-sitemap-basis: 34rem;
     gap: 1rem 3rem;
     margin-top: 3rem;
     padding-top: 1.5rem;
-    border-top: $site-footer-rule;
+    border-top: 1px solid var(--footer-rule);
 }
 
 .site-footer-backers {
@@ -134,7 +231,7 @@ $site-footer-sitemap-basis: 34rem;
     gap: 0.75rem 1.5rem;
 }
 
-.site-footer-backers .site-footer-heading {
+.site-footer-backers h2.site-footer-heading {
     margin: 0;
 }
 
@@ -157,23 +254,26 @@ $site-footer-sitemap-basis: 34rem;
     transform: translateY(-2px);
 }
 
+// Tall enough for the small print of the France 2030 logo to be read
 .site-footer-logo {
     width: auto;
     max-width: 100%;
-    height: 3.5rem;
+    height: 6rem;
 }
 
 .site-footer-funding {
     flex: 0 1 36rem;
     margin: 0;
-    color: $body-secondary-color;
+    // Room for the back-to-top button, fixed over this corner
+    padding-inline-end: 3.5rem;
+    color: var(--footer-muted);
     font-size: 0.875rem;
     line-height: 1.5;
 }
 
 @include media-breakpoint-up(lg) {
-    .site-footer {
-        padding-top: 4.5rem;
+    .site-footer-ground {
+        padding-top: 3rem;
     }
 }
 
@@ -186,43 +286,5 @@ $site-footer-sitemap-basis: 34rem;
 
     .site-footer-logo-link:hover {
         transform: none;
-    }
-}
-
-@include color-mode(dark) {
-    .site-footer {
-        border-top: $site-footer-rule-dark;
-        background-color: rgba($white, 0.025);
-    }
-
-    .site-footer-brand,
-    .site-footer-links a,
-    .site-footer-link-button {
-        color: $body-color-dark;
-    }
-
-    .site-footer-description,
-    .site-footer-heading,
-    .site-footer-funding {
-        color: $body-secondary-color-dark;
-    }
-
-    .site-footer-links a:hover,
-    .site-footer-links a:focus-visible,
-    .site-footer-link-button:hover,
-    .site-footer-link-button:focus-visible,
-    .site-footer-links a[aria-current="page"] {
-        color: $link-color-dark;
-    }
-
-    .site-footer-brand:focus-visible,
-    .site-footer-links a:focus-visible,
-    .site-footer-link-button:focus-visible,
-    .site-footer-logo-link:focus-visible {
-        outline-color: $link-color-dark;
-    }
-
-    .site-footer-supporters {
-        border-top: $site-footer-rule-dark;
     }
 }

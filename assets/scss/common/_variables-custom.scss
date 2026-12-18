@@ -13,9 +13,8 @@ $lead-font-size: 175%;
 $body-bg: #fffefc;
 $body-color: #000;
 $headings-color: #000;
-// 5.5:1 on the page, 5.1:1 on the footer tint, 4.7:1 in the language
-// toggle, 4.6:1 on $body-secondary-bg: the darkest of those backgrounds
-// sets the limit
+// 5.5:1 on the page, 4.6:1 on $body-secondary-bg: the darker of those
+// backgrounds sets the limit
 $body-secondary-color: #696967;
 $primary: #002fa7; // links derive from it
 $surface-raised: #fff;

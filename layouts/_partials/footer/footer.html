@@ -1,18 +1,26 @@
-<footer class="site-footer">
-  <div class="container-{{ site.Params.doks.containerBreakpoint | default "lg" }}">
-    <div class="site-footer-main">
-      <div class="site-footer-about">
-        <a class="site-footer-brand" href="{{ relLangURL "" }}">
-          <span class="brand-mark" aria-hidden="true"></span> {{ site.Title }}
-        </a>
-        <p class="site-footer-description">{{ i18n "footer_description" }}</p>
+{{- /*
+  Site footer: the mountains of the home hero at dusk, whose foot is the dark
+  ground holding the links. The ground is dark in both color modes, hence the
+  fixed data-bs-theme: logos and theme colors inside take their dark variant.
+*/ -}}
+<footer class="site-footer" data-bs-theme="dark">
+  {{ partial "home/icon.html" (dict "resource" (resources.Get "svgs/footer/skyline.svg") "class" "site-footer-skyline") }}
+  <div class="site-footer-ground">
+    <div class="container-{{ site.Params.doks.containerBreakpoint | default "lg" }}">
+      <div class="site-footer-main">
+        <div class="site-footer-about">
+          <a class="site-footer-brand" href="{{ relLangURL "" }}">
+            <span class="brand-mark" aria-hidden="true"></span> {{ site.Title }}
+          </a>
+          <p class="site-footer-description">{{ i18n "footer_description" }}</p>
+        </div>
+        <div class="site-footer-sitemap">
+          {{ range site.Menus.footer -}}
+            {{ partial "footer/nav-column.html" (dict "column" . "page" $) }}
+          {{ end -}}
+        </div>
       </div>
-      <div class="site-footer-sitemap">
-        {{ range site.Menus.footer -}}
-          {{ partial "footer/nav-column.html" (dict "column" . "page" $) }}
-        {{ end -}}
-      </div>
+      {{ partial "footer/supporters.html" . }}
     </div>
-    {{ partial "footer/supporters.html" . }}
   </div>
 </footer>
