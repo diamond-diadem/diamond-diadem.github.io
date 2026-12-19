@@ -185,6 +185,10 @@ home_dock_label: Main sections
 # (available_in_<lang>); the link itself is only the language's name.
 available_in_fr: Disponible en
 
+### Diagrams of the home page ###
+# Names a diagram whose items open a popup, for screen readers
+schema_explore: Diagram, select an item to learn more
+
 ### Solution finder of the home page ###
 finder_close: Close
 finder_kind_codes: Code

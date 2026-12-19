@@ -474,7 +474,8 @@ only (no script), from the home tokens, so they follow the colour mode. They
 are hidden from assistive technologies, and the paragraph stays in the page
 as visually hidden text, so screen readers and search engines read the prose
 instead of a list of disconnected labels. On a narrow screen every schema
-stacks into one column, its arrows pointing down.
+stacks into one column, its arrows pointing down. Since December 2026 the
+items that open a popup are exposed too (next section).
 
 **Where in the code.** `schema` in each section of the home front matter
 (with its `caption`; Data's stages under `stages`),
@@ -489,6 +490,46 @@ centring or top-aligning the short one only moved the empty space around.
 Text and diagram are of similar height, so the columns now balance.
 
 **Side.** ML notebooks is mirrored, so consecutive services swap sides.
+
+## The items of the home schemas open a popup
+
+**Decision.** Eight items of the schemas open a small popup: a title, two or
+three sentences, and two buttons, like those of the solution finder, to the
+pages that go further. They are "lammps.sif", Workstation, Supercomputer and
+"Full reproducibility" (codes), "WorkChain" and "Diffusion coefficient"
+(workflows), the plot (notebooks) and Database (data). The buttons open a new
+tab, so readers keep their place in the page, and say so.
+
+**Few items, no repetition.** A first version made every item that looked like
+a control clickable, fifteen popups in all: they soon led to the same pages,
+all four of Data to the Data page. An item now opens a popup only if it leads
+where no other popup does, so no two buttons share a destination. Data has a
+single page, hence a single popup.
+
+**Why.** Visitors were drawn to click on them and nothing happened. The popups
+answer the question the item raises, and lead there.
+
+**How they are told apart.** A plus sign, always there, which needs neither
+motion, color nor a mouse. On top of it a glow runs along the border of each
+item in turn, when the schema comes into view and every 18 seconds after that,
+until a first popup has been opened. One round stays under five seconds, as
+motion that starts by itself must (WCAG 2.2.2): four items take 3 s, and nine
+would break it. None with reduced motion.
+
+**Progressive enhancement.** Each item is a link to its popup, which CSS shows
+through `:target` without JavaScript or popovers. With them it is a native
+popover, closed by Escape or a click elsewhere, which gives the focus back. It
+opens beside its item where CSS anchors exist, else in the middle of the screen,
+and as a sheet at the foot on phones. `#tip-container` opens it from a shared link.
+
+**Custom over Doks.** Doks has no popover of its own. Bootstrap's takes its
+content from an attribute or a script, needs Popper, and shows nothing without
+JavaScript.
+
+**Where in the code.** `tip` on an item and `tips` in each `schema` of the home
+front matter, `home/schema-trigger.html`, `home/schema-tip*.html`,
+`home/need-buttons.html` (shared with the finder), `_home-schemas.scss` (items,
+glow), `_schema-tips.scss`, `schema-tips.js`.
 
 ## Home services alternate with a band of the hero's sky
 

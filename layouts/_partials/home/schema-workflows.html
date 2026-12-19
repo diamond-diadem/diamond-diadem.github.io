@@ -1,36 +1,40 @@
 {{- /*
   Workflows schema: a workflow as AiiDA records it, a provenance graph. Data
   nodes (rounded) go into a workflow (dashed frame), which calls calculations
-  (square) in turn and returns new data. Drawn for the eye only: the section
-  text says the same to screen readers.
+  (square) in turn and returns new data. Screen readers get the section text
+  and the items that open a popup, not the drawing.
 
   @param {map} . The workflows "schema" front matter: inputs, inputLink,
-                 workflow, calculations (title, text), returnLink, outputs
-                 (label, primary), legend (data, calculation, workflow).
+                 workflow (label, tip), calculations (title, text),
+                 returnLink, outputs (label, primary, tip), legend (data,
+                 calculation, workflow). Tips are optional.
 */ -}}
-<div class="home-schema home-schema--workflows" aria-hidden="true">
-  <ul class="home-schema__chips home-schema__chips--centred" role="list">
+<div class="home-schema home-schema--workflows" role="group" aria-label="{{ i18n "schema_explore" }}" data-schema>
+  <div class="home-schema__chips home-schema__chips--centred" aria-hidden="true">
     {{- range .inputs }}
-    <li class="home-schema__data">{{ . }}</li>
+    <span class="home-schema__data">{{ . }}</span>
     {{- end }}
-  </ul>
-  <span class="home-schema__arrow home-schema__arrow--down">{{ .inputLink }}</span>
-  <div class="home-schema__workflow">
-    <p class="home-schema__workflow-name">{{ .workflow }}</p>
-    <ol class="home-schema__calcs" role="list">
-      {{- range .calculations }}
-      <li class="home-schema__calc"><b>{{ .title }}</b><small>{{ .text }}</small></li>
-      {{- end }}
-    </ol>
   </div>
-  <span class="home-schema__arrow home-schema__arrow--down">{{ .returnLink }}</span>
-  <ul class="home-schema__chips home-schema__chips--centred" role="list">
+  <span class="home-schema__arrow home-schema__arrow--down" aria-hidden="true">{{ .inputLink }}</span>
+  <div class="home-schema__workflow">
+    {{ with .workflow }}
+    {{ partial "home/schema-trigger.html" (dict "tip" .tip "class" "home-schema__workflow-name" "content" .label) }}
+    {{ end }}
+    <div class="home-schema__calcs">
+      {{- range .calculations }}
+      <div class="home-schema__calc" aria-hidden="true"><b>{{ .title }}</b><small>{{ .text }}</small></div>
+      {{- end }}
+    </div>
+  </div>
+  <span class="home-schema__arrow home-schema__arrow--down" aria-hidden="true">{{ .returnLink }}</span>
+  <div class="home-schema__chips home-schema__chips--centred">
     {{- range .outputs }}
-    <li class="home-schema__data{{ if .primary }} home-schema__data--primary{{ end }}">{{ .label }}</li>
+      {{- $class := printf "home-schema__data%s" (cond (default false .primary) " home-schema__data--primary" "") }}
+    {{ partial "home/schema-trigger.html" (dict "tip" .tip "class" $class "content" .label) }}
     {{- end }}
-  </ul>
+  </div>
   {{ with .legend }}
-  <p class="home-schema__legend">
+  <p class="home-schema__legend" aria-hidden="true">
     <span class="home-schema__key home-schema__key--data">{{ .data }}</span>
     <span class="home-schema__key home-schema__key--calc">{{ .calculation }}</span>
     <span class="home-schema__key home-schema__key--workflow">{{ .workflow }}</span>

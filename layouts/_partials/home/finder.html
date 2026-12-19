@@ -29,16 +29,7 @@
 
     <div class="solution-finder__body" data-finder-body>
       <div data-finder-needs>
-        <ul class="finder-needs" role="list">
-          {{- range $services }}
-          <li>
-            <a class="finder-need" href="{{ partial "home/page-url.html" .page }}">
-              {{ partial "home/icon.html" (dict "name" .icon "class" "finder-need__icon") }}
-              <span>{{ .need }}</span>
-            </a>
-          </li>
-          {{- end }}
-        </ul>
+        {{ partial "home/need-buttons.html" (dict "items" $services) }}
       </div>
       {{ partial "home/finder-results.html" $home }}
     </div>

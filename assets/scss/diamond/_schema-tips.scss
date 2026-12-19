@@ -1,0 +1,168 @@
+// Popups of the home page schemas (home/schema-tip.html): what an item is,
+// then buttons to the pages that go further. Phones get a sheet at the foot
+// of the screen, under the thumb; wider screens a card beside the item, or in
+// the middle where CSS cannot anchor it.
+// Colors are the home tokens (see home-skin in _home.scss).
+
+$tip-width: 23rem;
+$tip-duration: 0.28s;
+$tip-easing: cubic-bezier(0.2, 0.9, 0.25, 1);
+
+.schema-tip {
+    position: fixed;
+    inset: auto 0 0;
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: none;
+    max-height: 85vh;
+    margin: 0;
+    padding: 1.25rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--home-border);
+    border-radius: $home-radius $home-radius 0 0;
+    background-color: var(--home-raised);
+    box-shadow: 0 1.5rem 3.5rem -1rem rgba($black, 0.3);
+    // Focused by the script as a place to read from, not a control
+    outline: none;
+    color: var(--home-text);
+    font-family: $font-family-ui;
+
+    @include media-breakpoint-up(md) {
+        inset: 0;
+        width: $tip-width;
+        height: fit-content;
+        margin: auto;
+        border-radius: $home-radius;
+    }
+
+    &::backdrop {
+        background-color: rgba($black, 0.35);
+    }
+}
+
+// Apart from the :target rule: a browser that does not know one of the
+// selectors would drop both
+.schema-tip:popover-open {
+    display: flex;
+}
+
+// Without JS, or in browsers without popovers, the item's link targets the
+// popup. Laid over the header, the drawers and the cookie banner.
+.schema-tip:not([data-enhanced]):target {
+    z-index: 2050;
+    display: flex;
+    box-shadow: 0 0 0 100vmax rgba($black, 0.35);
+}
+
+// Beside its item, on the side with more room, and gone with it on scroll.
+// The script gives the open item its anchor name.
+@supports (position-area: bottom) and (anchor-name: --schema-tip) {
+    @include media-breakpoint-up(md) {
+        .schema-tip[data-enhanced] {
+            position-anchor: --schema-tip;
+            position-area: bottom;
+            position-try-fallbacks: flip-block;
+            position-try-order: most-height;
+            position-visibility: anchors-visible;
+            inset: auto;
+            margin: 0.75rem;
+
+            &::backdrop {
+                background-color: transparent;
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .schema-tip:popover-open {
+        animation: schema-tip-in $tip-duration $tip-easing both;
+
+        &::backdrop {
+            animation: finder-fade-in $tip-duration ease-out both;
+        }
+    }
+}
+
+@keyframes schema-tip-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.96);
+    }
+}
+
+.schema-tip__header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.schema-tip__icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.4375rem;
+    border-radius: $home-radius-small;
+    background-color: var(--home-accent);
+    color: var(--home-on-accent);
+}
+
+h2.schema-tip__title {
+    margin: 0;
+    color: var(--home-text);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.schema-tip__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+
+    code {
+        padding: 0.0625rem 0.3125rem;
+        border-radius: 0.3125rem;
+        background-color: var(--home-accent-soft);
+        color: var(--home-text);
+        font-size: 0.875em;
+    }
+}
+
+// The buttons of the solution finder, two by two and lower than square
+.schema-tip .finder-needs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0.25rem 0 0;
+}
+
+.schema-tip .finder-need {
+    gap: 0.5rem;
+    padding: 0.875rem 0.5rem 0.75rem;
+    aspect-ratio: auto;
+    font-size: 0.9375rem;
+}
+
+.schema-tip .finder-need__icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.4375rem;
+}
+
+// In the corner, where it says that the page opens in a new tab
+.schema-tip .finder-need {
+    position: relative;
+}
+
+.finder-need__new-tab {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--home-muted);
+}

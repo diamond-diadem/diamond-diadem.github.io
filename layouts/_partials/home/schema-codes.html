@@ -1,40 +1,41 @@
 {{- /*
   Codes schema: the libraries a code needs when installed by hand, against
-  one container image running alike on every machine. Drawn for the eye
-  only: the section text says the same to screen readers.
+  one container image running alike on every machine. Screen readers get the
+  section text and the items that open a popup, not the drawing.
 
   @param {map} . The codes "schema" front matter: before (label, items,
-                 problem) and after (label, image, targets, result).
+                 problem) and after (label, image, targets, result). Image,
+                 result and each target have a label and an optional tip.
 */ -}}
-<div class="home-schema home-schema--codes" aria-hidden="true">
+<div class="home-schema home-schema--codes" role="group" aria-label="{{ i18n "schema_explore" }}" data-schema>
   {{ with .before }}
   <div class="home-schema__side">
-    <p class="home-schema__label">{{ .label }}</p>
-    <ul class="home-schema__chips home-schema__chips--tangled" role="list">
+    <p class="home-schema__label" aria-hidden="true">{{ .label }}</p>
+    <div class="home-schema__chips home-schema__chips--tangled">
       {{- range .items }}
-      <li class="home-schema__chip">{{ . }}</li>
+      <div>{{ partial "home/schema-chip.html" (dict "label" .) }}</div>
       {{- end }}
-      <li class="home-schema__chip home-schema__chip--problem">
-        {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/x" "class" "home-schema__chip-icon") }}{{ .problem }}
-      </li>
-    </ul>
+      {{- with .problem }}
+      <div>{{ partial "home/schema-chip.html" (dict "label" . "icon" "tabler-icons/outline/x" "variant" "problem") }}</div>
+      {{- end }}
+    </div>
   </div>
   {{ end }}
-  <span class="home-schema__arrow"></span>
+  <span class="home-schema__arrow" aria-hidden="true"></span>
   {{ with .after }}
   <div class="home-schema__side">
-    <p class="home-schema__label">{{ .label }}</p>
-    <p class="home-schema__image">{{ .image }}</p>
-    <ul class="home-schema__chips" role="list">
+    <p class="home-schema__label" aria-hidden="true">{{ .label }}</p>
+    {{ with .image }}
+    {{ partial "home/schema-trigger.html" (dict "tip" .tip "class" "home-schema__image" "content" .label) }}
+    {{ end }}
+    <div class="home-schema__chips">
       {{- range .targets }}
-      <li class="home-schema__chip">
-        {{ partial "home/icon.html" (dict "name" .icon "class" "home-schema__chip-icon") }}{{ .label }}
-      </li>
+      <div>{{ partial "home/schema-chip.html" . }}</div>
       {{- end }}
-    </ul>
-    <p class="home-schema__chip home-schema__chip--result">
-      {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/check" "class" "home-schema__chip-icon") }}{{ .result }}
-    </p>
+    </div>
+    {{ with .result }}
+    {{ partial "home/schema-chip.html" (merge . (dict "icon" "tabler-icons/outline/check" "variant" "result")) }}
+    {{ end }}
   </div>
   {{ end }}
 </div>

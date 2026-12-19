@@ -56,6 +56,9 @@ Read `Design_decisions.md` before changing a design choice it records; add a sec
   sidebar, Services menu panel): skill `site-layout`.
 - The home page's solution finder lists new codes, workflows, notebooks, guides
   and FAQ on its own; synonyms are optional (`data/finder.yaml`).
+- Items of the home page diagrams open popups: `tip` names an entry of the
+  section's `schema.tips` in `content/_index.*.md` (keys unique on the page).
+  Few of them, and no two buttons to the same place.
 - `content/privacy` and `content/terms` (legal notice) list every third-party
   service and storage key: update them when adding one.
 - Each layout's `<main>` carries `id="main-content"`, the skip link's

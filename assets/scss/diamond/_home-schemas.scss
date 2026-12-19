@@ -5,8 +5,24 @@
 // They have no frame of their own: the section already groups them, and a
 // box around a diagram that holds boxes only adds lines between the reader
 // and what it shows.
+// Some items open a popup (_schema-tips.scss): they carry a plus sign, and a
+// glow runs along their border from time to time.
 
 $schema-chip-radius: 99rem;
+$schema-comet-length: 3.5rem;
+
+// The glow: the accent, led by a brighter spark that stands out on the
+// borders already drawn in the accent. Decorative, so no contrast is needed.
+.home-schema {
+    --schema-comet-head: #3f9dff;
+    --schema-comet-tail: var(--home-accent);
+}
+
+@include color-mode(dark) {
+    .home-schema {
+        --schema-comet-head: #f2fff7;
+    }
+}
 
 .home-schema {
     display: grid;
@@ -53,14 +69,10 @@ $schema-chip-radius: 99rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.375rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
 
-.home-schema__chips--stacked {
-    flex-direction: column;
-    align-items: flex-start;
+    > div {
+        display: flex;
+    }
 }
 
 .home-schema__chips--centred {
@@ -85,7 +97,9 @@ $schema-chip-radius: 99rem;
 }
 
 .home-schema__chip--problem {
-    color: var(--home-muted);
+    --schema-ink: var(--home-muted);
+
+    color: var(--schema-ink);
     border-style: dashed;
     border-color: var(--home-border-strong);
 }
@@ -93,8 +107,107 @@ $schema-chip-radius: 99rem;
 .home-schema__chip--result {
     justify-self: center;
     font-weight: 600;
-    color: var(--home-accent);
+    --schema-ink: var(--home-accent);
+
+    color: var(--schema-ink);
     border-color: var(--home-accent);
+}
+
+// ---------------------------------------------------------------------------
+// Items that open a popup
+
+// Qualified with the element to outweigh the theme's link color in dark mode;
+// --schema-ink is the color of the variant, if it has one
+a.home-schema__trigger {
+    position: relative;
+    color: var(--schema-ink, var(--home-text));
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease-out,
+        box-shadow 0.2s ease-out;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        border-color: var(--home-accent);
+        box-shadow: 0 0.375rem 1rem -0.375rem var(--home-shadow), 0 0 0 1px var(--home-accent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--home-accent);
+        outline-offset: 3px;
+    }
+}
+
+.home-schema__plus {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--schema-plus, var(--home-accent));
+    transition: transform 0.25s ease-out;
+
+    .home-schema__trigger:hover &,
+    [aria-expanded="true"] > & {
+        transform: rotate(90deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// The glow: a comet that travels along the border of the item. The frame is
+// masked down to the border, so only what crosses it is seen.
+.home-schema__trace {
+    display: none;
+}
+
+@supports (offset-path: rect(0 auto auto 0 round 1rem)) and (mask-composite: intersect) {
+    @media (prefers-reduced-motion: no-preference) {
+        .is-glowing .home-schema__trace {
+            position: absolute;
+            inset: -2px;
+            display: block;
+            border: 2px solid transparent;
+            border-radius: inherit;
+            pointer-events: none;
+            mask:
+                linear-gradient(transparent, transparent) padding-box,
+                linear-gradient(#000, #000) border-box;
+            mask-composite: intersect;
+
+            &::before {
+                content: "";
+                position: absolute;
+                width: $schema-comet-length;
+                aspect-ratio: 1;
+                background: linear-gradient(to left, var(--schema-comet-head), var(--schema-comet-tail) 45%, transparent);
+                offset-path: rect(0 auto auto 0 round var(--schema-radius, #{$schema-chip-radius}));
+                offset-anchor: 90% 50%;
+                opacity: 0;
+                // One item after the other. Four of them take 3 s: motion
+                // that starts by itself must stop within five (WCAG 2.2.2).
+                animation: schema-comet 1.8s ease-in-out calc(var(--glow-order, 0) * 0.4s) both;
+            }
+        }
+    }
+}
+
+@keyframes schema-comet {
+    0% {
+        offset-distance: 0%;
+        opacity: 0;
+    }
+
+    12%,
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        offset-distance: 100%;
+        opacity: 0;
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -120,6 +233,16 @@ $schema-chip-radius: 99rem;
 
 .home-schema__side .home-schema__chips {
     justify-content: center;
+
+    > div {
+        max-width: 100%;
+    }
+}
+
+// The column is narrow just above the breakpoint of two columns
+.home-schema__side .home-schema__chip {
+    max-width: 100%;
+    white-space: normal;
 }
 
 // The libraries lie askew, the way they pile up when installed by hand
@@ -132,6 +255,11 @@ $schema-chip-radius: 99rem;
 }
 
 .home-schema__image {
+    --schema-radius: #{$home-radius-small};
+
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
     padding: 0.5rem 1rem;
     font-family: $font-family-monospace;
     font-weight: 700;
@@ -143,10 +271,19 @@ $schema-chip-radius: 99rem;
 // ---------------------------------------------------------------------------
 // Data: injection, management and processing, consultation
 
+// Three columns only where the labels fit, whatever the screen: the diagram
+// has the whole page on tablets, then half of it on wider screens. Browsers
+// without container queries keep one column.
+.home-data .home-service__aside {
+    container-type: inline-size;
+}
+
 .home-schema--data {
-    @media (min-width: $home-breakpoint-sm) {
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr) auto minmax(0, 1fr);
+    @container (min-width: 35rem) {
+        grid-template-columns: repeat(5, auto);
+        gap: 0.5rem;
         align-items: center;
+        justify-content: space-between;
 
         .home-schema__arrow::after {
             content: "→";
@@ -154,14 +291,32 @@ $schema-chip-radius: 99rem;
     }
 }
 
+// In one column the stages are centered on the arrows and their items run in
+// rows; side by side, each stage is a column
 .home-schema__stage {
     display: grid;
     gap: 0.625rem;
     align-content: center;
+    justify-items: center;
+
+    @container (min-width: 35rem) {
+        justify-items: start;
+    }
+}
+
+.home-schema__stores,
+.home-schema__chips--stacked {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    @container (min-width: 35rem) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 .home-schema__stores {
-    display: grid;
     gap: 0.75rem;
 }
 
@@ -169,6 +324,10 @@ $schema-chip-radius: 99rem;
     display: flex;
     gap: 0.625rem;
     align-items: center;
+    // The room of the pill, so the icons of both stores line up
+    padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+    border: 1px solid transparent;
+    border-radius: $schema-chip-radius;
 
     b {
         display: block;
@@ -180,6 +339,12 @@ $schema-chip-radius: 99rem;
         font-size: 0.75rem;
         color: var(--home-muted);
     }
+}
+
+// Both class names, to outweigh the plain store above
+.home-schema__node.home-schema__trigger {
+    background-color: var(--home-page);
+    border-color: var(--home-border);
 }
 
 // Each store is an icon on a disc, like the FAIR letters; the store holding
@@ -205,6 +370,9 @@ $schema-chip-radius: 99rem;
 // calculations it calls.
 
 .home-schema__data {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
     padding: 0.3125rem 0.75rem;
     background-color: var(--home-page);
     border: 1px solid var(--home-border-strong);
@@ -212,8 +380,11 @@ $schema-chip-radius: 99rem;
 }
 
 .home-schema__data--primary {
+    --schema-ink: var(--home-on-accent);
+    --schema-plus: var(--home-on-accent);
+
     font-weight: 600;
-    color: var(--home-on-accent);
+    color: var(--schema-ink);
     background-color: var(--home-accent);
     border-color: var(--home-accent);
 }
@@ -244,14 +415,22 @@ $schema-chip-radius: 99rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--home-muted);
+
+    &.home-schema__trigger {
+        display: inline-flex;
+        gap: 0.375rem;
+        align-items: center;
+        justify-self: start;
+        padding: 0.25rem 0.625rem;
+        background-color: var(--home-page);
+        border: 1px solid var(--home-border);
+        border-radius: $schema-chip-radius;
+    }
 }
 
 .home-schema__calcs {
     display: grid;
     gap: 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
 
     @media (min-width: $home-breakpoint-sm) {
         grid-auto-flow: column;
@@ -371,9 +550,18 @@ pre.home-schema__code {
 }
 
 .home-schema__plot {
-    display: grid;
-    gap: 0.25rem;
-    padding-top: 0.625rem;
+    --schema-radius: #{$home-radius-small};
+
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--home-border);
+    border-radius: $home-radius-small;
+
+    .home-schema__plus {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+    }
 }
 
 .home-schema__spectrum {

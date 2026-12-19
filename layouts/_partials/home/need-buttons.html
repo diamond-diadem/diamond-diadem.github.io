@@ -1,0 +1,20 @@
+{{- /*
+  Buttons with an icon, each leading to the page that answers a need: the
+  services in the solution finder, the next steps in a schema's popup.
+
+  @param {slice} items    Items with icon, page (content path), optional anchor
+                          on that page, and label, or need when the label
+                          already names the item elsewhere (hero.services).
+  @param {bool}  [newTab] Opens the pages in a new tab, and says so.
+*/ -}}
+<ul class="finder-needs" role="list">
+  {{- range .items }}
+  <li>
+    <a class="finder-need" href="{{ partial "home/page-url.html" .page }}{{ with .anchor }}#{{ . }}{{ end }}"{{ if $.newTab }} target="_blank" rel="noopener"{{ end }}>
+      {{ partial "home/icon.html" (dict "name" .icon "class" "finder-need__icon") }}
+      <span>{{ or .need .label }}{{ if $.newTab }} <span class="visually-hidden">{{ i18n "opens_new_tab" }}</span>{{ end }}</span>
+      {{- if $.newTab }}{{ partial "home/icon.html" (dict "name" "tabler-icons/outline/arrow-up-right" "class" "finder-need__new-tab") }}{{ end }}
+    </a>
+  </li>
+  {{- end }}
+</ul>

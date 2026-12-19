@@ -48,6 +48,8 @@
 // The consent banner and dialogs are built from the home page's pieces
 @import "diamond/cookies-consent";
 @import "diamond/home-schemas";
+// Its buttons adapt those of the solution finder
+@import "diamond/schema-tips";
 @import "diamond/catalog-filter";
 @import "diamond/faqs";
 @import "diamond/news-list";

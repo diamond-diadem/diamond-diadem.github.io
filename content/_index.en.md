@@ -111,15 +111,72 @@ codes:
       problem: Version conflicts
     after:
       label: One container
-      image: lammps.sif
+      image:
+        label: lammps.sif
+        tip: container
       targets:
         - icon: tabler-icons/outline/device-laptop
           label: Workstation
+          tip: workstation
         - icon: tabler-icons/outline/cpu
           label: Supercomputer
+          tip: cluster
         - icon: tabler-icons/outline/server
           label: Lab compute server
-      result: Full reproducibility
+      result:
+        label: Full reproducibility
+        tip: reproducibility
+    # The popups of the diagram's clickable items, which name them by key
+    # ("tip"). Keys are unique on the page.
+    tips:
+      container:
+        icon: tabler-icons/outline/box
+        title: "One file, the whole code"
+        text: >-
+          A `.sif` file is a container: LAMMPS with every library it needs, already configured. Download it and run it: there is nothing else to install except Apptainer, the tool that opens it.
+        links:
+          - icon: tabler-icons/outline/atom
+            label: "Example: the LAMMPS image"
+            page: /codes/scientific-computing/lammps
+          - icon: tabler-icons/outline/list-search
+            label: "All the available codes"
+            page: /codes
+      workstation:
+        icon: tabler-icons/outline/device-laptop
+        title: "On your own computer"
+        text: >-
+          On Linux, install Apptainer and the container is ready to run. On Windows, it runs through WSL2, the Linux system built into Windows.
+        links:
+          - icon: tabler-icons/outline/download
+            label: "Install Apptainer"
+            page: /documentation/apptainer/install-apptainer
+          - icon: tabler-icons/outline/brand-windows
+            label: "Use it on Windows"
+            page: /documentation/apptainer/apptainer-windows
+      cluster:
+        icon: tabler-icons/outline/cpu
+        title: "On a supercomputer"
+        text: >-
+          The file that runs on your computer also runs on a cluster, on one node or across several with MPI. In our LAMMPS tests, the container was as fast as a local installation.
+        links:
+          - icon: tabler-icons/outline/server-bolt
+            label: "Run on a cluster"
+            page: /documentation/apptainer/apptainer-hpc
+          - icon: tabler-icons/outline/chart-bar
+            label: "See the speed test"
+            page: /documentation/apptainer/container-num-cost
+      reproducibility:
+        icon: tabler-icons/outline/rosette-discount-check
+        title: "Why full reproducibility?"
+        text: >-
+          A container never changes: keep the file, and the same versions run today, in five years or on a colleague’s machine. Our Guix recipes can also rebuild that environment from source.
+        links:
+          - icon: tabler-icons/outline/box
+            label: "What makes a container stable"
+            page: /documentation/apptainer/containers
+          - icon: tabler-icons/outline/package
+            label: "The role of Guix"
+            page: /documentation/guix/guix
   link:
     label: See all the codes
     page: /codes
@@ -146,7 +203,9 @@ workflows:
       A workflow automates the sequence of calculations and other tasks and makes every step traceable: each result can be linked to its inputs, and the whole process can be reproduced exactly.
     inputs: [MOF structure, Gas and force field, Run parameters]
     inputLink: input
-    workflow: WorkChain · AiiDA
+    workflow:
+      label: WorkChain · AiiDA
+      tip: workchain
     calculations:
       - title: Gas insertion
         text: Monte Carlo · LAMMPS
@@ -159,10 +218,38 @@ workflows:
       - label: Trajectories
       - label: Diffusion coefficient
         primary: true
+        tip: provenance
     legend:
       data: Data
       calculation: Calculation
       workflow: Workflow
+    # The popups of the diagram's clickable items, which name them by key
+    # ("tip"). Keys are unique on the page.
+    tips:
+      workchain:
+        icon: tabler-icons/outline/route
+        title: "What is a WorkChain?"
+        text: >-
+          It is a workflow written for AiiDA, the workflow manager we use. It launches each calculation, waits for it, passes its results on to the next one and records every step.
+        links:
+          - icon: tabler-icons/outline/book
+            label: "Get started with AiiDA"
+            page: /documentation/aiida/aiida
+          - icon: tabler-icons/outline/arrows-shuffle
+            label: "Example: gas diffusion"
+            page: /workflows/aiida-diffusion-wf
+      provenance:
+        icon: tabler-icons/outline/git-merge
+        title: "Where does this number come from?"
+        text: >-
+          AiiDA keeps the link between a result and everything that produced it: structure, force field, parameters and calculations. You can retrace it years later, or show it to a reviewer.
+        links:
+          - icon: tabler-icons/outline/route
+            label: "What a workflow brings"
+            page: /workflows
+          - icon: tabler-icons/outline/message-circle
+            label: "Automate my calculations"
+            page: /contact
   link:
     label: Explore the workflows
     page: /workflows
@@ -195,6 +282,22 @@ notebooks:
     output: "Out[3]:"
     measured: Measured spectrum
     denoised: Denoised
+    plotTip: denoising
+    # The popups of the diagram's clickable items, which name them by key
+    # ("tip"). Keys are unique on the page.
+    tips:
+      denoising:
+        icon: tabler-icons/outline/wave-sine
+        title: "How did the noise disappear?"
+        text: >-
+          An autoencoder, a small neural network, learned to tell the signal from the noise. It was trained on noisy spectra only, without any clean reference.
+        links:
+          - icon: tabler-icons/outline/wave-sine
+            label: "See the Raman pipeline"
+            page: /notebooks/raman-denoising
+          - icon: tabler-icons/outline/school
+            label: "Learn ML step by step"
+            page: /notebooks/ml-training/guide
   link:
     label: Explore the ML notebooks
     page: /notebooks
@@ -231,6 +334,7 @@ data:
             label: Database
             text: extracted values
             primary: true
+            tip: database
           - icon: tabler-icons/outline/archive
             label: Data lake
             text: raw files
@@ -242,6 +346,23 @@ data:
             label: Filter
           - icon: tabler-icons/outline/download
             label: Download
+    # The popups of the diagram's clickable items, which name them by key
+    # ("tip"). Keys are unique on the page.
+    tips:
+      database:
+        icon: tabler-icons/outline/database
+        title: "The values you search"
+        text: >-
+          The database holds what describes your samples, machines and measurements. Values can be read automatically from the files you upload, and each record links back to its raw files in the data lake.
+        links:
+          - icon: tabler-icons/outline/database-plus
+            label: "Create my database"
+            page: /data
+            anchor: creating-your-database
+          - icon: tabler-icons/outline/sitemap
+            label: "See the architecture"
+            page: /data
+            anchor: architecture-of-the-data-platform
   link:
     label: Discover the data platform
     page: /data

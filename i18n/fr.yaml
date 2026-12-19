@@ -186,6 +186,10 @@ home_dock_label: Rubriques principales
 # (available_in_<lang>); the link itself is only the language's name.
 available_in_en: Available in
 
+### Schémas de la page d'accueil ###
+# Nomme un schéma dont les éléments ouvrent une fenêtre, pour les lecteurs d'écran
+schema_explore: Schéma, choisissez un élément pour en savoir plus
+
 ### Recherche de solution de la page d'accueil ###
 finder_close: Fermer
 finder_kind_codes: Code

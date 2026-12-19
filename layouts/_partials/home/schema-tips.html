@@ -1,0 +1,15 @@
+{{- /*
+  The popups of every schema of the home page. They sit after the page's
+  content, as the solution finder does: inside a section, the transform of its
+  entrance would move their fixed position.
+
+  @param {page} . The home page; texts come from each service's "schema.tips".
+*/ -}}
+{{- $home := . -}}
+{{- range $section := slice "codes" "workflows" "notebooks" "data" -}}
+  {{- with index $home.Params $section -}}
+    {{- range $key, $tip := .schema.tips }}
+{{ partial "home/schema-tip.html" (dict "id" (printf "tip-%s" $key) "tip" $tip "closeUrl" (printf "#home-%s" $section) "lang" $home.Language.Lang) }}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

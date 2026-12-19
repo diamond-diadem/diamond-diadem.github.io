@@ -1,0 +1,25 @@
+{{- /*
+  Popup of a schema item: what the item means, and where to go next. The
+  script (schema-tips.js) opens it as a popover beside its item; without it,
+  CSS shows it when the item's link targets it.
+
+  @param {string} id       Id of the popup.
+  @param {map}    tip      Front matter: icon, title, text (Markdown), and links
+                           (icon, label, page, optional anchor on that page).
+  @param {string} closeUrl Where closing leads without JavaScript.
+  @param {string} lang     The page's language code.
+*/ -}}
+{{- $titleId := printf "%s-title" .id -}}
+{{- with .tip -}}
+<div class="schema-tip" id="{{ $.id }}" role="dialog" aria-labelledby="{{ $titleId }}" tabindex="-1" popover>
+  <div class="schema-tip__header">
+    {{ partial "home/icon.html" (dict "name" .icon "class" "schema-tip__icon") }}
+    <h2 class="schema-tip__title" id="{{ $titleId }}">{{ partial "main/french-spacing.html" (dict "text" (.title | htmlEscape) "lang" $.lang) }}</h2>
+    <a class="solution-finder__close" href="{{ $.closeUrl }}" role="button" aria-label="{{ i18n "finder_close" }}" data-schema-tip-close>
+      {{- partial "home/icon.html" (dict "name" "tabler-icons/outline/x" "class" "solution-finder__close-icon") -}}
+    </a>
+  </div>
+  <p class="schema-tip__text">{{ partial "main/french-spacing.html" (dict "text" (.text | markdownify) "lang" $.lang) }}</p>
+  {{ partial "home/need-buttons.html" (dict "items" .links "newTab" true) }}
+</div>
+{{- end -}}

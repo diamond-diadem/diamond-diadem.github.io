@@ -1,0 +1,21 @@
+{{- /*
+  An item of a home page schema. With a tip it opens that popup
+  (home/schema-tip.html); without one it is plain, hidden from assistive
+  technologies like the rest of the drawing.
+
+  It is a link to the popup, which CSS shows through :target when the script
+  (schema-tips.js) or popovers are missing.
+
+  @param {string} [tip]    Key of the popup, in the section's schema.tips.
+  @param {string} class    CSS classes of the item.
+  @param {HTML}   content  What the item shows; phrasing content only.
+*/ -}}
+{{- if .tip -}}
+<a class="{{ .class }} home-schema__trigger" href="#tip-{{ .tip }}" data-schema-tip="tip-{{ .tip }}">
+  {{- .content -}}
+  {{- partial "home/icon.html" (dict "name" "tabler-icons/outline/plus" "class" "home-schema__plus") -}}
+  <span class="home-schema__trace" aria-hidden="true"></span>
+</a>
+{{- else -}}
+<span class="{{ .class }}" aria-hidden="true">{{ .content }}</span>
+{{- end -}}

@@ -1,24 +1,21 @@
 {{- /*
   Notebooks schema: a notebook cell and its plot, as a notebook opens. The
-  spectrum is a fixed drawing (assets/svgs/home/raman-spectrum.svg). Drawn
-  for the eye only: the section text says the same to screen readers.
+  spectrum is a fixed drawing (assets/svgs/home/raman-spectrum.svg). Screen
+  readers get the section text and the plot, which opens a popup.
 
   @param {map} . The notebooks "schema" front matter: input and output
-                 prompts, code, and the measured and denoised legend labels.
+                 prompts, code, the measured and denoised legend labels, and
+                 the optional tip of the plot (plotTip).
 */ -}}
-<div class="home-schema home-schema--notebooks" aria-hidden="true">
+{{- $spectrum := partial "home/icon.html" (dict "resource" (resources.Get "svgs/home/raman-spectrum.svg") "class" "home-schema__spectrum") -}}
+{{- $plot := printf `%s<span class="home-schema__legend"><span class="home-schema__key home-schema__key--measured">%s</span> <span class="home-schema__key home-schema__key--denoised">%s</span></span>` $spectrum (.measured | htmlEscape) (.denoised | htmlEscape) | safeHTML -}}
+<div class="home-schema home-schema--notebooks" role="group" aria-label="{{ i18n "schema_explore" }}" data-schema>
   <div class="home-schema__cell">
-    <span class="home-schema__prompt">{{ .input }}</span>
-    <pre class="home-schema__code">{{ .code }}</pre>
+    <span class="home-schema__prompt" aria-hidden="true">{{ .input }}</span>
+    <pre class="home-schema__code" aria-hidden="true">{{ .code }}</pre>
   </div>
   <div class="home-schema__cell">
-    <span class="home-schema__prompt">{{ .output }}</span>
-    <div class="home-schema__plot">
-      {{ partial "home/icon.html" (dict "resource" (resources.Get "svgs/home/raman-spectrum.svg") "class" "home-schema__spectrum") }}
-      <p class="home-schema__legend">
-        <span class="home-schema__key home-schema__key--measured">{{ .measured }}</span>
-        <span class="home-schema__key home-schema__key--denoised">{{ .denoised }}</span>
-      </p>
-    </div>
+    <span class="home-schema__prompt" aria-hidden="true">{{ .output }}</span>
+    {{ partial "home/schema-trigger.html" (dict "tip" .plotTip "class" "home-schema__plot" "content" $plot) }}
   </div>
 </div>

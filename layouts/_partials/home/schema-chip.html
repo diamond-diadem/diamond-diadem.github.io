@@ -1,0 +1,15 @@
+{{- /*
+  A pill of a home page schema: an optional icon and a label.
+
+  @param {string} label
+  @param {string} [icon]    Tabler icon path.
+  @param {string} [tip]     Key of the popup it opens (see home/schema-trigger.html).
+  @param {string} [variant] "problem" or "result".
+*/ -}}
+{{- $class := "home-schema__chip" -}}
+{{- with .variant }}{{ $class = printf "%s home-schema__chip--%s" $class . }}{{ end -}}
+{{- $content := .label | htmlEscape -}}
+{{- with .icon -}}
+  {{- $content = printf "%s%s" (partial "home/icon.html" (dict "name" . "class" "home-schema__chip-icon")) $content -}}
+{{- end -}}
+{{- partial "home/schema-trigger.html" (dict "tip" .tip "class" $class "content" ($content | safeHTML)) -}}

@@ -113,15 +113,72 @@ codes:
       problem: Conflits de versions
     after:
       label: Un seul conteneur
-      image: lammps.sif
+      image:
+        label: lammps.sif
+        tip: container
       targets:
         - icon: tabler-icons/outline/device-laptop
           label: Poste de travail
+          tip: workstation
         - icon: tabler-icons/outline/cpu
           label: Supercalculateur
+          tip: cluster
         - icon: tabler-icons/outline/server
           label: Serveur de calcul du laboratoire
-      result: "Reproductibilité totale"
+      result:
+        label: "Reproductibilité totale"
+        tip: reproducibility
+    # Les fenêtres des éléments cliquables du schéma, qui les désignent par
+    # leur clé (« tip »). Les clés sont uniques sur la page.
+    tips:
+      container:
+        icon: tabler-icons/outline/box
+        title: "Un fichier, tout le code"
+        text: >-
+          Un fichier `.sif` est un conteneur : LAMMPS et toutes les bibliothèques dont il a besoin, déjà configurés. Téléchargez-le et lancez-le : il n’y a rien d’autre à installer qu’Apptainer, l’outil qui l’ouvre.
+        links:
+          - icon: tabler-icons/outline/atom
+            label: "Exemple : l’image de LAMMPS"
+            page: /codes/scientific-computing/lammps
+          - icon: tabler-icons/outline/list-search
+            label: "Tous les codes disponibles"
+            page: /codes
+      workstation:
+        icon: tabler-icons/outline/device-laptop
+        title: "Sur votre ordinateur"
+        text: >-
+          Sous Linux, installez Apptainer et le conteneur est prêt à fonctionner. Sous Windows, il passe par WSL2, le système Linux intégré à Windows.
+        links:
+          - icon: tabler-icons/outline/download
+            label: "Installer Apptainer"
+            page: /documentation/apptainer/install-apptainer
+          - icon: tabler-icons/outline/brand-windows
+            label: "L’utiliser sous Windows"
+            page: /documentation/apptainer/apptainer-windows
+      cluster:
+        icon: tabler-icons/outline/cpu
+        title: "Sur un supercalculateur"
+        text: >-
+          Le fichier qui fonctionne sur votre ordinateur fonctionne aussi sur un cluster, sur un nœud ou sur plusieurs avec MPI. Dans nos tests avec LAMMPS, le conteneur était aussi rapide qu’une installation locale.
+        links:
+          - icon: tabler-icons/outline/server-bolt
+            label: "Calculer sur un cluster"
+            page: /documentation/apptainer/apptainer-hpc
+          - icon: tabler-icons/outline/chart-bar
+            label: "Voir le test de vitesse"
+            page: /documentation/apptainer/container-num-cost
+      reproducibility:
+        icon: tabler-icons/outline/rosette-discount-check
+        title: "Pourquoi une reproductibilité totale ?"
+        text: >-
+          Un conteneur ne change jamais : gardez le fichier, et les mêmes versions s’exécutent aujourd’hui, dans cinq ans ou sur la machine d’un collègue. Nos recettes Guix permettent aussi de reconstruire cet environnement depuis les sources.
+        links:
+          - icon: tabler-icons/outline/box
+            label: "Pourquoi un conteneur est stable"
+            page: /documentation/apptainer/containers
+          - icon: tabler-icons/outline/package
+            label: "Le rôle de Guix"
+            page: /documentation/guix/guix
   link:
     label: Voir tous les codes
     page: /codes
@@ -151,7 +208,9 @@ workflows:
       peut être reproduit à l’identique.
     inputs: [Structure du MOF, Gaz et champ de force, Paramètres]
     inputLink: entrée
-    workflow: WorkChain · AiiDA
+    workflow:
+      label: WorkChain · AiiDA
+      tip: workchain
     calculations:
       - title: Insertion du gaz
         text: Monte-Carlo · LAMMPS
@@ -164,10 +223,38 @@ workflows:
       - label: Trajectoires
       - label: Coefficient de diffusion
         primary: true
+        tip: provenance
     legend:
       data: Donnée
       calculation: Calcul
       workflow: Workflow
+    # Les fenêtres des éléments cliquables du schéma, qui les désignent par
+    # leur clé (« tip »). Les clés sont uniques sur la page.
+    tips:
+      workchain:
+        icon: tabler-icons/outline/route
+        title: "Qu’est-ce qu’une WorkChain ?"
+        text: >-
+          C’est un workflow écrit pour AiiDA, le gestionnaire de workflows que nous utilisons. Elle lance chaque calcul, attend sa fin, transmet ses résultats au suivant et enregistre chaque étape.
+        links:
+          - icon: tabler-icons/outline/book
+            label: "Débuter avec AiiDA"
+            page: /documentation/aiida/aiida
+          - icon: tabler-icons/outline/arrows-shuffle
+            label: "Exemple : diffusion d’un gaz"
+            page: /workflows/aiida-diffusion-wf
+      provenance:
+        icon: tabler-icons/outline/git-merge
+        title: "D’où vient ce résultat ?"
+        text: >-
+          AiiDA garde le lien entre un résultat et tout ce qui l’a produit : structure, champ de force, paramètres et calculs. Vous pouvez en retracer l’origine des années plus tard, ou la montrer à un relecteur.
+        links:
+          - icon: tabler-icons/outline/route
+            label: "Ce qu’apporte un workflow"
+            page: /workflows
+          - icon: tabler-icons/outline/message-circle
+            label: "Automatiser mes calculs"
+            page: /contact
   link:
     label: Explorer les workflows
     page: /workflows
@@ -201,6 +288,22 @@ notebooks:
     output: "Out[3]:"
     measured: Spectre mesuré
     denoised: Débruité
+    plotTip: denoising
+    # Les fenêtres des éléments cliquables du schéma, qui les désignent par
+    # leur clé (« tip »). Les clés sont uniques sur la page.
+    tips:
+      denoising:
+        icon: tabler-icons/outline/wave-sine
+        title: "Comment le bruit a-t-il disparu ?"
+        text: >-
+          Un autoencodeur, un petit réseau de neurones, a appris à distinguer le signal du bruit. Il a été entraîné uniquement sur des spectres bruités, sans aucune référence non bruitée.
+        links:
+          - icon: tabler-icons/outline/wave-sine
+            label: "Voir le pipeline Raman"
+            page: /notebooks/raman-denoising
+          - icon: tabler-icons/outline/school
+            label: "Apprendre le ML pas à pas"
+            page: /notebooks/ml-training/guide
   link:
     label: Explorer les notebooks ML
     page: /notebooks
@@ -238,6 +341,7 @@ data:
             label: Base de données
             text: valeurs extraites
             primary: true
+            tip: database
           - icon: tabler-icons/outline/archive
             label: Data lake
             text: fichiers bruts
@@ -249,6 +353,23 @@ data:
             label: Filtrer
           - icon: tabler-icons/outline/download
             label: Télécharger
+    # Les fenêtres des éléments cliquables du schéma, qui les désignent par
+    # leur clé (« tip »). Les clés sont uniques sur la page.
+    tips:
+      database:
+        icon: tabler-icons/outline/database
+        title: "Les valeurs que vous cherchez"
+        text: >-
+          La base de données contient ce qui décrit vos échantillons, vos machines et vos mesures. Les valeurs peuvent être lues automatiquement dans les fichiers déposés, et chaque fiche renvoie à ses fichiers bruts dans le data lake.
+        links:
+          - icon: tabler-icons/outline/database-plus
+            label: "Créer ma base de données"
+            page: /data
+            anchor: création-de-votre-base-de-données
+          - icon: tabler-icons/outline/sitemap
+            label: "Voir l’architecture"
+            page: /data
+            anchor: architecture-de-la-plateforme-de-données
   link:
     label: Découvrir la plateforme de données
     page: /data
