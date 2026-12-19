@@ -6,30 +6,26 @@ aliases:
 description: "Tutorial on using the DIAMOND Quantum ESPRESSO Apptainer container: pulling the image and running DFT electronic structure calculations."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+## Prerequisites
 
-In preamble, you need to have Apptainer installed on your machine; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `quantum-espresso.sif` image, downloaded from the [Quantum ESPRESSO page]({{% ref "/codes/scientific-computing/quantum-espresso/" %}})
+- The input files, downloaded as [an archive](/downloads/qe-tutorial-inputs.tar.gz)
 
-This tutorial focuses on using the Quantum Espresso container image available at [this address]({{% ref "/codes/scientific-computing/quantum-espresso/" %}}). By following this link, you will get an Apptainer image (`.sif` file format) allowing you to create containers running Quantum Espresso.
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-For more information on Apptainer containers, please look at [this page]({{% ref "/documentation/apptainer/apptainer/" %}}).
-
-To have a quick look at Apptainer's main commands, you may refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/" %}}).
-
-{{< /callout >}}
-
+## Setup
 
 {{< video-with-consent id="8oKKGG0hy6A" >}}
 
-
-This image is a relocatable and renamable file we recommend putting in a dedicated directory to easily find it. While it can be any directory, in this tutorial we will assume you put it in `$HOME/apptainer-images`:
+The image is a relocatable and renamable file we recommend putting in a dedicated directory to easily find it. While it can be any directory, in this tutorial we will assume you put it in `$HOME/apptainer-images`:
 
 ```bash
 mkdir -p $HOME/apptainer-images
 mv quantum-espresso.sif $HOME/apptainer-images/quantum-espresso.sif
 ```
 
-To illustrate the different commands, a set of Quantum Espresso input files is available in the form of an archive via [this link](/downloads/qe-tutorial-inputs.tar.gz). The archive contains the necessary files to perform a self-consistent field (SCF) energy calculation for a Silicon crystal (2 Si atoms, FCC structure). The files are as follows:
+To illustrate the different commands, the `qe-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of Quantum Espresso input files. The archive contains the necessary files to perform a self-consistent field (SCF) energy calculation for a Silicon crystal (2 Si atoms, FCC structure). The files are as follows:
 
 - `qe-tutorial.in` is the main input file for Quantum Espresso, containing the parameters necessary to perform the calculation. The atom positions as well as the definition of the simulation box are also in this file. Finally, we specify where to find the pseudopotentials to describe the exchange-correlation interactions within the system (see below).
 - The `pseudo` directory contains the pseudopotential file used to model Silicon atoms (`Si.pz-vbc.UPF`).

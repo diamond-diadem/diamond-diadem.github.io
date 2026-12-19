@@ -6,19 +6,17 @@ aliases:
 description: "Tutorial on the DIAMOND n2p2 Apptainer container: training a neural network potential for Cu2S and predicting energies and forces."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- The [`n2p2.sif`]({{% ref "/codes/scientific-computing/n2p2/" %}})
-- The [input files](/downloads/n2p2-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `n2p2.sif` image, downloaded from the [n2p2 page]({{% ref "/codes/scientific-computing/n2p2/" %}})
+- The input files, downloaded as [an archive](/downloads/n2p2-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
-To illustrate the various commands, a set of n2p2 input files is available in the form of an archive via [this link](/downloads/n2p2-tutorial-inputs.tar.gz).
+To illustrate the various commands, the `n2p2-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of n2p2 input files.
 
 The archive contains the following files for training a neural network potential (NNP) for **Cu2S** and predicting energies and forces:
 

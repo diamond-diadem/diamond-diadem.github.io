@@ -18,7 +18,10 @@ apptainer pull amitex_fftp.sif oras://gricad-registry.univ-grenoble-alpes.fr/dia
 {{< tab "Docker" >}}
 ```bash
 docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/amitex_fftp
+docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/amitex_fftp amitex_fftp
 ```
+
+The second command is not needed to download the image. It gives it the short name `amitex_fftp`, which the [Usage]({{% ref "/codes/scientific-computing/amitex-fftp/usage" %}}) tutorial relies on.
 {{< /tab >}}
 {{< /tabs >}}
 

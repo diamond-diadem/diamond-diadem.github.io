@@ -7,19 +7,16 @@ aliases:
 description: "Tutorial on using the DIAMOND xTB Apptainer container: pulling the image, running calculations, and usage examples for quantum chemistry."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+## Prerequisites
 
-In preamble, you need to have Apptainer installed on your machine; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `xtb.sif` image, downloaded from the [xTB page]({{% ref "/codes/scientific-computing/xtb/" %}})
 
-This tutorial focuses on using the xTB container image. The image can be downloaded ready to use from the GRICAD registry with Apptainer and allows directly running the `xtb` executable.
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-For more information on Apptainer containers, please look at [this page]({{% ref "/documentation/apptainer/apptainer/" %}}).
+## Setup
 
-To have a quick look at Apptainer's main commands, you may refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/" %}}).
-
-{{< /callout >}}
-
-This image is a relocatable and renamable file we recommend putting in a dedicated directory to easily find it. While it can be any directory, in this tutorial we will assume you put it in `$HOME/apptainer-images`:
+The image is a relocatable and renamable file we recommend putting in a dedicated directory to easily find it. While it can be any directory, in this tutorial we will assume you put it in `$HOME/apptainer-images`:
 
 ```bash
 mkdir -p $HOME/apptainer-images

@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel du conteneur OpenDiS de DIAMOND : récupération de l'image, exécution et exemples de dynamique des dislocations."
 ---
 
-{{< callout title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`opendis.sif`]({{% ref "/codes/scientific-computing/opendis/" %}})
-- Les [fichiers d'entrée](/downloads/opendis-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `opendis.sif`, téléchargée depuis la page [OpenDiS]({{% ref "/codes/scientific-computing/opendis/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/opendis-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour OpenDiS est disponible sous forme d'archive via [ce lien](/downloads/opendis-tutorial-inputs.tar.gz). Ces fichiers correspondent à un tutoriel issu de la [documentation officielle](ttps://opendis.github.io/OpenDiS/tutorials/frank_read_src/index.html) d'OpenDiS. L'archive contient deux scripts Python qui décrivent la même simulation OpenDiS en utilisant deux modules différents, l'un séquentiel (PyDis) et l'autre multi-threadé (ExaDis) :
+Pour illustrer les différentes commandes, l'archive `opendis-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour OpenDiS. Ces fichiers correspondent à un tutoriel issu de la [documentation officielle](https://opendis.github.io/OpenDiS/tutorials/frank_read_src/index.html) d'OpenDiS. L'archive contient deux scripts Python qui décrivent la même simulation OpenDiS en utilisant deux modules différents, l'un séquentiel (PyDis) et l'autre multi-threadé (ExaDis) :
 
 - `test_frank_read_src_pydis.py`,
 - `test_frank_read_src_exadis.py`.

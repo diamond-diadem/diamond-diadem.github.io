@@ -6,18 +6,15 @@ aliases:
 description: "Tutoriel sur l'utilisation de l'image Apptainer LAMMPS de DIAMOND : récupération du conteneur, exécution et cas d'usage pour la dynamique moléculaire."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+## Prérequis
 
-En préalable de ces explications, il est nécessaire d'avoir installé Apptainer sur votre machine ; voir [ce lien](/documentation/apptainer/install-apptainer/) pour plus de détails.
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `lammps.sif`, téléchargée depuis la page [LAMMPS]({{% ref "/codes/scientific-computing/lammps/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/lammps-tutorial-inputs.tar.gz)
 
-Ce tutoriel détaille l'utilisation de l'image de conteneur du code LAMMPS téléchargeable à [cette adresse](/codes/scientific-computing/lammps/). En suivant ce lien, vous récupérez une image Apptainer (format de fichier `.sif`) qui vous permettra de créer des conteneurs à même de faire tourner LAMMPS.
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
-Pour plus d'informations sur les conteneurs Apptainer, veuillez consulter la [page dédiée](/documentation/apptainer/apptainer/).
-
-Pour rapidement s'approprier les principales commandes d'Apptainer, vous pouvez vous référer à [ce tutoriel](/documentation/apptainer/apptainer-image/).
-
-{{< /callout >}}
-
+## Mise en place
 
 {{< video-with-consent id="MheJO_FndWw" >}}
 
@@ -28,7 +25,7 @@ mkdir -p $HOME/apptainer-images
 mv lammps.sif $HOME/apptainer-images/lammps.sif
 ```
 
-Pour illustrer les différentes commandes, un jeu de fichiers d'entrée LAMMPS est disponible sous forme d'archive via [ce lien](/downloads/lammps-tutorial-inputs.tar.gz). L'archive contient les fichiers nécessaires pour effectuer un calcul de dynamique moléculaire pour un système hybride Silicium/Carbone dont les interactions entre atomes sont modélisées par un potentiel de type _Modified embedded atom method_ (MEAM). Les fichiers sont les suivants :
+Pour illustrer les différentes commandes, l'archive `lammps-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un jeu de fichiers d'entrée LAMMPS. L'archive contient les fichiers nécessaires pour effectuer un calcul de dynamique moléculaire pour un système hybride Silicium/Carbone dont les interactions entre atomes sont modélisées par un potentiel de type _Modified embedded atom method_ (MEAM). Les fichiers sont les suivants :
 
 - `data.meam` est un fichier contenant les positions des atomes de Silicium et de Carbone ainsi que la définition de la boîte de simulation.
 - `in.file` est le script d'entrée principal de LAMMPS. Il définit les variables requises par LAMMPS et donne les instructions nécessaires pour effectuer un calcul de dynamique moléculaire.

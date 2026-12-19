@@ -6,12 +6,11 @@ aliases:
 description: "Tutorial on using the DIAMOND CP2K container image with Apptainer or Docker: pulling the image and usage example for DFT computations."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation)) or Docker (see [the official installation guide](https://docs.docker.com/engine/install/))
-- The [input files](/downloads/cp2k-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer or Docker available on your system (for Apptainer, see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation); for Docker, [the official installation guide](https://docs.docker.com/engine/install/))
+- The CP2K image (`cp2k.sif` with Apptainer, tagged `cp2k` with Docker), downloaded from the [CP2K page]({{% ref "/codes/scientific-computing/cp2k/" %}})
+- The input files, downloaded as [an archive](/downloads/cp2k-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
@@ -21,29 +20,9 @@ Every command on this page is given for both Apptainer and Docker: pick your too
 
 {{< /callout >}}
 
-## Container image
-
-Retrieve the CP2K image:
-
-{{< tabs "cp2k-pull" >}}
-{{< tab "Apptainer" >}}
-```bash
-apptainer pull cp2k.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k.sif:latest
-```
-{{< /tab >}}
-{{< tab "Docker" >}}
-```bash
-docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k
-docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k cp2k
-```
-
-The second command gives the image the short name `cp2k`, which is used in the rest of this tutorial.
-{{< /tab >}}
-{{< /tabs >}}
-
 ## Input files
 
-To illustrate the various commands, a set of CP2K input files is available in the form of an archive via [this link](/downloads/cp2k-tutorial-inputs.tar.gz).
+To illustrate the various commands, the `cp2k-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of CP2K input files.
 
 Those files correspond to a tutorial example from the CP2K [official documentation](https://www.cp2k.org/howto:static_calculation). The archive contains the following files:
 

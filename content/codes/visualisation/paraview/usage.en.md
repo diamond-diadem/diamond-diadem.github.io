@@ -6,30 +6,26 @@ aliases:
 description: "Tutorial on using the DIAMOND ParaView Apptainer container for scientific data visualization, including container setup and usage examples."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+## Prerequisites
 
-Before proceeding with these explanations, it is necessary to have installed Apptainer on your machine; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `paraview.sif` image, downloaded from the [ParaView page]({{% ref "/codes/visualisation/paraview/" %}})
+- The input files, downloaded as [an archive](/downloads/paraview-tutorial-inputs.tar.gz)
 
-This tutorial details the usage of the container image of the ParaView code downloadable at [this address]({{% ref "/codes/visualisation/paraview/" %}}). By following this link, you obtain an Apptainer image (file format `.sif`) that allows you to create containers capable of running ParaView.
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-For more information about Apptainer containers, please consult the [dedicated page]({{% ref "/documentation/apptainer/apptainer/" %}}).
-
-To quickly grasp the main commands of Apptainer, you can refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/" %}}).
-
-{{< /callout >}}
-
+## Setup
 
 {{< video-with-consent id="_pphW6i0qSI" >}}
 
-
-This image is a relocatable and renamable file, which is recommended to be placed in a dedicated directory for easy retrieval; this directory can be any, and for the purposes of this tutorial, we assume you have placed it in a directory named `$HOME/apptainer-images`:
+The image is a relocatable and renamable file, which is recommended to be placed in a dedicated directory for easy retrieval; this directory can be any, and for the purposes of this tutorial, we assume you have placed it in a directory named `$HOME/apptainer-images`:
 
 ```bash
 mkdir -p $HOME/apptainer-images
 mv paraview.sif $HOME/apptainer-images/paraview.sif
 ```
 
-To illustrate the functioning of the visualization program, a set of files readable with ParaView is available in archive form via [this link](/downloads/paraview-tutorial-inputs.tar.gz). This archive contains the following files:
+To illustrate the functioning of the visualization program, the `paraview-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of files readable with ParaView. This archive contains the following files:
 
 - `tutorial-disk.ex2`, one of the example files provided by default with ParaView containing the structure of a hollow cylinder in the _ex2_ format, typically used with the _ExodusII_ finite element code.
 - `tutorial-can.ex2`, also provided by default with ParaView, which allows reproducing the evolution of a cylindrical object (such as a can) crushed by a blunt object.

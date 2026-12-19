@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel du conteneur DIAMOND n2p2 : entraîner un potentiel par réseau de neurones pour Cu2S et prédire énergies et forces."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`n2p2.sif`]({{% ref "/codes/scientific-computing/n2p2/" %}})
-- Les [fichiers d'entrée](/downloads/n2p2-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `n2p2.sif`, téléchargée depuis la page [n2p2]({{% ref "/codes/scientific-computing/n2p2/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/n2p2-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour n2p2 est disponible sous forme d'archive via [ce lien](/downloads/n2p2-tutorial-inputs.tar.gz).
+Pour illustrer les différentes commandes, l'archive `n2p2-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour n2p2.
 
 L'archive contient les fichiers suivants destinés à l'entraînement d'un réseau de neurones pour le **Cu2S** et à la prédiction des énergies et des forces :
 

@@ -18,7 +18,10 @@ apptainer pull cp2k.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/ap
 {{< tab "Docker" >}}
 ```bash
 docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k
+docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/cp2k cp2k
 ```
+
+La seconde commande n'est pas nécessaire pour télécharger l'image. Elle lui donne le nom court `cp2k`, dont le tutoriel [Utilisation]({{% ref "/codes/scientific-computing/cp2k/usage" %}}) a besoin.
 {{< /tab >}}
 {{< /tabs >}}
 

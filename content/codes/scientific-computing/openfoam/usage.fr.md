@@ -4,16 +4,27 @@ linkTitle: Utilisation
 description: "Lancez l'image Apptainer d'OpenFOAM 14, testez-la avec le cas tutoriel pitzDailySteady, visualisez les résultats avec ParaView et récupérez-les."
 ---
 
-Ce guide explique comment lancer le conteneur OpenFOAM 14, exécuter un cas de test fourni avec OpenFOAM et récupérer les résultats.
-
 ## Prérequis
 
-- Apptainer installé sur votre machine.
-- L'image OpenFOAM 14 (`openfoam14.sif`), récupérée comme indiqué sur la [page OpenFOAM]({{% ref "/codes/scientific-computing/openfoam/" %}}).
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `openfoam14.sif`, téléchargée depuis la page [OpenFOAM]({{% ref "/codes/scientific-computing/openfoam/" %}})
 
-Pour plus d'informations sur Apptainer, consultez la [page dédiée]({{% ref "/documentation/use/apptainer/" %}}) et le [tutoriel sur les images Apptainer]({{% ref "/documentation/use/apptainer-image/" %}}).
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
-## Préparer un répertoire de travail
+## Démarrage rapide
+
+Pour ouvrir un shell avec l'environnement OpenFOAM, exécutez les commandes suivantes, en supposant que le répertoire courant contient l'image `openfoam14.sif` :
+
+```bash
+apptainer exec openfoam14.sif cp /opt/launch.sh ./launch.sh
+bash launch.sh
+```
+
+## Utilisation détaillée du conteneur OpenFOAM
+
+Cette section explique comment utiliser l'image OpenFOAM 14 : exécuter un cas de test fourni avec OpenFOAM et récupérer les résultats.
+
+### Préparer un répertoire de travail
 
 Écrivez les fichiers de simulation dans un répertoire de l'hôte (la machine sur laquelle Apptainer est lancé), afin qu'ils restent disponibles après l'arrêt du conteneur.
 
@@ -33,7 +44,7 @@ chmod +x ./launch.sh
 
 Si l'image se trouve ailleurs, utilisez son chemin complet dans la commande `apptainer exec`.
 
-## Démarrage rapide
+### Lancer le conteneur
 
 Depuis le répertoire de travail, lancez le script en lui indiquant le chemin de l'image :
 
@@ -64,13 +75,13 @@ Pour quitter le conteneur :
 exit
 ```
 
-## Exécuter un tutoriel OpenFOAM
+### Exécuter un tutoriel OpenFOAM
 
 OpenFOAM fournit des cas tutoriels dans le répertoire indiqué par `$FOAM_TUTORIALS`. Le cas `pitzDailySteady` est utilisé ici pour vérifier la génération du maillage et l'exécution d'une simulation.
 
 Toutes les commandes de cette section sont à exécuter **dans le conteneur**.
 
-### Copier le cas tutoriel
+#### Copier le cas tutoriel
 
 Copiez le cas tutoriel dans le répertoire de travail monté, afin de ne pas modifier les fichiers fournis avec OpenFOAM :
 
@@ -79,7 +90,7 @@ cp -r "$FOAM_TUTORIALS/incompressibleFluid/pitzDailySteady" .
 cd pitzDailySteady
 ```
 
-### Générer le maillage
+#### Générer le maillage
 
 `blockMesh` génère le maillage à partir de la description géométrique du cas :
 
@@ -94,7 +105,7 @@ blockMesh > log.blockMesh 2>&1
 tail -n 30 log.blockMesh
 ```
 
-### Vérifier le maillage
+#### Vérifier le maillage
 
 `checkMesh` vérifie la cohérence et la qualité du maillage :
 
@@ -111,7 +122,7 @@ tail -n 40 log.checkMesh
 
 Vérifiez que la commande se termine sans erreur fatale (`FOAM FATAL ERROR`).
 
-### Lancer la simulation
+#### Lancer la simulation
 
 `foamRun` lance le solveur configuré pour ce cas :
 
@@ -136,7 +147,7 @@ find . -maxdepth 1 -type d -printf '%f\n' | sort -V
 
 Le test est concluant si le maillage a été généré, si `checkMesh` s'est terminé sans erreur fatale et si `foamRun` s'est terminé normalement.
 
-## Visualiser les résultats avec ParaView
+### Visualiser les résultats avec ParaView
 
 Si un affichage graphique est disponible, démarrez le conteneur comme d'habitude, puis lancez ParaView depuis le répertoire du cas.
 
@@ -157,7 +168,7 @@ ParaView permet d'inspecter le maillage et les champs calculés. Le fonctionneme
 
 Sur un nœud de calcul sans serveur graphique, ParaView ne peut pas ouvrir de fenêtre. Les résultats restent disponibles dans le répertoire de travail et peuvent être visualisés depuis un poste disposant de ParaView.
 
-## Récupérer les résultats depuis une machine distante
+### Récupérer les résultats depuis une machine distante
 
 Si le calcul a été exécuté sur un cluster ou une machine distante, les résultats peuvent être copiés vers votre PC local avec `scp`. Cette commande est à lancer **depuis un terminal du PC local** :
 
@@ -166,13 +177,13 @@ scp -r username@cluster.example.org:/path/to/OpenFOAM/run/pitzDailySteady \
   "$HOME/OpenFOAM/"
 ```
 
-Remplacer `username`, `cluster.example.org` et `/path/to/OpenFOAM/run/` par votre identifiant, le nom d'hôte et le chemin sur la machine distante. Les fichiers sont copiés dans `$HOME/OpenFOAM/` sur le PC local.
+Remplacez `username`, `cluster.example.org` et `/path/to/OpenFOAM/run/` par votre identifiant, le nom d'hôte et le chemin sur la machine distante. Les fichiers sont copiés dans `$HOME/OpenFOAM/` sur le PC local.
 
 Si SSH utilise un port autre que le port par défaut, ajoutez `-P <port>` à la commande `scp`.
 
 Une fois les fichiers récupérés, ouvrez le cas avec ParaView sur le PC local.
 
-## Exécuter une commande sans shell interactif
+### Exécuter une commande sans shell interactif
 
 L'option `-c` de `launch.sh` permet d'exécuter une commande dans le conteneur sans ouvrir de shell interactif :
 

@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel sur l'utilisation de l'image Apptainer Zeo++ de DIAMOND : récupération du conteneur et cas d'usage pour le calcul de diamètres de pores."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`zeoplusplus.sif`]({{% ref "/codes/scientific-computing/zeo++/" %}})
-- Les [fichiers d'entrée](/downloads/zeo++-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `zeoplusplus.sif`, téléchargée depuis la page [Zeo++]({{% ref "/codes/scientific-computing/zeo++/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/zeo++-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un fichier d'entrée Zeo++ est disponible sous forme d'archive via [ce lien](/downloads/zeo++-tutorial-inputs.tar.gz). Ce fichier, nommé `EDI.cssr`, correspond à un fichier d'exemple CSSR pour la zéolite EDI.
+Pour illustrer les différentes commandes, l'archive `zeo++-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un fichier d'entrée Zeo++. Ce fichier, nommé `EDI.cssr`, correspond à un fichier d'exemple CSSR pour la zéolite EDI.
 
 Dans ce tutoriel, nous supposerons que le fichier d'entrée contenu dans cette archive se trouve dans le répertoire courant. Pour l'extraire :
 

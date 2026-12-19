@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel sur l'utilisation de l'image Apptainer Gmsh de DIAMOND : récupération du conteneur et cas d'usage sur une géométrie simple avec CLI et GUI"
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`gmsh.sif`]({{% ref "/codes/scientific-computing/gmsh/" %}})
-- Les [fichiers d'entrée](/downloads/gmsh-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `gmsh.sif`, téléchargée depuis la page [Gmsh]({{% ref "/codes/scientific-computing/gmsh/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/gmsh-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un fichier d'entrée pour Gmsh est disponible sous forme d'archive via [ce lien](/downloads/gmsh-tutorial-inputs.tar.gz). Ce fichier contient un script Gmsh qui définit un maillage sur une surface rectangulaire simple en 2D. Il correspond au premier tutoriel de la [documentation officielle](https://gmsh.info/doc/texinfo/gmsh.html#Gmsh-tutorial) de Gmsh intitulé *Geometry basics, elementary entities, physical groups*.
+Pour illustrer les différentes commandes, l'archive `gmsh-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un fichier d'entrée pour Gmsh. Ce fichier contient un script Gmsh qui définit un maillage sur une surface rectangulaire simple en 2D. Il correspond au premier tutoriel de la [documentation officielle](https://gmsh.info/doc/texinfo/gmsh.html#Gmsh-tutorial) de Gmsh intitulé *Geometry basics, elementary entities, physical groups*.
 
 Dans la suite de ce tutoriel, on supposera que le fichier d'entrée contenu dans l'archive est dans le répertoire courant. Pour l'extraire :
 

@@ -6,12 +6,11 @@ aliases:
 description: "Tutorial on using the DIAMOND Abinit container image with Apptainer or Docker: pulling the image, running calculations, and usage examples for DFT computations."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation)) or Docker (see [the official installation guide](https://docs.docker.com/engine/install/))
-- The [input files](/downloads/abinit-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer or Docker available on your system (for Apptainer, see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation); for Docker, [the official installation guide](https://docs.docker.com/engine/install/))
+- The Abinit image (`abinit.sif` with Apptainer, tagged `abinit` with Docker), downloaded from the [Abinit page]({{% ref "/codes/scientific-computing/abinit/" %}})
+- The input files, downloaded as [an archive](/downloads/abinit-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
@@ -21,29 +20,9 @@ Every command on this page is given for both Apptainer and Docker: pick your too
 
 {{< /callout >}}
 
-## Container image
-
-Retrieve the Abinit image:
-
-{{< tabs "abinit-pull" >}}
-{{< tab "Apptainer" >}}
-```bash
-apptainer pull abinit.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/abinit.sif:latest
-```
-{{< /tab >}}
-{{< tab "Docker" >}}
-```bash
-docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/abinit
-docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/abinit abinit
-```
-
-The second command gives the image the short name `abinit`, which is used in the rest of this tutorial.
-{{< /tab >}}
-{{< /tabs >}}
-
 ## Input files
 
-To illustrate the various commands, a set of Abinit input files is available in the form of an archive via [this link](/downloads/abinit-tutorial-inputs.tar.gz).
+To illustrate the various commands, the `abinit-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of Abinit input files.
 
 Those files correspond to a tutorial example from the Abinit [official documentation](https://docs.abinit.org/tutorial/base1/). The archive contains the following files:
 

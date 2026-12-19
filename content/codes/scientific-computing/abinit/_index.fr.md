@@ -18,7 +18,10 @@ apptainer pull abinit.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/
 {{< tab "Docker" >}}
 ```bash
 docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/abinit
+docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/abinit abinit
 ```
+
+La seconde commande n'est pas nécessaire pour télécharger l'image. Elle lui donne le nom court `abinit`, dont le tutoriel [Utilisation]({{% ref "/codes/scientific-computing/abinit/usage" %}}) a besoin.
 {{< /tab >}}
 {{< /tabs >}}
 

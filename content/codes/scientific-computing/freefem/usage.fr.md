@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel sur l'utilisation du conteneur Apptainer FreeFEM de DIAMOND : récupération de l'image, exécution des calculs et exemples d'utilisation."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`freefem.sif`]({{% ref "/codes/scientific-computing/freefem/" %}})
-- Les [fichiers d'entrée](/downloads/freefem-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `freefem.sif`, téléchargée depuis la page [FreeFEM]({{% ref "/codes/scientific-computing/freefem/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/freefem-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour FreeFEM est disponible sous forme d'archive via [ce lien](/downloads/freefem-tutorial-inputs.tar.gz).
+Pour illustrer les différentes commandes, l'archive `freefem-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour FreeFEM.
 
 Ces fichiers correspondent à deux exemples de tutoriels issus de la documentation officielle de FreeFEM :
 

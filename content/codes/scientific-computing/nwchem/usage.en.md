@@ -6,19 +6,17 @@ aliases:
 description: "Tutorial on using the DIAMOND NWChem Apptainer container: pulling the image and usage example for geometry optimization."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- The [`nwchem.sif` image]({{% ref "/codes/scientific-computing/nwchem/" %}})
-- The [input files](/downloads/nwchem-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `nwchem.sif` image, downloaded from the [NWChem page]({{% ref "/codes/scientific-computing/nwchem/" %}})
+- The input files, downloaded as [an archive](/downloads/nwchem-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
-To illustrate the various commands, a NWChem input files is available in the form of an archive via [this link](/downloads/nwchem-tutorial-inputs.tar.gz). This file corresponds to a tutorial example from the NWChem [Getting Started](https://nwchemgit.github.io/Getting-Started.html#water-molecule-sample-input-file) page.
+To illustrate the various commands, the `nwchem-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a NWChem input file. This file corresponds to a tutorial example from the NWChem [Getting Started](https://nwchemgit.github.io/Getting-Started.html#water-molecule-sample-input-file) page.
 
 In this tutorial, we will assume that the input file contained in this archive is in the current directory. To extract it:
 

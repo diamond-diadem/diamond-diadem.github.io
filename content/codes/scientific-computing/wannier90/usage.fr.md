@@ -6,22 +6,18 @@ aliases:
 description: "Tutoriel sur l’utilisation de l’image Apptainer Wannier90 de DIAMOND : récupération du conteneur et calcul de fonctions de Wannier localisées."
 ---
 
-<div align="justify">
+## Prérequis
 
-{{< callout context="note" title="Prérequis" icon="tabler-icons/outline/info-circle" >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `wannier90.sif`, téléchargée depuis la page [Wannier90]({{% ref "/codes/scientific-computing/wannier90/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/wannier90-tutorial-inputs.tar.gz)
+- Éventuellement, pour visualiser les fonctions de Wannier, l'image XCrySDen, téléchargée depuis la page [XCrySDen]({{% ref "/codes/visualisation/xcrysden/" %}})
 
-- Avoir installé **Apptainer** [(guide d'installation)]({{% ref "/documentation/apptainer/install-apptainer" %}})
-- Avoir téléchargé l'image **wannier90.sif** [disponible ici]({{% ref "/codes/scientific-computing/wannier90/" %}})
-- Avoir téléchargé les **fichiers d’entrée** [disponibles ici](/downloads/wannier90-tutorial-inputs.tar.gz)
-- Optionnellement, avoir téléchargé [l'image XCrySDen]({{% ref "/codes/visualisation/xcrysden/" %}}) pour visualiser les fonctions de Wannier
-
-Pour plus d'informations sur les conteneurs Apptainer, veuillez consulter la [page dédiée]({{% ref "/documentation/apptainer/apptainer" %}}) ou suivre [ce tutoriel]({{% ref "/documentation/apptainer/apptainer-image" %}}) pour s'approprier les principales commandes d'Apptainer.
-{{< /callout >}}
-
+Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour Wannier90 est disponible sous forme d'archive via [ce lien](/downloads/wannier90-tutorial-inputs.tar.gz).
+Pour illustrer les différentes commandes, l'archive `wannier90-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour Wannier90.
 
 Ces fichiers correspondent aux deux premiers tutoriels de la [documentation officielle](https://wannier90.readthedocs.io/en/latest/tutorials/preliminaries/) du logiciel. Wannier90 est un outil de post-traitement : il se contente de lire des fichiers préalablement générés par un code de structure électronique à partir des principes fondamentaux et n'effectue aucun calcul DFT. L'archive contient deux répertoires, un par tutoriel.
 
@@ -40,7 +36,7 @@ Ces fichiers correspondent aux deux premiers tutoriels de la [documentation offi
 Dans ce tutoriel, nous supposerons que les fichiers d'entrée contenus dans cette archive se trouvent dans le répertoire courant. Pour les extraire :
 
 ```bash
-tar -xzf wannier90-tutorial-inputs.tar.gz
+tar -xf wannier90-tutorial-inputs.tar.gz
 ```
 
 ## Guide de démarrage rapide
@@ -164,4 +160,3 @@ Les captures d'écran suivantes montrent la surface de Fermi du plomb, interpol�
 ![Surface de Fermi du plomb, interpolée selon la méthode de Wannier, pour la bande 1](images/tutorials/wannier90-tutorial/band2_lead.png)
 ![Surface de Fermi du plomb, interpolée selon la méthode de Wannier, pour la bande 3](images/tutorials/wannier90-tutorial/band3_lead.png)
 
-</div>

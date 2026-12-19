@@ -6,18 +6,15 @@ aliases:
 description: "Tutorial on using the DIAMOND LAMMPS Apptainer container: pulling the image, running simulations, and usage examples for molecular dynamics."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+## Prerequisites
 
-In preamble, you need to have Apptainer installed on your machine ; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `lammps.sif` image, downloaded from the [LAMMPS page]({{% ref "/codes/scientific-computing/lammps/" %}})
+- The input files, downloaded as [an archive](/downloads/lammps-tutorial-inputs.tar.gz)
 
-This tutorial focuses on using the LAMMPS container image available at [this address]({{% ref "/codes/scientific-computing/lammps/" %}}). By following this link, you will get an Apptainer image (`.sif` file format) allowing you to create containers running LAMMPS.
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-For more information on Apptainer containers, please look at [this page]({{% ref "/documentation/apptainer/apptainer/" %}}).
-
-To have a quick look at Apptainer's main commands, you may refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/" %}}).
-
-{{< /callout >}}
-
+## Setup
 
 {{< video-with-consent id="MheJO_FndWw" >}}
 
@@ -28,7 +25,7 @@ mkdir -p $HOME/apptainer-images
 mv lammps.sif $HOME/apptainer-images/lammps.sif
 ```
 
-To illustrate the various commands, a set of LAMMPS input files is available in the form of an archive via [this link](/downloads/lammps-tutorial-inputs.tar.gz). The archive contains the necessary files to perform molecular dynamics calculations for a Silicon/Carbon hybrid system, where atom interactions are modeled using a _Modified Embedded Atom Method_ (MEAM) potential. The files included are as follows:
+To illustrate the various commands, the `lammps-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of LAMMPS input files. The archive contains the necessary files to perform molecular dynamics calculations for a Silicon/Carbon hybrid system, where atom interactions are modeled using a _Modified Embedded Atom Method_ (MEAM) potential. The files included are as follows:
 
 - `data.meam` is a file containing the positions of Silicon and Carbon atoms, as well as the definition of the simulation box.
 - `in.file` is the main LAMMPS input script. It defines the variables required by LAMMPS and provides the necessary instructions to perform molecular dynamics calculations.

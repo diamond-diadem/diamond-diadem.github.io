@@ -18,7 +18,10 @@ apptainer pull dftbplus.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamon
 {{< tab "Docker" >}}
 ```bash
 docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/dftbplus
+docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/dftbplus dftbplus
 ```
+
+The second command is not needed to download the image. It gives it the short name `dftbplus`, which the [Usage]({{% ref "/codes/scientific-computing/dftbplus/usage" %}}) tutorial relies on.
 {{< /tab >}}
 {{< /tabs >}}
 

@@ -6,12 +6,11 @@ aliases:
 description: "Tutoriel sur l’image de conteneur DFTB+ de DIAMOND avec Apptainer ou Docker : récupération du conteneur et exemple d’optimisation de géométrie."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation)) ou Docker (voir [le guide d'installation officiel](https://docs.docker.com/engine/install/))
-- Les [fichiers d'entrée](/downloads/dftbplus-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer ou Docker disponible sur votre système (pour Apptainer, voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation) ; pour Docker, [le guide d'installation officiel](https://docs.docker.com/engine/install/))
+- L'image DFTB+ (`dftbplus.sif` avec Apptainer, étiquetée `dftbplus` avec Docker), téléchargée depuis la page [DFTB+]({{% ref "/codes/scientific-computing/dftbplus/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/dftbplus-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
@@ -21,29 +20,9 @@ Chaque commande de cette page est donnée pour Apptainer et pour Docker : choisi
 
 {{< /callout >}}
 
-## Image de conteneur
-
-Récupérez l'image DFTB+ :
-
-{{< tabs "dftbplus-pull" >}}
-{{< tab "Apptainer" >}}
-```bash
-apptainer pull dftbplus.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/dftbplus.sif:latest
-```
-{{< /tab >}}
-{{< tab "Docker" >}}
-```bash
-docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/dftbplus
-docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/dftbplus dftbplus
-```
-
-La seconde commande donne à l'image le nom court `dftbplus`, utilisé dans la suite de ce tutoriel.
-{{< /tab >}}
-{{< /tabs >}}
-
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour DFTB+ est disponible sous forme d'archive via [ce lien](/downloads/dftbplus-tutorial-inputs.tar.gz).
+Pour illustrer les différentes commandes, l'archive `dftbplus-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour DFTB+.
 
 Ces fichiers correspondent à un exemple de tutoriel tiré de la [documentation officielle](https://dftbplus-recipes.readthedocs.io/en/stable/moleculardynamics/startinggeometry.html) de DFTB+, qui explique comment préparer une géométrie de départ pour une simulation de dynamique moléculaire. Dans ce tutoriel, nous partirons du principe que les fichiers d'entrée contenus dans cette archive se trouvent dans le répertoire courant. Pour les extraire :
 

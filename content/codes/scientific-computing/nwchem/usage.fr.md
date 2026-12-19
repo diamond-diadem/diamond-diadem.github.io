@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel sur l'utilisation de l'image Apptainer NWChem de DIAMOND : récupération du conteneur et cas d'usage pour des calculs d'opimisation de géométrie."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`nwchem.sif`]({{% ref "/codes/scientific-computing/nwchem/" %}})
-- Les [fichiers d'entrée](/downloads/nwchem-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `nwchem.sif`, téléchargée depuis la page [NWChem]({{% ref "/codes/scientific-computing/nwchem/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/nwchem-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un fichier d'entrée pour NWChem est disponible sous forme d'archive via [ce lien](/downloads/nwchem-tutorial-inputs.tar.gz). Ce fichier correspond à un tutoriel issu de la [documentation officielle](https://nwchemgit.github.io/Getting-Started.html#water-molecule-sample-input-file) de NWChem.
+Pour illustrer les différentes commandes, l'archive `nwchem-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un fichier d'entrée pour NWChem. Ce fichier correspond à un tutoriel issu de la [documentation officielle](https://nwchemgit.github.io/Getting-Started.html#water-molecule-sample-input-file) de NWChem.
 
 Dans ce tutoriel, nous supposerons que le fichier d'entrée contenu dans cette archive se trouve dans le répertoire courant. Pour l'extraire :
 

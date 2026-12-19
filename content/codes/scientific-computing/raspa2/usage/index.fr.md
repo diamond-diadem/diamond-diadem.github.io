@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel sur l'image Apptainer RASPA2 de DIAMOND : récupération du conteneur et exemple de calcul de dynamique moléculaire avec Monte Carlo."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`raspa2.sif`]({{% ref "/codes/scientific-computing/raspa2/" %}})
-- Les [fichiers d'entrée](/downloads/raspa2-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `raspa2.sif`, téléchargée depuis la page [RASPA2]({{% ref "/codes/scientific-computing/raspa2/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/raspa2-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un fichier d'entrée pour RASPA2 est disponible sous forme d'archive via [ce lien](/downloads/raspa2-tutorial-inputs.tar.gz). Ce fichier nommé `MC_methane.input` correspond à un exemple issu du [manuel](https://iraspa.org/raspa/) de RASPA2.
+Pour illustrer les différentes commandes, l'archive `raspa2-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un fichier d'entrée pour RASPA2. Ce fichier nommé `MC_methane.input` correspond à un exemple issu du [manuel](https://iraspa.org/raspa/) de RASPA2.
 
 Dans ce tutoriel, nous supposerons que le fichier d'entrée contenu dans cette archive se trouve dans le répertoire courant. Pour l'extraire :
 

@@ -6,19 +6,17 @@ aliases:
 description: "Tutorial on using the DIAMOND Gmsh Apptainer container: pulling the image and usage example on a simple geometry with both CLI and GUI."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- The [`gmsh.sif` image]({{% ref "/codes/scientific-computing/gmsh/" %}})
-- The [input files](/downloads/gmsh-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `gmsh.sif` image, downloaded from the [Gmsh page]({{% ref "/codes/scientific-computing/gmsh/" %}})
+- The input files, downloaded as [an archive](/downloads/gmsh-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
-To illustrate the various commands, a Gmsh input file is available in the form of an archive via [this link](/downloads/gmsh-tutorial-inputs.tar.gz). This file contains a Gmsh script defining a mesh on a simple rectangular 2D geometry. It corresponds to the first tutorial example from the Gmsh [official documentation](https://gmsh.info/doc/texinfo/gmsh.html#Gmsh-tutorial), titled *Geometry basics, elementary entities, physical groups*.
+To illustrate the various commands, the `gmsh-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a Gmsh input file. This file contains a Gmsh script defining a mesh on a simple rectangular 2D geometry. It corresponds to the first tutorial example from the Gmsh [official documentation](https://gmsh.info/doc/texinfo/gmsh.html#Gmsh-tutorial), titled *Geometry basics, elementary entities, physical groups*.
 
 In this tutorial, we will assume that the input file contained in this archive is in the current directory. To extract it:
 

@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel sur l'utilisation de l'image Apptainer PLUMED de DIAMOND : récupération du conteneur, exécution et analyse de trajectoires de dynamique moléculaire"
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`plumed.sif`]({{% ref "/codes/scientific-computing/plumed/" %}})
-- Les [fichiers d'entrée](/downloads/plumed-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `plumed.sif`, téléchargée depuis la page [PLUMED]({{% ref "/codes/scientific-computing/plumed/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/plumed-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour PLUMED est disponible sous forme d'archive via [ce lien](/downloads/plumed-tutorial-inputs.tar.gz).
+Pour illustrer les différentes commandes, l'archive `plumed-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour PLUMED.
 
 Ces fichiers correspondent à un tutoriel issu de la [documentation officielle](https://www.plumed.org/doc-v2.9/user-doc/html/masterclass-21-1.html) de PLUMED. L'archive contient les fichiers suivants :
 

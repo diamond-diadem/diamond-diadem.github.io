@@ -4,16 +4,27 @@ linkTitle: Usage
 description: "Run the OpenFOAM 14 Apptainer image, test it with the pitzDailySteady tutorial case, visualize the results with ParaView and retrieve them."
 ---
 
-This guide explains how to start the OpenFOAM 14 container, run a test case provided with OpenFOAM and retrieve the results.
-
 ## Prerequisites
 
-- Apptainer installed on your machine.
-- The OpenFOAM 14 image (`openfoam14.sif`), pulled as described on the [OpenFOAM page]({{% ref "/codes/scientific-computing/openfoam/" %}}).
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `openfoam14.sif` image, downloaded from the [OpenFOAM page]({{% ref "/codes/scientific-computing/openfoam/" %}})
 
-For more information about Apptainer, see the [dedicated page]({{% ref "/documentation/use/apptainer/" %}}) and the [tutorial on Apptainer images]({{% ref "/documentation/use/apptainer-image/" %}}).
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-## Preparing a working directory
+## Quickstart
+
+To open a shell with the OpenFOAM environment, run the following commands, assuming that the current directory contains the `openfoam14.sif` image:
+
+```bash
+apptainer exec openfoam14.sif cp /opt/launch.sh ./launch.sh
+bash launch.sh
+```
+
+## Detailed usage for the OpenFOAM container
+
+This section explains how to use the OpenFOAM 14 image: running a test case provided with OpenFOAM and retrieving the results.
+
+### Preparing a working directory
 
 Write the simulation files to a directory on the host (the machine on which Apptainer runs), so that they remain available after the container stops.
 
@@ -33,7 +44,7 @@ chmod +x ./launch.sh
 
 If the image is stored elsewhere, use its full path in the `apptainer exec` command.
 
-## Quick start
+### Starting the container
 
 From the working directory, run the script and give it the path to the image:
 
@@ -64,13 +75,13 @@ To exit the container:
 exit
 ```
 
-## Running an OpenFOAM tutorial
+### Running an OpenFOAM tutorial
 
 OpenFOAM provides tutorial cases in the directory given by `$FOAM_TUTORIALS`. The `pitzDailySteady` case is used here to check mesh generation and run a simulation.
 
 All commands in this section must be run **inside the container**.
 
-### Copying the tutorial case
+#### Copying the tutorial case
 
 Copy the tutorial case to the mounted working directory, so that the files provided with OpenFOAM stay unchanged:
 
@@ -79,7 +90,7 @@ cp -r "$FOAM_TUTORIALS/incompressibleFluid/pitzDailySteady" .
 cd pitzDailySteady
 ```
 
-### Generating the mesh
+#### Generating the mesh
 
 `blockMesh` generates the mesh from the case's geometric description:
 
@@ -94,7 +105,7 @@ blockMesh > log.blockMesh 2>&1
 tail -n 30 log.blockMesh
 ```
 
-### Checking the mesh
+#### Checking the mesh
 
 `checkMesh` checks the consistency and quality of the mesh:
 
@@ -111,7 +122,7 @@ tail -n 40 log.checkMesh
 
 Make sure the command finishes without a fatal error (`FOAM FATAL ERROR`).
 
-### Running the simulation
+#### Running the simulation
 
 `foamRun` runs the solver configured for this case:
 
@@ -136,7 +147,7 @@ find . -maxdepth 1 -type d -printf '%f\n' | sort -V
 
 The test is successful if the mesh was generated, `checkMesh` finished without a fatal error and `foamRun` completed normally.
 
-## Visualizing the results with ParaView
+### Visualizing the results with ParaView
 
 If a graphical display is available, start the container as usual, then launch ParaView from the case directory.
 
@@ -157,7 +168,7 @@ ParaView lets you inspect the mesh and the computed fields. Whether the display 
 
 On a compute node without a graphical server, ParaView cannot open a window. The results remain in the working directory and can be visualized from a machine with ParaView installed.
 
-## Retrieving results from a remote machine
+### Retrieving results from a remote machine
 
 If the simulation was run on a cluster or remote machine, the results can be copied to your local PC with `scp`. Run this command **from a terminal on the local PC**:
 
@@ -172,7 +183,7 @@ If SSH listens on a port other than the default one, add `-P <port>` to the `scp
 
 Once the files are retrieved, open the case with ParaView on the local PC.
 
-## Running a command without an interactive shell
+### Running a command without an interactive shell
 
 The `-c` option of `launch.sh` runs a command inside the container without opening an interactive shell:
 

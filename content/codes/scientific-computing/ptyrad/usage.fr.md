@@ -6,12 +6,10 @@ aliases:
 description: "Tutoriel du conteneur PtyRAD de DIAMOND : récupération de l'image, exécution et exemples de reconstructions ptychographiques."
 ---
 
-{{< callout title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`ptyrad.sif`](/codes/scientific-computing/ptyrad/)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `ptyrad.sif`, téléchargée depuis la page [PtyRAD]({{% ref "/codes/scientific-computing/ptyrad/" %}})
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
@@ -51,8 +49,6 @@ Le seconde consiste à utiliser l'interface en ligne de commande (reconstruction
   # ou également
   # ptyrad.sif run "params/examples/tBL_WSe2.yaml"
   ```
-
-
 
 ## Utilisation détaillée du conteneur PtyRAD
 

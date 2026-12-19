@@ -6,19 +6,17 @@ aliases:
 description: "Tutoriel sur l'image Apptainer OpenCalphad de DIAMOND : récupération du conteneur, exécution et cas d'usage pour le calcul de diagrammes de phases."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officiel](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- L'image [`opencalphad.sif`]({{% ref "/codes/scientific-computing/opencalphad/" %}})
-- Les [fichiers d'entrée](/downloads/opencalphad-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer disponible sur votre système (voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- L'image `opencalphad.sif`, téléchargée depuis la page [OpenCalphad]({{% ref "/codes/scientific-computing/opencalphad/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/opencalphad-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour OpenCalphad est disponible sous forme d'archive via [ce lien](/downloads/opencalphad-tutorial-inputs.tar.gz).
+Pour illustrer les différentes commandes, l'archive `opencalphad-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour OpenCalphad.
 
 Ces fichiers sont adaptés d'un exemple de tutoriel du [dépôt officiel](https://github.com/sundmanbo/opencalphad/tree/v.6.0/macros) d'OpenCalphad. L'archive contient les fichiers suivants :
 

@@ -6,13 +6,11 @@ aliases:
 description: "Tutorial on using the DIAMOND AMITEX_FFTP Apptainer container: pulling the image and running FFT-based mechanical simulations for materials."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer or Docker (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or the corresponding official documentation)
-- The [`amitex_fftp.sif` image]({{% ref "/codes/scientific-computing/amitex-fftp/" %}})
-- The [input files](/downloads/amitex-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer or Docker available on your system (for Apptainer, see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation); for Docker, [the official installation guide](https://docs.docker.com/engine/install/))
+- The AMITEX_FFTP image (`amitex_fftp.sif` with Apptainer, tagged `amitex_fftp` with Docker), downloaded from the [AMITEX_FFTP page]({{% ref "/codes/scientific-computing/amitex-fftp/" %}})
+- The input files, downloaded as [an archive](/downloads/amitex-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
@@ -22,29 +20,9 @@ Every command on this page is given for both Apptainer and Docker: pick your too
 
 {{< /callout >}}
 
-## Container image
-
-Retrieve the AMITEX_FFTP image:
-
-{{< tabs "amitex-pull" >}}
-{{< tab "Apptainer" >}}
-```bash
-apptainer pull amitex_fftp.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/amitex_fftp.sif:latest
-```
-{{< /tab >}}
-{{< tab "Docker" >}}
-```bash
-docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/amitex_fftp
-docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/amitex_fftp amitex_fftp
-```
-
-The second command gives the image the short name `amitex_fftp`, which is used in the rest of this tutorial.
-{{< /tab >}}
-{{< /tabs >}}
-
 ## Input files
 
-Create a directory containing the archive of the **input files** (and, with Apptainer, the **amitex_fftp.sif** image). Move into this directory and extract the archive:
+Create a directory containing the archive of the **input files** from the [prerequisites](#prerequisites) (and, with Apptainer, the **amitex_fftp.sif** image). Move into this directory and extract the archive:
 
 ```bash
 tar -xzf amitex-tutorial-inputs.tar.gz # Extracts the contents of the archive.

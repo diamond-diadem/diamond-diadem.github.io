@@ -6,30 +6,26 @@ aliases:
 description: "Tutorial on using the DIAMOND VMD Apptainer container for molecular dynamics visualization, including container setup and usage examples."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+## Prerequisites
 
-Before proceeding with these explanations, it is necessary to have installed Apptainer on your machine; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `vmd.sif` image, downloaded from the [VMD page]({{% ref "/codes/visualisation/vmd/" %}})
+- The input files, downloaded as [an archive](/downloads/vmd-tutorial-inputs.tar.gz)
 
-This tutorial details the usage of the container image of the VMD code downloadable at [this address]({{% ref "/codes/visualisation/vmd/" %}}). By following this link, you obtain an Apptainer image (file format `.sif`) that allows you to create containers capable of running VMD.
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-For more information about Apptainer containers, please consult the [dedicated page]({{% ref "/documentation/apptainer/apptainer/" %}}).
-
-To quickly grasp the main commands of Apptainer, you can refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/" %}}).
-
-{{< /callout >}}
-
+## Setup
 
 {{< video-with-consent id="NDv_vDjflgs" >}}
 
-
-This image is a relocatable and renamable file, which is recommended to be placed in a dedicated directory for easy retrieval; this directory can be any, and for the purposes of this tutorial, we assume you have placed it in a directory named `$HOME/apptainer-images`:
+The image is a relocatable and renamable file, which is recommended to be placed in a dedicated directory for easy retrieval; this directory can be any, and for the purposes of this tutorial, we assume you have placed it in a directory named `$HOME/apptainer-images`:
 
 ```bash
 mkdir -p $HOME/apptainer-images
 mv vmd.sif $HOME/apptainer-images/vmd.sif
 ```
 
-To illustrate the functioning of the visualization program, a set of files readable with VMD is available in archive form via [this link](/downloads/vmd-tutorial-inputs.tar.gz). This archive contains the following files:
+To illustrate the functioning of the visualization program, the `vmd-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of files readable with VMD. This archive contains the following files:
 
 - `tutorial-ubq1.pdb`, One of the frequently used example files for demonstrations with VMD contains the structure of a protein found in the human body (ubiquitin) in _pdb_ (_Protein Data Bank_) format, a format used to study molecules and proteins.
 - `tutorial-ubiquitin.psf`, also used in VMD demonstrations, which contains another configuration of ubiquitin in _psf_ (_Protein Structure File_).

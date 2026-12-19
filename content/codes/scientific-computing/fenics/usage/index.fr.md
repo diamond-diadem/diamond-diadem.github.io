@@ -6,12 +6,11 @@ aliases:
 description: "Tutoriel sur l'utilisation de l'image FEniCS de DIAMOND avec Apptainer ou Docker : récupération du conteneur et cas d'usage pour les simulations EF."
 ---
 
-{{< callout context="note" title="Prérequis" >}}
+## Prérequis
 
-- Apptainer (voir soit [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}), soit [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation)) ou Docker (voir [le guide d'installation officiel](https://docs.docker.com/engine/install/))
-- Les [fichiers d'entrée](/downloads/fenics-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer ou Docker disponible sur votre système (pour Apptainer, voir [notre guide d'installation]({{% ref "/documentation/apptainer/install-apptainer" %}}) ou [la documentation officielle](https://apptainer.org/docs/user/latest/quick_start.html#installation) ; pour Docker, [le guide d'installation officiel](https://docs.docker.com/engine/install/))
+- L'image FEniCS (`fenics.sif` avec Apptainer, étiquetée `fenics` avec Docker), téléchargée depuis la page [FEniCS]({{% ref "/codes/scientific-computing/fenics/" %}})
+- Les fichiers d'entrée, téléchargés sous forme d'[archive](/downloads/fenics-tutorial-inputs.tar.gz)
 
 Pour plus d'informations sur les conteneurs Apptainer et leur utilisation, nous mettons à votre disposition [une description d'Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), un guide rapide sur [comment utiliser Apptainer]( {{% ref "/documentation/apptainer/apptainer-image" %}}), sans oublier bien sûr la [documentation officielle d'Apptainer](https://apptainer.org/docs/user/latest/).
 
@@ -21,29 +20,9 @@ Chaque commande de cette page est donnée pour Apptainer et pour Docker : choisi
 
 {{< /callout >}}
 
-## Image de conteneur
-
-Récupérez l'image FEniCS :
-
-{{< tabs "fenics-pull" >}}
-{{< tab "Apptainer" >}}
-```bash
-apptainer pull fenics.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/fenics.sif:latest
-```
-{{< /tab >}}
-{{< tab "Docker" >}}
-```bash
-docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/fenics
-docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/fenics fenics
-```
-
-La seconde commande donne à l'image le nom court `fenics`, utilisé dans la suite de ce tutoriel.
-{{< /tab >}}
-{{< /tabs >}}
-
 ## Fichiers d'entrée
 
-Pour illustrer les différentes commandes, un ensemble de fichiers d'entrée pour FEniCS est disponible sous forme d'archive via [ce lien](/downloads/fenics-tutorial-inputs.tar.gz). L'archive contient deux scripts Python (`demo_poisson_1.py` et `demo_poisson_2.py`) décrivant la même équation de Poisson avec deux ensembles différents de conditions aux limites. Ces deux scripts ont été adaptés à partir de l'exemple d'introduction *Poisson equation* de la [documentation officielle](https://docs.fenicsproject.org/dolfinx/v0.10.0.post5/python/demos/demo_poisson.html)
+Pour illustrer les différentes commandes, l'archive `fenics-tutorial-inputs.tar.gz` mentionnée dans les [prérequis](#prérequis) fournit un ensemble de fichiers d'entrée pour FEniCS. L'archive contient deux scripts Python (`demo_poisson_1.py` et `demo_poisson_2.py`) décrivant la même équation de Poisson avec deux ensembles différents de conditions aux limites. Ces deux scripts ont été adaptés à partir de l'exemple d'introduction *Poisson equation* de la [documentation officielle](https://docs.fenicsproject.org/dolfinx/v0.10.0.post5/python/demos/demo_poisson.html)
 
 Dans ce tutoriel, nous supposerons que les fichiers d'entrée contenus dans cette archive se trouvent dans le répertoire courant. Pour les extraire :
 

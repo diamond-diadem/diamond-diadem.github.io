@@ -6,19 +6,17 @@ aliases:
 description: "Tutorial on using the DIAMOND PLUMED Apptainer container: pulling the image, running calculations, and analyzing molecular dynamics trajectories."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- The [`plumed.sif` image]({{% ref "/codes/scientific-computing/plumed/" %}})
-- The [input files](/downloads/plumed-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `plumed.sif` image, downloaded from the [PLUMED page]({{% ref "/codes/scientific-computing/plumed/" %}})
+- The input files, downloaded as [an archive](/downloads/plumed-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
-To illustrate the various commands, a set of PLUMED input files is available in the form of an archive via [this link](/downloads/plumed-tutorial-inputs.tar.gz).
+To illustrate the various commands, the `plumed-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of PLUMED input files.
 
 Those files correspond to a tutorial example from the PLUMED [official documentation](https://www.plumed.org/doc-v2.9/user-doc/html/masterclass-21-1.html). The archive contains the following files:
 

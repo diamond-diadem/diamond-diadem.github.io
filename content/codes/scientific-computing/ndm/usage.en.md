@@ -6,17 +6,17 @@ aliases:
 description: "Tutorial on using the DIAMOND NDM Apptainer container: pulling the image, running simulations, and usage examples for molecular dynamics."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- The [`ndm.sif` image]({{% ref "/codes/scientific-computing/ndm/" %}})
-- The [input files](/downloads/ndm-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `ndm.sif` image, downloaded from the [NDM page]({{% ref "/codes/scientific-computing/ndm/" %}})
+- The input files, downloaded as [an archive](/downloads/ndm-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-Create a directory containing the **ndm.sif** image and the archive of the **input files**. Move into this directory and extract the archive as follows:
+## Setup
+
+Create a directory containing the **ndm.sif** image and the archive of the **input files** from the [prerequisites](#prerequisites). Move into this directory and extract the archive as follows:
 
 ```bash
 tar -xzf ndm-tutorial-inputs.tar.gz # Extracts the contents of the archive.

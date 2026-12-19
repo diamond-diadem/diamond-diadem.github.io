@@ -6,12 +6,10 @@ aliases:
 description: "Tutorial on the DIAMOND PtyRAD Apptainer container: pulling the image, running calculations and examples for ptychographic reconstruction."
 ---
 
-{{< callout title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- The [`ptyrad.sif` image]({{% ref "/codes/scientific-computing/ptyrad" %}})
-
-{{< /callout >}}
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `ptyrad.sif` image, downloaded from the [PtyRAD page]({{% ref "/codes/scientific-computing/ptyrad/" %}})
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 

@@ -6,19 +6,17 @@ aliases:
 description: "Tutorial on using the DIAMOND Zeo++ Apptainer container: pulling the image and usage examples for pore diameters computation."
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
-- The [`zeoplusplus.sif` image]({{% ref "/codes/scientific-computing/zeo++/" %}})
-- The [input files](/downloads/zeo++-tutorial-inputs.tar.gz)
-
-{{< /callout >}}
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `zeoplusplus.sif` image, downloaded from the [Zeo++ page]({{% ref "/codes/scientific-computing/zeo++/" %}})
+- The input files, downloaded as [an archive](/downloads/zeo++-tutorial-inputs.tar.gz)
 
 For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Input files
 
-To illustrate the various commands, a Zeo++ input file is available in the form of an archive via [this link](/downloads/zeo++-tutorial-inputs.tar.gz). The file, named `EDI.cssr`, corresponds to a CSSR example file for EDI zeolite.
+To illustrate the various commands, the `zeo++-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a Zeo++ input file. The file, named `EDI.cssr`, corresponds to a CSSR example file for EDI zeolite.
 
 In this tutorial, we will assume that the input file contained in this archive is in the current directory. To extract it:
 

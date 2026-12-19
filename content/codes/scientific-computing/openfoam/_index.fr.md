@@ -7,7 +7,7 @@ scale: macroscopic
 website: "https://openfoam.org/"
 ---
 
-## Récupérez l'image de conteneur
+Voici la commande pour télécharger l'image du conteneur. Si vous ne savez pas comment utiliser le conteneur une fois téléchargé, consultez la page [Utilisation]({{% ref "/codes/scientific-computing/openfoam/usage" %}}).
 
 ```bash
 apptainer pull openfoam14.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/openfoam14:latest

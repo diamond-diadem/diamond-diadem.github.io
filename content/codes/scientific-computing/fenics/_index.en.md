@@ -18,7 +18,10 @@ apptainer pull fenics.sif oras://gricad-registry.univ-grenoble-alpes.fr/diamond/
 {{< tab "Docker" >}}
 ```bash
 docker pull gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/fenics
+docker tag gricad-registry.univ-grenoble-alpes.fr/diamond/apptainer/apptainer-singularity-projects/fenics fenics
 ```
+
+The second command is not needed to download the image. It gives it the short name `fenics`, which the [Usage]({{% ref "/codes/scientific-computing/fenics/usage" %}}) tutorial relies on.
 {{< /tab >}}
 {{< /tabs >}}
 

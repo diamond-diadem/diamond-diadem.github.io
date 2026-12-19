@@ -6,11 +6,15 @@ aliases:
 description: "Tutorial on using the DIAMOND GPUMD Apptainer container: pulling the image, running simulations, and usage examples for GPU molecular dynamics"
 ---
 
-{{< callout context="note" title="Prerequisites" >}}
+## Prerequisites
 
-- Apptainer (see either [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `gpumd.sif` image, downloaded from the [GPUMD page]({{% ref "/codes/scientific-computing/gpumd/" %}})
+- The input files, downloaded as [an archive](/downloads/gpumd-tutorial-inputs.tar.gz)
 
-{{< /callout >}}
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
+
+## Introduction
 
 This tutorial focuses on using the GPUMD container image. GPUMD stands for **Graphics Processing Units Molecular Dynamics** and is a molecular dynamics package implemented for GPUs. For further information about GPUMD, its input files, and the available keywords, please refer to the [official GPUMD documentation](https://gpumd.org/).
 
@@ -19,7 +23,6 @@ The image contains the following tools:
 - `gpumd`, the molecular dynamics executable;
 - `nep`, the Neuroevolution Potential executable;
 
-For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
 ## Recovering the image
 
@@ -39,15 +42,17 @@ $HOME/apptainer-images/gpumd.sif
 
 ## Input files for the liquid Indium example
 
-To illustrate the different commands, a set of GPUMD input files is provided for a molecular dynamics example in liquid Indium. The files can be downloaded via [this link](/downloads/gpumd-tutorial-inputs.tar.gz) and are as follows:
+To illustrate the different commands, a set of GPUMD input files is provided for a molecular dynamics example in liquid Indium. The `gpumd-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) contains the following files:
 
 - `run.in` is the main GPUMD input file. It defines the simulation protocol and the GPUMD commands to execute.
 - `model.xyz` contains the initial atomic structure used by the simulation.
 - `nep.txt` contains the NEP potential used to describe the interactions in the system.
 
-In this tutorial, we will assume that these files are in the current directory:
+In this tutorial, we will assume that these files are in the current directory. To extract them and move there:
 
 ```bash
+tar -xzf gpumd-tutorial-inputs.tar.gz
+cd gpumd-tutorial-inputs
 ls
 # expected files: nep.txt  model.xyz  run.in
 ```

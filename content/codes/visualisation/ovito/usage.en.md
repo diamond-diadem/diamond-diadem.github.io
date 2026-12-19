@@ -6,30 +6,26 @@ aliases:
 description: "Tutorial on using the DIAMOND OVITO Apptainer container for visualizing and analyzing atomistic simulation data, including container usage examples."
 ---
 
-{{< callout context="note" title="" icon="tabler-icons/outline/info-circle" >}}
+## Prerequisites
 
-Before proceeding with these explanations, it is necessary to have Apptainer installed on your machine; see [this link]({{% ref "/documentation/apptainer/install-apptainer/" %}}) for more details.
+- Apptainer available on your system (see [our installation guide]({{% ref "/documentation/apptainer/install-apptainer" %}}) or [the official documentation](https://apptainer.org/docs/user/latest/quick_start.html#installation))
+- The `ovito.sif` image, downloaded from the [Ovito page]({{% ref "/codes/visualisation/ovito/" %}})
+- The input files, downloaded as [an archive](/downloads/ovito-tutorial-inputs.tar.gz)
 
-This tutorial details the usage of the Ovito code container image downloadable at [this address]({{% ref "/codes/visualisation/ovito/" %}}). By following this link, you retrieve an Apptainer image (file format `.sif`) that allows you to create containers capable of running Ovito.
+For more information on Apptainer containers and their use, we provide [a description of Apptainer]({{% ref "/documentation/apptainer/apptainer" %}}), a crash course on [how to use Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}}), and of course there's also the [official Apptainer's documentation](https://apptainer.org/docs/user/latest/).
 
-For more information on Apptainer containers, please refer to the [dedicated page]({{% ref "/documentation/apptainer/apptainer/" %}}).
-
-To quickly grasp the main Apptainer commands, you can refer to [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/" %}}).
-
-{{< /callout >}}
-
+## Setup
 
 {{< video-with-consent id="YE_r67OEEFg" >}}
 
-
-This image is a relocatable and renamable file, which is recommended to be placed in a dedicated directory for easy retrieval; this directory can be any, and for the purpose of this tutorial, we assume you have placed it in a directory named `$HOME/apptainer-images`:
+The image is a relocatable and renamable file, which is recommended to be placed in a dedicated directory for easy retrieval; this directory can be any, and for the purpose of this tutorial, we assume you have placed it in a directory named `$HOME/apptainer-images`:
 
 ```bash
 mkdir -p $HOME/apptainer-images
 mv ovito.sif $HOME/apptainer-images/ovito.sif
 ```
 
-To illustrate the operation of the visualization program, a set of atomic position files readable with Ovito are available as an archive via [this link](/downloads/ovito-tutorial-inputs.tar.gz). This archive contains the following files:
+To illustrate the operation of the visualization program, the `ovito-tutorial-inputs.tar.gz` archive listed in the [prerequisites](#prerequisites) provides a set of atomic position files readable with Ovito. This archive contains the following files:
 
 - `C-diamond.cif` which contains positions of Carbon atoms forming a diamond structure in the _Crystallographic Information File_ format, one of the standard text file formats for storing information about crystal structures.
 - `POSCAR_Si-diamond` which is a file containing positions of another diamond structure, this time for Silicon atoms. The format of this file is used by the `VASP`, simulation code, very popular for studying the electronic structure of materials at the quantum scale.
