@@ -1,0 +1,16 @@
+{{- /*
+  Returns where a step of the breadcrumb trail leads: its own page or, for a
+  section that is not rendered (a codes category, `build.render: never`), the
+  page listing its content, narrowed to it. The codes catalog reads the tag
+  (catalog-filter.js); without JavaScript it shows every code.
+
+  @param {page} . The step.
+  @returns {string}
+*/ -}}
+{{- $url := .RelPermalink -}}
+{{- if not $url -}}
+  {{- with partial "main/linked-parent.html" . -}}
+    {{- $url = printf "%s?tag=%s" .RelPermalink (urlquery $.File.ContentBaseName) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

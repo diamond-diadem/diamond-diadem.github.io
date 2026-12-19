@@ -35,19 +35,7 @@
       </ul>
       {{ end }}
     </div>
-    {{ with .access }}
-    <ul class="home-access" role="list">
-      {{- range . }}
-      <li class="home-access__item">
-        {{ partial "home/icon.html" (dict "name" .icon "class" "home-access__icon") }}
-        <div>
-          <p class="home-access__title">{{ .title }}</p>
-          <p class="home-access__text">{{ .text }}</p>
-        </div>
-      </li>
-      {{- end }}
-    </ul>
-    {{ end }}
+    {{ partial "home/access.html" (dict "items" .access "class" "home-access--split") }}
   </div>
 </section>
 {{- end -}}

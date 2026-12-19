@@ -114,7 +114,7 @@ $finder-gutter: clamp(1rem, 0.5rem + 2vw, 1.75rem);
 h2.solution-finder__title {
     margin: 0;
     color: var(--home-text);
-    @include home-display-type;
+    @include display-type;
     font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
     line-height: 1.15;
 

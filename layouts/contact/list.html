@@ -1,13 +1,21 @@
 {{- /*
   The contact page: its introduction, written in the page content, beside the
   helpdesk form. Without the form, the project mailboxes take its place.
+  Who may ask for what is shared with the hero of the home page.
 */ -}}
+{{ define "page-body-class" }}page-body contact-page{{ end }}
+
 {{ define "main" }}
   <main id="main-content" class="diamond-content">
-    <div class="col-default-page contact-page">
-      {{ partial "main/page-header.html" . }}
-      <div class="contact-layout">
-        <div class="contact-layout__intro">{{ .Content }}</div>
+    <div class="home-container contact-layout">
+      <div class="contact-intro">
+        <h1 class="contact-intro__title">{{ partial "main/french-spacing.html" (dict "text" (.Title | htmlEscape) "lang" .Language.Lang) }}</h1>
+        {{ partial "main/page-meta.html" . }}
+        <div class="contact-intro__text">{{ .Content }}</div>
+        {{ partial "home/access.html" (dict "items" site.Home.Params.hero.access "class" "contact-intro__access") }}
+      </div>
+      <div class="contact-panel">
+        {{ partial "home/icon.html" (dict "resource" (resources.Get "svgs/home/hero-crystals.svg") "class" "home-crystal contact-panel__crystal") }}
         {{ if site.Params.diamond.enableContactForm }}
           {{ partial "contact/form.html" . }}
         {{ else }}

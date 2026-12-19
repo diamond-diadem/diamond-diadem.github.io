@@ -18,7 +18,8 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
 
 // $text and $accent are the colors of the page, from which the band derives its own
 @mixin home-sections-skin($text, $accent, $band, $raised, $range, $sky, $horizon) {
-    .home-page {
+    .home-page,
+    .contact-page {
         --home-band: #{$band};
         --home-band-raised: #{$raised};
         --home-band-border: #{mix($accent, $band, 18%)};
@@ -140,11 +141,8 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
     color: var(--home-on-accent);
 }
 
-// The call to contact closes the page as the hero opens it: no panel, its
-// text on a sky that reaches down behind the peaks of the footer. On the FAQ
-// page, where no hero precedes it, it stays a panel (see _home.scss).
-.home-page > .home-contact {
-    padding-top: $home-section-space;
+// A sky that reaches down behind the peaks of the footer, for what closes a page
+@mixin home-closing-sky {
     padding-bottom: calc(var(--footer-skyline-height) + #{$home-section-space});
     margin-bottom: calc(var(--footer-skyline-height) * -1);
     background-image: linear-gradient(
@@ -152,6 +150,14 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
         var(--home-closing-sky) 55%,
         var(--home-closing-horizon) calc(100% - var(--footer-skyline-height) / 2)
     );
+}
+
+// The call to contact closes the page as the hero opens it: no panel, its
+// text on a sky that reaches down behind the peaks of the footer. On the FAQ
+// page, where no hero precedes it, it stays a panel (see _home.scss).
+.home-page > .home-contact {
+    padding-top: $home-section-space;
+    @include home-closing-sky;
 
     .home-contact__panel {
         padding: 0;
@@ -166,7 +172,7 @@ $home-facet-height: clamp(1.75rem, 5vw, 5rem);
     // Set like the hero title
     .home-contact__title {
         max-width: 48rem;
-        @include home-display-type;
+        @include display-type;
         font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
         line-height: 1.08;
         text-wrap: balance;

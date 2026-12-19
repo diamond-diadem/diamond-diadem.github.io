@@ -4,15 +4,18 @@
 // the text a row for the breadcrumb trail (see Design_decisions.md). News
 // articles keep their own block of text and rail (.article-layout).
 //
-// Text stays at 18px, a size that reads well on screens held at arm's length,
-// and its leading grows to 1.6, since the longer the line, the more the eye
-// needs air to find the start of the next one.
+// Text is 18px on phones, where a larger one leaves too few words on a line,
+// and 20px from md: Source Sans has small letters for its size, and at 18px
+// long paragraphs read as blocks. Generous leading and a clear gap between
+// paragraphs give the eye its way back to the next line, and places to rest.
 
 $article-rail-width: 13rem;
 $article-rail-gap: 5rem;
 $article-width: $content-measure + $article-rail-gap + $article-rail-width;
 $article-text-size: 1.125rem;
-$article-line-height: 1.6;
+$article-text-size-md: 1.25rem;
+$article-line-height: 1.65;
+$article-paragraph-gap: 1.25em;
 $article-rail-receded: 0.3;
 
 // statamic.dev's measures. Below xl the rail is hidden and its column shrinks
@@ -36,6 +39,20 @@ $content-rail-inset-xxl: 3rem;
 .docs-content {
     font-size: $article-text-size;
     line-height: $article-line-height;
+
+    @include media-breakpoint-up(md) {
+        font-size: $article-text-size-md;
+    }
+}
+
+// Not the paragraphs inside callouts, lists or cards, which are short
+.article-body > p {
+    margin-bottom: $article-paragraph-gap;
+}
+
+// Follows the text it sits in, where the theme fixes it at 14px
+.article-body :is(p, li, td) > code {
+    font-size: 0.8em;
 }
 
 // Only body copy takes the larger leading: headings keep their own rhythm

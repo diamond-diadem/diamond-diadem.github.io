@@ -1,5 +1,5 @@
-// Body text size, weight and leading, and the interface elements set in the
-// sans-serif. The theme sizes body text at $font-size-base, then $font-size-md from md.
+// Body text size, weight and leading, and the voice of the titles.
+// The theme sizes body text at $font-size-base, then $font-size-md from md.
 
 body {
     font-size: $font-size-base * $body-text-scale;
@@ -27,16 +27,9 @@ h6 {
     text-wrap: balance;
 }
 
-.navbar,
-.dropdown-menu,
-.docs-links,
-.docs-toc,
-.toc-mobile,
-.breadcrumb,
-.btn,
-.badge,
-.site-footer {
-    font-family: $font-family-ui;
+// Every page title, whatever its template
+h1 {
+    @include display-type;
 }
 
 // MathJax cannot break a formula: one wider than the column scrolls in its

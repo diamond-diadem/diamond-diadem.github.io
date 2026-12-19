@@ -3,19 +3,21 @@ A record of the investigations behind the design decisions.
 ## Font size and number of characters in a line
 
 **Decision.** Reading text (articles, documentation, code pages) is set in
-Source Serif 4 at 18px (`1.125rem`), with a line height of 1.6, in a column
-48.6rem wide (`$content-measure`), which gives about 90 characters per line.
-Headings and the interface use Source Sans 3. The width is statamic.dev's (see
-"Content pages take statamic.dev's grid" below), adopted on request in
-November 2026; it replaced a 36rem column of about 66 characters, which the
-research below supports. The font and its size did not change.
+Source Sans 3 at 20px (`1.25rem`; 18px below `md`), with a line height of 1.65
+and 1.25em between paragraphs, in a column 42rem wide (`$content-measure`),
+which gives about 80 characters per line.
 
-**What the wider column costs.** Measured the same way as below, statamic.dev
-itself sets about 100 characters a line (Lexend 300 at 16px in 48.6rem); our
-serif at 18px gives about 90. Both are past the 45–75 range and past the 80
-characters of WCAG 1.4.8 (AAA, not part of the AA target). To return to the
-classic measure, set `$content-measure` back to 36rem: the grid keeps working,
-with more air around the text.
+**How it got there.** Until December 2026 the text was in Source Serif 4 at
+18px, first in a 36rem column (about 66 characters), then, on request in
+November 2026, in statamic.dev's 48.6rem (about 90). The sans-serif came with a
+42rem column, at first still at 18px with a line height of 1.6: 89 characters a
+line. The user found dense paragraphs hard to read. The letters were smaller
+than in the rest of the site (20.25px), and long lines close together made blocks
+of them. Larger text in the same column shortens the lines as well.
+
+**What it costs.** Pages are about 10% longer. 80 characters are about the
+limit of WCAG 1.4.8 (AAA, not part of the AA target), but still a little past the 45–75
+range. To go further, narrow `$content-measure`: 36rem gives 69 characters.
 
 **Line length.**
 
@@ -30,32 +32,30 @@ with more air around the text.
   the only measure, though: comprehension and comfort favour the classic
   range, and a reading site has no reason to push the limit.
 
-**Measured on this site.** I measured the width of the actual font file
-(`source-serif-4-latin-wght-normal.woff2`) on every paragraph of the built
-site, about 280,000 characters in English and 320,000 in French:
+**Measured on this site.** Width of the font the browser draws (Source Sans 3,
+weight 450, 20px) on the paragraphs of the built content pages, about 210,000
+characters in English and 236,000 in French, December 2026:
 
-|    | Average width | Characters in 36rem at 18px | Lines once wrapped (median, 10th–90th percentile) |
-|----|---------------|-----------------------------|---------------------------------------------------|
-| EN | 0.476 em/char | 67.2                        | 64 (57–68)                                        |
-| FR | 0.473 em/char | 67.6                        | 64 (58–68)                                        |
+|    | Average width | Characters in 42rem | Lines once wrapped (median, 10th–90th percentile) |
+|----|---------------|---------------------|---------------------------------------------------|
+| EN | 0.419 em/char | 80                  | 76 (70–81)                                        |
+| FR | 0.417 em/char | 80                  | 76 (70–81)                                        |
 
-So 36rem gave 64 characters on a typical wrapped line, and nine lines in ten
-fall between 57 and 68: inside both recommended ranges and close to the 66
-ideal. French text, despite its longer words, comes out the same. (The
-measurement uses the font's default weight; the site uses 450, which barely
-changes the widths.)
+French text, despite its longer words, comes out the same. Source Serif 4,
+measured the same way in November 2026, took 0.476 em/char in English and 0.473
+in French.
 
 **Font size.** In Rello, Pielot and Marcos's study (CHI 2016, "Make It
 Big!"), readability and comprehension on the web kept improving as font size
 grew up to 18 points, and comprehension suffered at 10–12. An earlier study
 by the same group (2013, readers with dyslexia) found gains up to 18 and none
-beyond. 18px also suits screens read at arm's length better than the
-browser's default of 16px. Interface text (menus, the contents rail, cards)
-stays smaller, in the sans-serif, so it does not compete with the text.
+beyond. Those are points: 18 of them are 24px, so 20px is still on the side
+where larger helped. Phones keep 18px, or too few words fit on a line. Interface text (menus, the contents rail, cards)
+stays smaller, so it does not compete with the text.
 
 **Line height.** WCAG 1.4.8 asks for at least 1.5 within paragraphs. The
 longer the line, the more space the eye needs to find the start of the next
-one, so body text uses 1.6. Headings keep a tighter 1.25.
+one, so body text uses 1.65. Headings keep a tighter 1.25.
 
 **Where in the code.** `$content-measure` in
 `assets/scss/common/_variables-custom.scss`; size, line height and column
@@ -152,8 +152,8 @@ statamic.dev's documentation (for example
   column shrinks to a margin. Columns 1.55rem apart.
 - Two rows: 2.5rem for the breadcrumb trail, then the page, 1.9rem apart. The
   sidebar and the rail span both, so their labels line up with the trail.
-- The text is padded 2.2rem inside its column and capped at 48.6rem (a 53rem
-  box), centred; the trail is aligned on it.
+- The text is padded 2.2rem inside its column and capped at `$content-measure`
+  (42rem; statamic.dev's 48.6rem until December 2026), centred; the trail is aligned on it.
 - The sidebar sits at the start of its column, at most 15rem wide; longer
   entries wrap. The rail starts 2rem into its column (3rem from `xxl`), at
   most 15rem wide.
@@ -177,8 +177,10 @@ sidebar's size, the current page bolder, steps parted by the chevron the
 sidebar's branches use. Other pages keep the row empty, so the title stays
 put. The trail was first set in small capitals, like the sidebar and rail
 labels; on phones, where it wraps over three lines, the capitals read as
-shouting, and they hid the titles' own case (FEniCS, n2p2). A step with no
-page of its own (a codes category) is named, not linked.
+shouting, and they hid the titles' own case (FEniCS, n2p2). Every step is a
+link. A codes category has no page of its own, so its step opens the codes
+catalog with only its tag switched on (`/codes/?tag=visualisation`,
+`main/step-url.html`); without JavaScript the catalog lists every code.
 
 Below `md` the trail gives way to one muted link back to the nearest
 ancestor with a page ("‹ FEniCS"), as GOV.UK's breadcrumbs do on small
@@ -522,23 +524,31 @@ in the stylesheet: no request, script or animation.
 **Where in the code.** `assets/scss/diamond/_home-sections.scss`; `icon` of
 each section in the home front matter, `home/section-header.html`.
 
-## On the home page the serif is for large titles only
+## One voice: the serif is for large titles only
 
-**Decision.** The large titles of the home page (hero, sections, call to
-contact) are in Source Serif 4 at weight 500; everything else on that page,
-introductions, lists, cards and FAQ answers included, is in Source Sans 3.
-Other pages keep sans-serif headings over serif reading text.
-The footer, on every page, is entirely in the sans-serif, its description
-included.
+**Decision.** On every page, the large titles (page titles, home sections,
+calls to act, the "Find my solution" dialog) are in Source Serif 4 at weight
+500. Everything else is in Source Sans 3: reading text, the headings inside a
+page, cards, menus and the footer.
 
-**Why.** The sections (December 2026) set a bold sans-serif title over a serif
-paragraph, under a sans-serif label: three changes of voice in a few lines,
-and the reverse of the hero just above. Readers found the combination
-unattractive. The hero's pairing was already liked, so the sections take it.
-The serif stays for long reading, which the home page has none of.
+**Why.** The home page took this pairing first (December 2026): bold
+sans-serif titles over serif paragraphs under sans-serif labels changed voice
+three times in a few lines, and readers found the combination unattractive.
+Contact followed. Content pages kept the reverse, sans-serif headings over
+serif text, so going from one to the other looked like changing sites; the
+user chose one voice for the whole site. The sans-serif also sits closer to the
+code, tabs and tables that fill the tutorials.
 
-**Where in the code.** The `home-display-type` mixin and `.home-page` in
-`assets/scss/diamond/_home.scss`.
+**A design choice, not a finding.** The research in "Font size and number of
+characters in a line" is about size, line length and leading; it does not
+compare serif with sans-serif.
+
+**Headings inside a page stay sans-serif.** Readers scan for them in
+tutorials, and at their size the light serif stands out less from the text.
+
+**Where in the code.** `$font-family-display` (titles) and `$font-family-base`
+in `_variables-custom.scss`; the `display-type` mixin in `_mixins.scss`,
+applied to every `h1` in `_typography.scss`.
 
 ## The home shortcuts lead to the services' pages
 
@@ -840,3 +850,30 @@ variant. Give every new supporter one if its logo is dark.
 **Where in the code.** `layouts/_partials/footer/footer.html`,
 `assets/svgs/footer/skyline.svg`, `assets/scss/diamond/_site-footer.scss`,
 `data/supporters.yaml`.
+
+## The contact page is built from the home page's pieces
+
+**Decision.** Since December 2026 the form of the contact page lies in the hero's
+panel, with its ring and one cluster of crystals growing from behind it, and
+the page ends on the closing sky running behind the footer's mountains. The
+crystals stand at the left corner of the panel: at the right one they faced
+the stalactite of the header, as if the two were one drawing. Who
+may use what is the hero's pair of notes, read from the home front matter
+(`hero.access`), instead of a sentence in the introduction.
+
+**Why.** "Ask for help" in the hero leads here, and the page looked like
+another site: serif labels, a warm grey consent box, a square button. It is a
+short page to act on, so it takes the home page's scenery, which content pages
+do without. No mountains behind the title: the sky and the
+crystals are enough, and the form stays the first thing seen.
+
+**Accessibility.** The edges of the fields are darker than the site's borders,
+at least 3:1 on the card in both modes, since nothing else shows where a field
+is. The crystals are hidden from assistive technologies.
+
+**Custom over Doks.** Doks has no contact page or form, so this is custom. The
+fields and the checkbox are still Bootstrap's.
+
+**Where in the code.** `layouts/contact/list.html`, `contact/form.html`,
+`home/access.html`, `assets/scss/diamond/_contact-form.scss`; the mixins
+`home-scene-panel` (`_home.scss`) and `home-closing-sky` (`_home-sections.scss`).

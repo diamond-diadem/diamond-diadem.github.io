@@ -8,6 +8,8 @@
  *
  * While a search is typed, the best matches come first: inside each group,
  * and between groups, each led by its best match (catalog-search-rank.js).
+ * A link can open the catalog on one tag (?tag=visualisation), as the
+ * breadcrumb trail of the codes does (main/step-url.html).
  * Cleared, the scale order and the names' order come back. The nodes
  * themselves move, not just their painting, so keyboard and screen-reader
  * order follows what is seen.
@@ -100,6 +102,19 @@ import { rank, searchEntry, searchQuery } from './catalog-search-rank.js';
         apply(state);
     }
 
+    // A tag the filter does not know leaves every switch on
+    function checkOnlyLinkedTag(filter) {
+        const linkedTag = new URLSearchParams(window.location.search).get('tag');
+        const inputs = Array.from(filter.querySelectorAll('input[name="tag"]'));
+        if (!inputs.some((input) => input.value === linkedTag)) {
+            return false;
+        }
+        inputs.forEach((input) => {
+            input.checked = input.value === linkedTag;
+        });
+        return true;
+    }
+
     function readGroups(catalog) {
         return Array.from(catalog.querySelectorAll('.catalog-group'), (section, index) => ({
             section,
@@ -135,7 +150,12 @@ import { rank, searchEntry, searchQuery } from './catalog-search-rank.js';
         if (!state.filter && !state.search) {
             return;
         }
-        state.filter?.addEventListener('change', () => apply(state));
+        if (state.filter) {
+            state.filter.addEventListener('change', () => apply(state));
+            if (checkOnlyLinkedTag(state.filter)) {
+                apply(state);
+            }
+        }
         if (state.search) {
             state.search.addEventListener('input', () => apply(state));
             state.search.addEventListener('keydown', (event) => clearOnEscape(event, state));

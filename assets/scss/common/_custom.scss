@@ -31,7 +31,6 @@
 @import "diamond/team";
 @import "diamond/page-header";
 @import "diamond/page-meta";
-@import "diamond/contact-form";
 @import "diamond/syntax-contrast";
 @import "diamond/page-body";
 @import "diamond/language-toggle";
@@ -42,6 +41,8 @@
 @import "diamond/site-footer";
 @import "diamond/home";
 @import "diamond/home-sections";
+// The contact page is built from the home page's pieces
+@import "diamond/contact-form";
 @import "diamond/home-dock";
 @import "diamond/solution-finder";
 // The consent banner and dialogs are built from the home page's pieces

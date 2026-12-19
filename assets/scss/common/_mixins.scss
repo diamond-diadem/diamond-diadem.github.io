@@ -43,3 +43,12 @@
         content: none;
     }
 }
+
+// The large titles: pages, home sections, calls to act. The serif speaks only
+// there, at a light weight, over text in the sans-serif: a bold sans title
+// over serif text reversed the hero of the home page.
+@mixin display-type {
+    font-family: $font-family-display;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}

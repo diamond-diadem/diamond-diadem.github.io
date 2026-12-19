@@ -38,7 +38,7 @@
       </div>
       <div class="contact-form__actions">
         <div class="cf-turnstile" data-sitekey="0x4AAAAAADrVIyJ51RUnlL-u" data-language="{{ .Lang }}"></div>
-        <button class="btn btn-primary contact-form__submit" type="submit" id="contact-submit-btn"
+        <button class="home-button home-button--primary contact-form__submit" type="submit" id="contact-submit-btn"
           data-sending="{{ i18n "contact_form_sending" }}">{{ i18n "contact_form_submit" }}</button>
       </div>
     </form>
@@ -51,6 +51,6 @@
     </svg>
     <h3 class="contact-success__title" id="contact-success-title" tabindex="-1">{{ i18n "contact_success_title" }}</h3>
     <p class="contact-success__text">{{ i18n "contact_success_text" }}</p>
-    <a class="btn btn-outline-primary" href="{{ .RelPermalink }}">{{ i18n "contact_success_again" }}</a>
+    <a class="home-button home-button--secondary" href="{{ .RelPermalink }}">{{ i18n "contact_success_again" }}</a>
   </div>
 </section>

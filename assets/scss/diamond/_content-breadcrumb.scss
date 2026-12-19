@@ -72,12 +72,6 @@ $breadcrumb-step-space-lg: 1.75rem;
     }
 }
 
-// A step with no page of its own is plain text, in the links' muted colour
-// so that only the current page stands out
-.content-breadcrumb .breadcrumb-item:not(.active) {
-    color: var(--page-muted);
-}
-
 // Phones: the back link stands for the trail (see main/breadcrumb-trail.html).
 // Muted and at the meta line's size, it stays below the page's title and
 // logo in weight.

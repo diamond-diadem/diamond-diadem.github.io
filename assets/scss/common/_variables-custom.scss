@@ -43,10 +43,9 @@ $card-border-color: var(--bs-border-color);
 $news-veil-light: rgba($body-bg, 0.9);
 $news-veil-dark: rgba($body-bg-dark, 0.88);
 
-// Reading width of article text, taken from statamic.dev's documentation
-// (a 53rem box less 2.2rem of padding on each side): about 90 characters per
-// line in our font (see Design_decisions.md)
-$content-measure: 48.6rem;
+// Reading width of article text: about 80 characters per line in our font
+// (see Design_decisions.md)
+$content-measure: 42rem;
 
 $grid-breakpoints: (
     xs: 0,
@@ -62,9 +61,9 @@ $grid-breakpoints: (
 @include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
 @include _assert-starts-at-zero($grid-breakpoints, "$grid-breakpoints");
 
-// Typography: Source Serif 4 for reading text, its companion Source Sans 3
-// for headings, navigation and interface elements
-$font-family-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+// Typography: Source Serif 4 for the large titles only (see the display-type
+// mixin), its companion Source Sans 3 for all the rest
+$font-family-display: "Source Serif 4", Georgia, "Times New Roman", serif;
 $font-family-ui:
     "Source Sans 3",
     system-ui,
@@ -73,7 +72,7 @@ $font-family-ui:
     Roboto,
     sans-serif;
 
-$font-family-base: $font-family-body;
+$font-family-base: $font-family-ui;
 $headings-font-family: $font-family-ui;
 $headings-font-weight: 600;
 

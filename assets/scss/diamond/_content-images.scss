@@ -9,7 +9,9 @@
 // _article-layout.scss), or the news article column, is a size container so
 // the figure measures it, not the viewport. Any other block that needs the
 // room, such as the codes catalog, takes the same width with .content-wide.
-$figure-wide-extra: 8rem; // added on each side
+// Added on each side. With the text column, about 64.6rem at most: the width
+// the codes catalog and the diagrams were drawn for
+$figure-wide-extra: 11.3rem;
 $figure-wide-gutter: 1.5rem; // kept clear at the column's edge
 
 .article-column {

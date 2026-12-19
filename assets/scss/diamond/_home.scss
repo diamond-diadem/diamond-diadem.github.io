@@ -42,7 +42,8 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
     .codes-catalog,
     .catalog-request,
     .cookie-consent,
-    .solution-finder {
+    .solution-finder,
+    .contact-page {
         --home-page: #{$page};
         --home-text: #{$text};
         --home-muted: #{mix($text, $page, 72%)};
@@ -84,19 +85,6 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
 // Buttons share the look of the links (button.home-button), for actions
 // that stay on the page, such as the cookie choices.
 
-// The serif speaks only in the large titles of the home page, at a light
-// weight; all the rest is in the sans-serif. A bold sans title over serif text
-// made each section a reversed copy of the hero.
-@mixin home-display-type {
-    font-family: $font-family-body;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-}
-
-.home-page {
-    font-family: $font-family-ui;
-}
-
 .home-container {
     max-width: $home-container-width;
     margin-inline: auto;
@@ -136,7 +124,7 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
 
 h2.home-section-header__title {
     margin: 0 0 1rem;
-    @include home-display-type;
+    @include display-type;
     font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
     line-height: 1.12;
 }
@@ -230,6 +218,11 @@ button.home-button {
         outline: 2px solid var(--home-accent);
         outline-offset: 3px;
     }
+}
+
+button.home-button:disabled {
+    opacity: 0.65;
+    cursor: default;
 }
 
 a.home-button--primary,
@@ -356,9 +349,7 @@ h1.page-hero__title {
     margin: 0 0 1rem;
     // Steps down on phones like the page titles (see _page-header.scss)
     font-size: clamp(1.75rem, 1.1rem + 2.9vw, 3.25rem);
-    font-weight: 700;
     line-height: 1.1;
-    letter-spacing: -0.02em;
 }
 
 .page-hero__text {
@@ -378,7 +369,8 @@ h1.page-hero__title {
 // ranges from far to near, then the crystal facets from lit to shaded. A map
 // keeps the seven facets, numbered in hero-crystals.svg, in one place.
 @mixin home-scene-skin($sky, $ranges, $lit, $shaded, $graphene, $glow, $facets, $edge) {
-    .home-hero {
+    .home-hero,
+    .contact-page {
         --scene-sky-top: #{nth($sky, 1)};
         --scene-sky-middle: #{nth($sky, 2)};
         --scene-sky-horizon: #{nth($sky, 3)};
@@ -587,7 +579,6 @@ h1.page-hero__title {
 
 h1.home-hero__title {
     margin: 0 0 1.25rem;
-    @include home-display-type;
     font-size: clamp(2.375rem, 1.3rem + 3.4vw, 4.375rem);
     line-height: 1.04;
     text-wrap: balance;
@@ -613,7 +604,8 @@ h1.home-hero__title {
     margin-top: clamp(5rem, 9vw, 8rem);
 }
 
-.home-hero__panel {
+// The panel the crystals grow behind, which the contact form takes too
+@mixin home-scene-panel {
     position: relative;
     background-color: var(--home-raised);
     border: 1px solid var(--home-border);
@@ -621,6 +613,10 @@ h1.home-hero__title {
     box-shadow:
         0 0 0 0.375rem var(--scene-panel-ring),
         0 2.5rem 4rem -2.5rem var(--home-shadow);
+}
+
+.home-hero__panel {
+    @include home-scene-panel;
 }
 
 // Crystals growing from behind the panel, which hides their foot
@@ -740,8 +736,7 @@ a.home-shortcut__link {
 
 // Who may use what: it answers "is this for me?" without competing with the
 // buttons. On the page itself rather than in the panel, since nothing here is
-// a link. Side by side, the two meet at the center line of the hero, marked by
-// the site's small diamond on a hairline that fades at both ends.
+// a link.
 .home-access {
     position: relative;
     display: grid;
@@ -750,7 +745,11 @@ a.home-shortcut__link {
     margin: 2rem auto 0;
     padding: 0;
     list-style: none;
+}
 
+// Side by side, the two meet at the center line of the hero, marked by the
+// site's small diamond on a hairline that fades at both ends
+.home-access--split {
     @media (min-width: $home-breakpoint-md) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 5rem;
@@ -780,6 +779,10 @@ a.home-shortcut__link {
             box-shadow: 0 0 0 0.3125rem var(--home-page);
             transform: translate(-50%, -50%) rotate(45deg);
         }
+
+        .home-access__item:first-child {
+            justify-self: end;
+        }
     }
 }
 
@@ -790,12 +793,6 @@ a.home-shortcut__link {
     margin: 0;
     font-size: 0.9375rem;
     line-height: 1.4;
-
-    @media (min-width: $home-breakpoint-md) {
-        &:first-child {
-            justify-self: end;
-        }
-    }
 }
 
 .home-access__icon {

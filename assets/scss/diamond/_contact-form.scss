@@ -1,42 +1,72 @@
-// Contact page: the introduction beside the helpdesk card.
-// Phones stack them; wide screens set the card beside a narrower text column
+// Contact page: the introduction beside the helpdesk card, in the manner of the
+// home page. Crystals grow from behind the card as from the hero's panel, and
+// the page ends on the sky of the footer's mountains.
+// Phones stack the two; wide screens set the card beside a narrower text column
 // that stays in view while the form is filled.
 
 $contact-breakpoint-fields: 36em;
-$contact-breakpoint-columns: 62em;
-$contact-radius: 1rem;
-$contact-radius-small: 0.625rem;
+$contact-breakpoint-columns: $home-breakpoint-lg;
+
+// The crystals stand above the card, which leaves them this much room
+$contact-crystal-width: 9rem;
+$contact-crystal-room: 5.5rem;
+$contact-crystal-width-wide: 13rem;
+$contact-crystal-room-wide: 7rem;
+
+// How far up from the footer the closing sky begins
+$contact-sky-height: 44rem;
 
 .contact-page {
-    max-width: 72rem;
+    @include home-closing-sky;
+    // Reaches the footer on screens taller than the page
+    flex-grow: 1;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% $contact-sky-height;
 }
 
 .contact-layout {
     display: grid;
-    gap: 2.5rem;
-    gap: clamp(2rem, 1rem + 3vw, 4rem);
 }
 
 @media (min-width: $contact-breakpoint-columns) {
     .contact-layout {
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: clamp(2.5rem, 5vw, 5rem);
         align-items: start;
     }
 
-    .contact-layout__intro {
+    .contact-intro {
         position: sticky;
-        top: 6rem;
+        top: 2rem;
     }
 }
 
-.contact-layout__intro {
+// ---------------------------------------------------------------------------
+// Introduction
+
+.contact-intro {
+    margin-top: 2rem;
+}
+
+h1.contact-intro__title {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+    line-height: 1.06;
+    text-wrap: balance;
+}
+
+.contact-intro__text {
     max-width: 36rem;
-    color: var(--page-muted);
+    margin-top: 1.75rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+    color: var(--home-muted);
 
     > :first-child {
-        font-size: 1.25rem;
-        line-height: 1.5;
-        color: var(--bs-body-color);
+        font-size: 1.1875rem;
+        color: var(--home-text);
     }
 
     > :last-child {
@@ -44,30 +74,66 @@ $contact-radius-small: 0.625rem;
     }
 }
 
+.contact-intro__access {
+    max-width: 36rem;
+    width: auto;
+    margin: 2rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--home-border);
+}
+
 // ---------------------------------------------------------------------------
 // Card
 
+.contact-panel {
+    position: relative;
+    min-width: 0;
+    margin-top: $contact-crystal-room + 2rem;
+
+    @media (min-width: $contact-breakpoint-columns) {
+        margin-top: $contact-crystal-room-wide;
+    }
+}
+
+// On the left: on the right they stood under the stalactite of the header,
+// and the two read as one drawing
+.contact-panel__crystal {
+    left: 1rem;
+    width: $contact-crystal-width;
+
+    @media (min-width: $contact-breakpoint-columns) {
+        width: $contact-crystal-width-wide;
+    }
+}
+
 .contact-card {
-    padding: 1.25rem;
+    @include home-scene-panel;
     padding: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
-    border: 1px solid var(--bs-border-color);
-    border-radius: $contact-radius;
-    background-color: var(--bs-tertiary-bg);
-    box-shadow: 0 1.5rem 3rem -2rem rgba($black, 0.25);
 }
 
 h2.contact-card__title {
     margin: 0 0 1.5rem;
     font-size: 1.375rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .contact-card__notice {
     margin: 0;
     padding: 1rem;
-    border-left: 0.25rem solid var(--bs-link-color);
-    border-radius: $contact-radius-small;
-    background-color: var(--bs-secondary-bg);
+    border-radius: $home-radius-small;
+    background-color: var(--home-accent-soft);
+}
+
+// The theme sets its alerts as square blocks of code, light in both modes
+.contact-card .alert {
+    margin-bottom: 1.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--bs-danger-border-subtle);
+    border-radius: $home-radius-small;
+    background-color: var(--bs-danger-bg-subtle);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--bs-danger-text-emphasis);
 }
 
 // ---------------------------------------------------------------------------
@@ -80,30 +146,41 @@ h2.contact-card__title {
 
 .contact-form__field {
     .form-label {
+        font-size: 1rem;
         font-weight: 600;
     }
 
     .form-control {
         padding: 0.625rem 0.875rem;
-        border-radius: $contact-radius-small;
+        // At least 3:1 on the card: the edge is all that shows the field
+        border-color: var(--home-border-strong);
+        border-radius: $home-radius-small;
+        font-size: 1rem;
     }
 
     .form-text {
         margin: 0.375rem 0 0;
-        color: var(--page-muted);
+        font-size: 0.9375rem;
+        color: var(--home-muted);
     }
 }
 
 .contact-form__consent {
     margin: 0;
     padding: 1rem 1rem 1rem 2.75rem;
-    border-radius: $contact-radius-small;
-    background-color: var(--bs-secondary-bg);
+    border-radius: $home-radius-small;
+    background-color: var(--home-accent-soft);
     font-size: 0.9375rem;
-    color: var(--page-muted);
 
     .form-check-input {
         margin-top: 0.2em;
+        border-color: var(--home-border-strong);
+    }
+
+    .form-text {
+        margin: 0.5rem 0 0;
+        font-size: inherit;
+        color: inherit;
     }
 }
 
@@ -117,9 +194,6 @@ h2.contact-card__title {
 
 .contact-form__submit {
     flex-grow: 1;
-    padding: 0.75rem 1.75rem;
-    border-radius: $contact-radius-small;
-    font-weight: 600;
 }
 
 // Name and email share a row, the other fields span it
@@ -165,7 +239,7 @@ h3.contact-success__title {
 
 .contact-success__text {
     margin-bottom: 1.5rem;
-    color: var(--page-muted);
+    color: var(--home-muted);
 }
 
 // ---------------------------------------------------------------------------
@@ -176,7 +250,7 @@ h3.contact-success__title {
 
     dt {
         font-weight: 400;
-        color: var(--page-muted);
+        color: var(--home-muted);
     }
 
     dd {
