@@ -48,7 +48,7 @@ In this tutorial, we will assume that the input file `h2o.xyz` is located in the
 
 ## One liner command
 
-For impatient folks, here is how to launch a geometry optimization with xTB using the container image previously downloaded and stored in `$HOME/apptainer-images/xtb.sif`:
+Here is how to launch a geometry optimization with xTB using the container image previously downloaded and stored in `$HOME/apptainer-images/xtb.sif`:
 
 ```bash
 apptainer exec $HOME/apptainer-images/xtb.sif xtb h2o.xyz --opt
@@ -58,7 +58,7 @@ The optimized geometry will be written by xTB in the current working directory, 
 
 ## Detailed usage for the xTB container
 
-This section presents different ways to use the xTB image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer-crash-course" %}}).
+This section presents different ways to use the xTB image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 ### Using the xTB container
 
@@ -271,22 +271,3 @@ apptainer exec \
   $HOME/apptainer-images/xtb.sif \
   xtb $HOME/h2o.xyz --opt
 ```
-
-<!-- ## Frequently encountered issues with the xTB image
-
-### Issue Lorem ipsum
-
-**Issue description**
-
-Lorem ipsum.
-
-**Solution**
-
-This issue is caused by lorem ipsum.
-
-```bash
-lorem-ipsum
-```
-
--->
-

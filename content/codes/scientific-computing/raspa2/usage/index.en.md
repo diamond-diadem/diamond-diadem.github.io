@@ -26,7 +26,7 @@ tar -xzf raspa2-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a RASPA2 computation in the case where the current directory contains the `raspa2.sif` container image and the `MC_methane.input` input file:
+Here is how to launch a RASPA2 computation in the case where the current directory contains the `raspa2.sif` container image and the `MC_methane.input` input file:
 
 ```bash
 apptainer exec raspa2.sif simulate -i MC_methane.input -d /

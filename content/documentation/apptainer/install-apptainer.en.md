@@ -63,9 +63,11 @@ You can run the following commands to directly install Debian packages :
 sudo apt update
 sudo apt install -y wget
 cd /tmp
-wget https://github.com/apptainer/apptainer/releases/download/v1.2.5/apptainer_1.2.5_amd64.deb
-sudo apt install -y ./apptainer_1.2.5_amd64.deb
+wget https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer_1.6.1_amd64.deb
+sudo apt install -y ./apptainer_1.6.1_amd64.deb
 ```
+
+These commands are for Debian 12. On Debian 13, use the file `apptainer_1.6.1-trixie+_amd64.deb` instead. Newer versions are listed on the [releases page](https://github.com/apptainer/apptainer/releases).
 
 ### Step-by-step detail
 
@@ -80,8 +82,8 @@ Once `wget` is available, the `.deb` package can be downloaded and installed loc
 
 ```bash
 cd /tmp
-wget https://github.com/apptainer/apptainer/releases/download/v1.2.5/apptainer_1.2.5_amd64.deb
-sudo apt install -y ./apptainer_1.2.5_amd64.deb
+wget https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer_1.6.1_amd64.deb
+sudo apt install -y ./apptainer_1.6.1_amd64.deb
 ```
 
 ## Installation for RedHat, Fedora, CentOS
@@ -91,14 +93,6 @@ sudo apt install -y ./apptainer_1.2.5_amd64.deb
 
 
 {{< video-with-consent id="BQXcLOYe5Hw" >}}
-
-### RPM packages from GitHub
-
-With each new version release, a RPM (RedHat Package Manager) package is available on GitHub :
-
-```bash
-sudo yum install -y https://github.com/apptainer/apptainer/releases/download/v1.2.5/apptainer-1.2.5-1.x86_64.rpm
-```
 
 ### RPM packages from EPEL or Fedora
 
@@ -114,6 +108,16 @@ From here, use the following to install the package :
 ```bash
 sudo yum install -y apptainer
 ```
+
+### RPM packages from GitHub
+
+With each new version release, a RPM (RedHat Package Manager) package is available on GitHub :
+
+```bash
+sudo yum install -y https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer-1.6.1-1.x86_64.rpm
+```
+
+On RedHat and its derivatives, this package needs the EPEL repositories enabled above.
 
 ## Install without superuser privileges
 
@@ -137,3 +141,6 @@ For Windows user, a dedicated documentation page can be found [here]({{% ref "/d
 
 For Mac users, it is recommended to use Lima via Homebrew on the [Apptainer documentation](https://apptainer.org/docs/admin/main/installation.html#mac).
 
+## What next?
+
+[Run your first calculation]({{% ref "/documentation/getting-started/first-calculation" %}}): a tensile test on a copper crystal, in about 15 minutes.

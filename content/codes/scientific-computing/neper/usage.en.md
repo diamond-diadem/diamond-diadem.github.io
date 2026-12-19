@@ -64,3 +64,6 @@ apptainer exec neper.sif neper -V n100-id1.tess,n100-id1.msh -print img2
 
 The rest of the commands exposed in the tutorial can be similarly extrapolated from these examples.
 
+## What next?
+
+[Predict the stiffness of a polycrystal]({{% ref "/documentation/tutorials/polycrystal-stiffness" %}}): use the grains from Neper in a mechanical calculation with AMITEX_FFTP.

@@ -71,6 +71,12 @@ Pour effectuer la même chose dans un conteneur, on peut exécuter trois command
 apptainer exec $HOME/apptainer-images/quantum-espresso.sif pw.x -in qe-tutorial.in
 ```
 
+Le calcul dure quelques secondes. Vers la fin de la sortie, la ligne qui commence par un point d'exclamation donne l'énergie totale convergée :
+
+```txt
+!    total energy              =     -15.83337006 Ry
+```
+
 - On peut utiliser `apptainer run` qui appelle la commande par défaut du conteneur, à savoir l'exécutable `pw.x`, en lui spécifiant à la suite les instructions permettant à Quantum Espresso de localiser le fichier d'entrée.
 
 ```bash
@@ -197,14 +203,8 @@ apptainer exec \
   mpirun -np 8 pw.x -in qe-tutorial.in
 ```
 
-<!-- ## Problèmes fréquemment rencontrés avec l'image de Quantum Espresso
+## Et ensuite ?
 
-### Problème Lorem ipsum
-**Description du problème** Lorem ipsum
-**Solution au problème**
-Ce problème est du à lorem ipsum
-```bash
-lorem-ipsum
-``` -->
-
-</div>
+- [Calculer la structure de bandes du silicium]({{% ref "/documentation/tutorials/silicon-band-structure" %}}) et trouver son gap
+- [Aller plus loin avec Wannier90]({{% ref "/codes/scientific-computing/wannier90/usage" %}})
+- [Lancer Quantum ESPRESSO sur un cluster]({{% ref "/documentation/getting-started/laptop-to-cluster" %}})

@@ -43,7 +43,7 @@ cd ./tutorial
 
 ## One liner command
 
-For impatient folks, here is how to launch a parallel Quantum Espresso computation using the container image (previously downloaded and stored in `$HOME/apptainer-images/quantum-espresso.sif`). In the case where the current directory contains all mandatory Quantum Espresso input files:
+Here is how to launch a parallel Quantum Espresso computation using the container image (previously downloaded and stored in `$HOME/apptainer-images/quantum-espresso.sif`). In the case where the current directory contains all mandatory Quantum Espresso input files:
 
 ```bash
 apptainer exec $HOME/apptainer-images/quantum-espresso.sif mpirun -np <N> pw.x -in <input.quantum-espresso>
@@ -69,6 +69,12 @@ To do the same inside a container, we can run three equivalent commands. In each
 
 ```bash
 apptainer exec $HOME/apptainer-images/quantum-espresso.sif pw.x -in qe-tutorial.in
+```
+
+The run takes a few seconds. Near the end of the output, the line starting with an exclamation mark gives the converged total energy:
+
+```txt
+!    total energy              =     -15.83337006 Ry
 ```
 
 - One can use `apptainer run` to call the container's _default_ command, namely the `pw.x` executable. We also append instructions at the end of the command allowing to locate Quantum Espresso input file.
@@ -197,14 +203,8 @@ apptainer exec \
   mpirun -np 8 pw.x -in qe-tutorial.in
 ```
 
-<!-- ## Frequently encountered issues with the Quantum Espresso image
+## What next?
 
-### Issue Lorem ipsum
-**Issue description** Lorem ipsum
-**Solution**
-This issue is caused by lorem ipsum
-```bash
-lorem-ipsum
-``` -->
-
-</div>
+- [Compute the band structure of silicon]({{% ref "/documentation/tutorials/silicon-band-structure" %}}) and find its gap
+- [Go further with Wannier90]({{% ref "/codes/scientific-computing/wannier90/usage" %}})
+- [Run Quantum ESPRESSO on a cluster]({{% ref "/documentation/getting-started/laptop-to-cluster" %}})

@@ -31,7 +31,7 @@ tar -xzf opencalphad-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch an OpenCalphad computation in the case where the current directory contains the `opencalphad.sif` container image and all necessary OpenCalphad input files:
+Here is how to launch an OpenCalphad computation in the case where the current directory contains the `opencalphad.sif` container image and all necessary OpenCalphad input files:
 
 ```bash
 apptainer exec opencalphad.sif oc6P input.OCM

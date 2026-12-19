@@ -31,7 +31,7 @@ tar -xzf freefem-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer un calcul FreeFEM parallèle sur `N` cœurs avec Apptainer, dans le cas où le répertoire courant contient l'image `freefem.sif` ainsi que tous les fichiers d'entrée nécessaires :
+Voici comment lancer un calcul FreeFEM parallèle sur `N` cœurs avec Apptainer, dans le cas où le répertoire courant contient l'image `freefem.sif` ainsi que tous les fichiers d'entrée nécessaires :
 
 ```bash
 apptainer exec freefem.sif ff-mpirun -np N MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 50

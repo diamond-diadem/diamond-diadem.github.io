@@ -41,7 +41,7 @@ cd ./tutorial
 
 ## One liner command
 
-For impatient folks, here is how to launch a parallel LAMMPS computation using the container image (previously downloaded and stored in `$HOME/apptainer-images/lammps.sif`). In the case where the current directory contains all mandatory LAMMPS input files :
+Here is how to launch a parallel LAMMPS computation using the container image (previously downloaded and stored in `$HOME/apptainer-images/lammps.sif`). In the case where the current directory contains all mandatory LAMMPS input files :
 
 ```bash
 apptainer exec $HOME/apptainer-images/lammps.sif mpirun -np <N> lmp_mpi -in <input.lammps>
@@ -68,6 +68,8 @@ To do the same inside a container, we can run three equivalent commands. In each
 ```bash
 apptainer exec $HOME/apptainer-images/lammps.sif lmp_mpi -in in.file
 ```
+
+The 1,000 steps take a few seconds. The total energy (`TotEng`) should stay close to -636.5 eV throughout: this stability shows that the time step suits the system.
 
 - One can use `apptainer run` to call the container's _default_ command, namely the `lmp_mpi` executable. We also append instructions at the end of the command allowing to locate LAMMPS input file.
 
@@ -268,14 +270,8 @@ apptainer exec \
   mpirun -np 8 lmp_mpi -in in.file
 ```
 
-<!-- ## Frequently encountered issues with the LAMMPS image
+## What next?
 
-### Issue Lorem ipsum
-**Issue description** Lorem ipsum
-**Solution**
-This issue is caused by lorem ipsum
-```bash
-lorem-ipsum
-``` -->
-
-</div>
+- [Pull on a copper crystal until it yields]({{% ref "/documentation/getting-started/first-calculation" %}}), and read its stiffness from the curve
+- [Run LAMMPS on a cluster]({{% ref "/documentation/getting-started/laptop-to-cluster" %}})
+- [View your trajectories with OVITO]({{% ref "/codes/visualisation/ovito/usage" %}})

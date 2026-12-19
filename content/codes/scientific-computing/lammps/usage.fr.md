@@ -69,6 +69,8 @@ Pour effectuer la même chose dans un conteneur, on peut exécuter trois command
 apptainer exec $HOME/apptainer-images/lammps.sif lmp_mpi -in in.file
 ```
 
+Les 1 000 pas durent quelques secondes. L'énergie totale (`TotEng`) doit rester proche de -636,5 eV du début à la fin : cette stabilité montre que le pas de temps convient au système.
+
 - On peut utiliser `apptainer run` qui appelle la commande par défaut du conteneur, à savoir l'exécutable `lmp_mpi`, en lui spécifiant à la suite les instructions permettant à LAMMPS de localiser le fichier d'entrée.
 
 ```bash
@@ -268,14 +270,8 @@ apptainer exec \
   mpirun -np 8 lmp_mpi -in in.file
 ```
 
-<!-- ## Problèmes fréquemment rencontrés avec l'image de LAMMPS
+## Et ensuite ?
 
-### Problème Lorem ipsum
-**Description du problème** Lorem ipsum
-**Solution au problème**
-Ce problème est du à lorem ipsum
-```bash
-lorem-ipsum
-``` -->
-
-</div>
+- [Étirer un cristal de cuivre jusqu'à ce qu'il cède]({{% ref "/documentation/getting-started/first-calculation" %}}), et lire sa rigidité sur la courbe
+- [Lancer LAMMPS sur un cluster]({{% ref "/documentation/getting-started/laptop-to-cluster" %}})
+- [Visualiser vos trajectoires avec OVITO]({{% ref "/codes/visualisation/ovito/usage" %}})

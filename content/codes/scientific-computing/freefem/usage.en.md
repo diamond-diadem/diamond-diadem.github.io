@@ -31,7 +31,7 @@ tar -xzf freefem-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a parallel FreeFEM computation on `N` cores using the container image in the case where the current directory contains the `freefem.sif` container image and all necessary FreeFEM input files:
+Here is how to launch a parallel FreeFEM computation on `N` cores using the container image in the case where the current directory contains the `freefem.sif` container image and all necessary FreeFEM input files:
 
 ```bash
 apptainer exec freefem.sif ff-mpirun -np N MPIGMRES2D.edp -d 1 -k 1 -gmres 2 -n 50

@@ -26,7 +26,7 @@ tar -xzf nwchem-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a NWChem geometry optimization computation using the container image in the case where the current directory contains the `nwchem.sif` container image and all necessary NWChem input files:
+Here is how to launch a NWChem geometry optimization computation using the container image in the case where the current directory contains the `nwchem.sif` container image and all necessary NWChem input files:
 
 ```bash
 apptainer exec nwchem.sif nwchem nwchem.nw > output.txt

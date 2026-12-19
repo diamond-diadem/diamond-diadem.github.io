@@ -48,7 +48,7 @@ EOF
 
 ## Execution en une ligne
 
-Pour les plus impatients, voici comment lancer une optimisation de géometrie avec l'image de xTB préalablement téléchargée et enregistrée dans `$HOME/apptainer-images/xtb.sif`:
+Voici comment lancer une optimisation de géometrie avec l'image de xTB préalablement téléchargée et enregistrée dans `$HOME/apptainer-images/xtb.sif`:
 
 ```bash
 apptainer exec $HOME/apptainer-images/xtb.sif xtb h2o.xyz --opt
@@ -58,7 +58,7 @@ La structure optimisée sera écrite par xTB dans le répertoire courant, géné
 
 ## Mode d'emploi du conteneur xTB
 
-Cette section présente différentes façons d'utiliser l'image GPUMD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer-crash-course).
+Cette section présente différentes façons d'utiliser l'image GPUMD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
 
 ### Utilisation du conteneur xTB
 
@@ -270,22 +270,3 @@ apptainer exec \
   $HOME/apptainer-images/xtb.sif \
   xtb $HOME/h2o.xyz --opt
 ```
-
-<!-- ## Frequently encountered issues with the xTB image
-
-### Issue Lorem ipsum
-
-**Issue description**
-
-Lorem ipsum.
-
-**Solution**
-
-This issue is caused by lorem ipsum.
-
-```bash
-lorem-ipsum
-```
-
--->
-

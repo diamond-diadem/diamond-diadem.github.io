@@ -9,10 +9,29 @@ aliases:
   - /about/apptainer/
 ---
 
-Apptainer (anciennement Singularity) est une solution de création et de gestion de conteneurs orientée vers le calcul haute performance. En proposant des conteneurs empaquetant à la fois un outil logiciel et toutes les dépendances externes nécessaires à son application, il garantit leur portabilité et leur reproductibilité.
+Apptainer (anciennement Singularity) lance des conteneurs sur votre ordinateur et sur les clusters. Il est gratuit, open source et conçu pour le calcul haute performance : c'est pourquoi DIAMOND distribue ses codes dans ce format.
 
-Apptainer est un logiciel informatique gratuit et open-source qui facilite le déploiement d'outils numériques à travers la conteneurisation. L'idée générale est d'inclure un code ou une application avec toutes les dépendances (environnement logiciel, librairies externes, ...) nécessaires à son exécution au sein d'un objet nommé conteneur, autonome et indépendant de la machine sur laquelle on l'exécute. Le principal intérêt des conteneurs réside dans leur relative légèreté : on ne virtualise pas de système d'exploitation entier (lourd), mais uniquement les éléments indispensables à l'exécution, et on délègue au noyau de la machine hôte (quelle qu'elle soit) la responsabilité de communiquer avec son système d'exploitation et le hardware.
+## Quatre commandes à connaître
 
-En un sens, Apptainer est une alternative au logiciel Docker. Là où ce dernier est de plus en plus populaire dans le développement et le maintien d'applications conteneurisées orientées web et service, Apptainer propose un contrepoint très intéressant pour le calcul haute performance, avec une forte emphase sur la portabilité et la reproductibilité des résultats.
+| Commande | Ce qu'elle fait |
+|---|---|
+| `apptainer pull` | Télécharge une image : un simple fichier `.sif` que vous pouvez copier, renommer ou archiver |
+| `apptainer exec <image>.sif <commande>` | Exécute une commande dans le conteneur |
+| `apptainer shell <image>.sif` | Ouvre un terminal dans le conteneur, pour l'explorer |
+| `apptainer inspect <image>.sif` | Affiche le contenu de l'image, dont la version du code |
 
-Ce mode de fonctionnement présente un avantage majeur, pour les personnes utilisant les codes comme pour celles et ceux qui les développent. En empaquetant au sein d'un unique fichier immuable et facile à transmettre tout ce qui est requis pour exécuter une application, il est très aisé de distribuer tout outil en s'affranchissant des installations fastidieuses et des incompatibilités de librairies. Ce dernier point en particulier est intéressant du point de vue de la reproductibilité : comme un conteneur est immuable, on a l'assurance que la même application fonctionnera de manière rigoureusement identique dans le temps et sur d'autres machines. En d'autres termes, il n'est plus nécessaire de craindre que la moindre modification (changement de machine ou de cluster de calcul, mise à jour de librairies, ...) affecte le bon fonctionnement de vos codes.
+[Mettez-les en pratique]({{% ref "/documentation/apptainer/apptainer-image" %}}), ou passez directement à [un premier calcul]({{% ref "/documentation/getting-started/first-calculation" %}}).
+
+## Pourquoi Apptainer plutôt que Docker ?
+
+- **Aucun droit administrateur** : les conteneurs s'exécutent sous votre propre compte, comme l'exigent les clusters.
+- **Vos fichiers sont là** : votre répertoire personnel et le répertoire courant sont accessibles dans le conteneur sans aucun réglage.
+- **Il s'accorde avec les ordonnanceurs** : un conteneur lancé par SLURM ou OAR respecte les cœurs, la mémoire et la durée accordés à votre job.
+- **Il s'accorde avec MPI** : le lanceur du cluster peut démarrer un conteneur par processus, [sur plusieurs nœuds]({{% ref "/documentation/apptainer/apptainer-hpc" %}}).
+
+Docker reste un bon choix sur votre propre ordinateur, et la plupart de nos pages de codes donnent aussi ses commandes. [Lire la comparaison complète]({{% ref "/faqs" %}}#why-not-docker).
+
+## Et ensuite ?
+
+- [Installer Apptainer]({{% ref "/documentation/apptainer/install-apptainer" %}})
+- [Choisir un code]({{% ref "/codes" %}})

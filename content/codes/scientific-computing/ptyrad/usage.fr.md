@@ -52,7 +52,7 @@ Le seconde consiste à utiliser l'interface en ligne de commande (reconstruction
 
 ## Utilisation détaillée du conteneur PtyRAD
 
-Cette section présente d'autres façons d'utiliser l'image PtyRAD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--crash-course).
+Cette section présente d'autres façons d'utiliser l'image PtyRAD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
 
 ### Lancer avec GPU
 

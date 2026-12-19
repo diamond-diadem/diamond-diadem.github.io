@@ -98,7 +98,7 @@ Une fois l'interface graphique ouverte, nous vous recommandons de cliquer sur le
 
 ## Étape 3 bis : Configurer votre environnement AiiDA (via l'invite de commande)
 
-Si c'est la **première fois** que vous utilisez cette image Apptainer d'AiiDA, vous devez configurer votre profil AiiDA et suivre toute cette étape ! Sinon, vous pouvez passer directement à l'[étape suivante](#run-workflow) pour utiliser l'image et lancer des workflows.
+Si c'est la **première fois** que vous utilisez cette image Apptainer d'AiiDA, vous devez configurer votre profil AiiDA et suivre toute cette étape ! Sinon, vous pouvez passer directement à l'[étape suivante](#étape-4--lancer-un-workflow) pour utiliser l'image et lancer des workflows.
 
 ### Configurer un profil utilisateur
 

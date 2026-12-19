@@ -39,13 +39,7 @@ cas échéant, les visualiser.
 
 {{< figure src="images/data/DIAMOND_DM_Architecture.png" alt="Architecture de la base de données" width="wide" >}}
 
-## Injection de données dans la plateforme de données
-
-(En construction)
-
-## Consultation de la base de données
-
-(En construction)
+Les guides d'injection et de consultation des données sont en cours de rédaction. En attendant, [contactez-nous]({{% ref "/contact" %}}) : nous vous guiderons.
 
 ## Création de votre base de données
 

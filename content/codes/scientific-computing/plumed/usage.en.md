@@ -32,7 +32,7 @@ tar -xzf plumed-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a PLUMED analysis in the case where the current directory contains the `plumed.sif` container image and all necessary PLUMED input files:
+Here is how to launch a PLUMED analysis in the case where the current directory contains the `plumed.sif` container image and all necessary PLUMED input files:
 
 ```bash
 apptainer exec plumed.sif plumed driver --mf_xtc 5-HT1B.xtc

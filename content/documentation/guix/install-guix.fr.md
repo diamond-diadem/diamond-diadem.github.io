@@ -10,7 +10,7 @@ aliases:
 
 Ce tutoriel présente succinctement le processus d'installation l'outil de gestion de paquets [Guix](https://guix.gnu.org/). Il est d'ailleurs largement basé sur les [instructions d'installations officielles](https://guix.gnu.org/manual/fr/html_node/Installation-binaire.html), et nous vous invitons à consulter ces ressources pour plus de détails.
 
-Le gestionnaire de paquet fonctionne sur toute distribution Linux moderne ; il ne tourne pas de façon native sur Windows et MacOS, n'étant pas compatible avec les noyaux de ces systèmes d'exploitation. Pour ces plateformes, une solution de machine virtuelle comme pour Apptainer ou un conteneur Docker est préconisée.
+Le gestionnaire de paquet fonctionne sur toute distribution Linux moderne ; il ne tourne pas de façon native sur Windows et MacOS, n'étant pas compatible avec les noyaux de ces systèmes d'exploitation. Pour ces plateformes, une machine virtuelle Linux ou un conteneur Docker est préconisé.
 
 {{< /callout >}}
 

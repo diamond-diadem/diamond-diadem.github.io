@@ -35,13 +35,7 @@ database.
 
 {{< figure src="images/data/DIAMOND_DM_Architecture.png" alt="Database architecture" width="wide" >}}
 
-## Injecting data in the data platform
-
-(Under construction)
-
-## Consulting the database
-
-(Under construction)
+The user guides for injecting and consulting data are being written. Until then, [contact us]({{% ref "/contact" %}}) and we will guide you.
 
 ## Creating your database
 

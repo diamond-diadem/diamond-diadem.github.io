@@ -110,43 +110,6 @@ mpirun -np <nb_procs> apptainer exec instance://instance_name /bin/bash -c "<com
 mpirun -npernode 1 apptainer instance stop instance_name
 ```
 
-## Cluster specific documentation
+## Instructions for your computing center
 
-Official documentation on the use of containers:
-
-- [Gricad](https://gricad-doc.univ-grenoble-alpes.fr/hpc/softenv/container/)
-
-- [TGCC](https://www-hpc.cea.fr/tgcc-public/en/html/toc/fulldoc/Virtualization.html?highlight=singularity)
-
-**TGCC-DIAMOND specific:**
-
-Running DIAMOND containers at TGCC is a bit different since `pcocc-rs` container launcher replaces Apptainer on the clusters. The user should first download the container `<image>.sif` from the DIAMOND website, and copy it to the cluster with `rsync`
-
-Then, as described in the official documentation you should first import the container with:
-
-```bash
-pcocc-rs image import sif:<image>.sif <image>
-```
-
-It is then possible to run containers with:
-
-- `pcocc-rs run --no-ep <image> <command>` equivalent to `apptainer exec <image>.sif <command>`
-
-- `pcocc-rs run <image> <args>` equivalent to `apptainer run <image>.sif <args>`
-
-To run MPI containers from the DIAMOND project, you can use the dedicated command `ccc_mprun -C` with two specific modules: `openmpi-4.1.4` and `guix`. Here is an example of a minimal script that can be submitted with `ccc_msub`:
-
-```bash {frame="none"}
-#!/usr/bin/env bash
-#MSUB -r test_containers           # Job name
-#MSUB -n 2                         # Number of tasks to use
-#MSUB -T 3600                      # Elapsed time limit in seconds of the job
-#MSUB -q milan                     # Partition name
-#MSUB -m work,scratch              # To access storage
-
-module load mpi/openmpi/4.1.4
-module load pcocc-module/guix
-
-ccc_mprun -C <image> -E '--ctr-module openmpi-4.1.4,guix' -- <command>
-```
-
+GRICAD, TGCC, IDRIS and CINES each have their own launcher or rules: see [Computing centers]({{% ref "/documentation/getting-started/computing-centers" %}}).

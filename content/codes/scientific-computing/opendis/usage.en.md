@@ -29,7 +29,7 @@ tar -xzf opendis-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a multi-threaded OpenDiS computation on in the case where the current directory contains the `opendis.sif` container image and all necessary OpenDiS input files:
+Here is how to launch a multi-threaded OpenDiS computation on in the case where the current directory contains the `opendis.sif` container image and all necessary OpenDiS input files:
 
 ```bash
 apptainer exec opendis.sif python3 test_frank_read_src_exadis.py

@@ -38,7 +38,7 @@ tar -xzf cp2k-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a parallel CP2K computation on `N` cores using the container image in the case where the current directory contains all necessary CP2K input files:
+Here is how to launch a parallel CP2K computation on `N` cores using the container image in the case where the current directory contains all necessary CP2K input files:
 
 {{< tabs "cp2k-quickstart" >}}
 {{< tab "Apptainer" >}}

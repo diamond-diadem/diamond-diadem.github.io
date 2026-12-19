@@ -26,7 +26,7 @@ tar -xzf gmsh-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer le script fourni en entrée dans le cas où le répertoire courant contient l'image `gmsh.sif` ainsi que tous les fichiers d'entrée nécessaires :
+Voici comment lancer le script fourni en entrée dans le cas où le répertoire courant contient l'image `gmsh.sif` ainsi que tous les fichiers d'entrée nécessaires :
 
 ```bash
 apptainer exec gmsh.sif gmsh t1.geo -2

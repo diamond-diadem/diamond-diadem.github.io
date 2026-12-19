@@ -41,7 +41,7 @@ tar -xf wannier90-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer un calcul Wannier90 dans le cas où le répertoire courant contient l'image `wannier90.sif` ainsi que les répertoires `tuto1` et `tuto2` extraits :
+Voici comment lancer un calcul Wannier90 dans le cas où le répertoire courant contient l'image `wannier90.sif` ainsi que les répertoires `tuto1` et `tuto2` extraits :
 
 ```bash
 cd tuto1
@@ -160,3 +160,6 @@ Les captures d'écran suivantes montrent la surface de Fermi du plomb, interpol�
 ![Surface de Fermi du plomb, interpolée selon la méthode de Wannier, pour la bande 1](images/tutorials/wannier90-tutorial/band2_lead.png)
 ![Surface de Fermi du plomb, interpolée selon la méthode de Wannier, pour la bande 3](images/tutorials/wannier90-tutorial/band3_lead.png)
 
+## Et ensuite ?
+
+[Calculer la structure de bandes du silicium]({{% ref "/documentation/tutorials/silicon-band-structure" %}}) avec Quantum ESPRESSO, l'étape *ab initio* qui précède Wannier90.

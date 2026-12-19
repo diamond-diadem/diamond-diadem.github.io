@@ -140,11 +140,12 @@ It is likely, when playing with the previous option, that the directory containi
 # Creating a file on host
 date > $PWD/test-host.txt
 
+# Mounting the current directory to /opt in the container, where the file is copied
 apptainer exec                          \
     --containall                        \
-    --bind $PWD:/opt                    \ # Mounting the current directory to /opt in the container
+    --bind $PWD:/opt                    \
     $HOME/apptainer-images/tutorial.sif \
-    cp /opt/test-host.txt /opt/test-container.txt # Create a copy of the file in the container
+    cp /opt/test-host.txt /opt/test-container.txt
 
 # Verification on host
 cat $PWD/test-host.txt $PWD/test-container.txt

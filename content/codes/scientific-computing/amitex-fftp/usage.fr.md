@@ -374,3 +374,7 @@ docker run --rm --entrypoint "" -u $(id -u):$(id -g) -v "$PWD":/work -w /work am
 ```
 {{< /tab >}}
 {{< /tabs >}}
+
+## Et ensuite ?
+
+[Prédire la rigidité d'un polycristal]({{% ref "/documentation/tutorials/polycrystal-stiffness" %}}) : sollicitez une microstructure générée par Neper, avec une orientation par grain.

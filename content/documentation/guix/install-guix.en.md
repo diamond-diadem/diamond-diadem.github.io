@@ -10,7 +10,7 @@ aliases:
 
 This tutorial briefly describes the installation process for the [Guix](https://guix.gnu.org/) package management tool. It is largely based on the [official installation instructions](https://guix.gnu.org/manual/fr/html_node/Installation-binaire.html), and we invite you to consult those resources for more details.
 
-The package software manager runs on any modern Linux distribution; it does not run natively on Windows and MacOS as it is not compatible with the kernels of these operating systems. For these platforms, a virtual machine solution such as Apptainer or a Docker container is recommended.
+The package software manager runs on any modern Linux distribution; it does not run natively on Windows and MacOS as it is not compatible with the kernels of these operating systems. For these platforms, a Linux virtual machine or a Docker container is recommended.
 
 {{< /callout >}}
 

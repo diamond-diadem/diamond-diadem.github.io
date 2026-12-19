@@ -37,7 +37,7 @@ tar -xzf abinit-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer un calcul Abinit parallèle sur `N` cœurs, dans le cas où le répertoire courant contient tous les fichiers d'entrée nécessaires :
+Voici comment lancer un calcul Abinit parallèle sur `N` cœurs, dans le cas où le répertoire courant contient tous les fichiers d'entrée nécessaires :
 
 {{< tabs "abinit-quickstart" >}}
 {{< tab "Apptainer" >}}

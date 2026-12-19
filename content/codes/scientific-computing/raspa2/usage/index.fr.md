@@ -26,7 +26,7 @@ tar -xzf raspa2-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer un calcul RASPA2 dans le cas où le répertoire courant contient l'image `raspa2.sif` ainsi que le fichier d'entrée `MC_methane.input` :
+Voici comment lancer un calcul RASPA2 dans le cas où le répertoire courant contient l'image `raspa2.sif` ainsi que le fichier d'entrée `MC_methane.input` :
 
 ```bash
 apptainer exec raspa2.sif simulate -i MC_methane.input -d /

@@ -1,6 +1,6 @@
 ---
 title: AiiDA
-weight: 3
+weight: 5
 exclude_search: true
 build:
   render: never

@@ -114,45 +114,6 @@ mpirun -np <nb_procs> apptainer exec instance://instance_name /bin/bash -c "<com
 mpirun -npernode 1 apptainer instance stop instance_name
 ```
 
-## Documentation spécifique aux clusters
+## Instructions pour votre centre de calcul
 
-Documentation officielle sur l'utilisation des conteneurs :
-
-- [Gricad](https://gricad-doc.univ-grenoble-alpes.fr/hpc/softenv/container/)
-
-- [TGCC](https://www-hpc.cea.fr/tgcc-public/en/html/toc/fulldoc/Virtualization.html?highlight=singularity)
-
-**Spécificités TGCC-DIAMOND**
-
-L’exécution des conteneurs DIAMOND au TGCC est légèrement différente, car le lanceur de conteneurs **`pcocc-rs`** remplace Apptainer. L’utilisateur doit d’abord télécharger le conteneur `<image>.sif` depuis le site web de DIAMOND, puis le copier sur le cluster avec `rsync`.
-
-Ensuite, comme indiqué dans la documentation officielle, il faut d’abord importer le conteneur avec :
-
-```bash
-pcocc-rs image import sif:<image>.sif <image>
-```
-
-Il est ensuite possible d’exécuter les conteneurs avec :
-
-- `pcocc-rs run --no-ep <image> <command>` équivalent à `apptainer exec <image>.sif <command>`
-
-- `pcocc-rs run <image> <args>` équivalent à `apptainer run <image>.sif <args>`
-
-Pour lancer les conteneurs MPI du projet DIAMOND, vous pouvez utiliser la commande dédiée `ccc_mprun -C` avec deux modules spécifiques : `openmpi-4.1.4` et `guix`.
-
-Voici un exemple de script minimal pouvant être soumis avec `ccc_msub` :
-
-```bash {frame="none"}
-#!/usr/bin/env bash
-#MSUB -r test_containers           # Job name
-#MSUB -n 2                         # Number of tasks to use
-#MSUB -T 3600                      # Elapsed time limit in seconds of the job
-#MSUB -q milan                     # Partition name
-#MSUB -m work,scratch              # To access storage
-
-module load mpi/openmpi/4.1.4
-module load pcocc-module/guix
-
-ccc_mprun -C <image> -E '--ctr-module openmpi-4.1.4,guix' -- <command>
-```
-
+Le GRICAD, le TGCC, l'IDRIS et le CINES ont chacun leur lanceur ou leurs règles : voir [Centres de calcul]({{% ref "/documentation/getting-started/computing-centers" %}}).

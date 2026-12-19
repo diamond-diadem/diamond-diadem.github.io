@@ -9,30 +9,40 @@ aliases:
   - /about/guix/
 ---
 
-## À propos des paquets
-
-Type d'archive contenant un programme informatique (sous-forme de source ou d'exécutable) ainsi que des métadonnées. Ils sont incontournables pour installer aisément des applications sur une machine par le biais d'un gestionnaire de paquets.
-
-### Quels avantages ?
-
-- L'utilisation de paquets permet de faciliter l'installation de programmes informatiques, librairies ou utilitaires.
-- Pour les utilisateurs, ce choix permet d'automatiser la gestion de l'environnement logiciel sur une machine afin de pouvoir se concentrer sur l'utilisation de l'outil installé.
-- Pour les développeurs, ce choix permet de faciliter la distribution des outils produits.
-
-### La solution choisie pour DIAMOND
-
-De nombreux gestionnaires de paquets existent : certains comme `apt` ou `rpm` sont propres à des systèmes d'exploitation particuliers, d'autres comme `pip` sont spécifiques à des langages de programmation. Il est d'ailleurs fréquent d'en employer plusieurs simultanément, et l'on choisit en fonction du contexte d'utiliser tel outil parce qu'il propose une large gamme de solutions, tel autre pour des raisons de sécurité car il est mieux maintenu, etc.
-
-Dans le cadre du projet DIAMOND, imposant des exigences fortes relatives à la reproductibilité scientifique et au calcul haute performance, nous avons opté pour le gestionnaire de paquets [GNU Guix](https://guix.gnu.org) pour les raisons suivantes :
+[GNU Guix](https://guix.gnu.org) est un gestionnaire de paquets : comme `apt` ou `pip`, il installe des logiciels. Contrairement à eux, il peut aussi reconstruire le même environnement, à l'identique, des années plus tard. DIAMOND l'utilise pour construire ses conteneurs.
 
 <a href="https://guix.gnu.org" target="_blank" rel="noopener noreferrer">
   <span class="logo-guix about" aria-hidden="true"></span>
 </a>
 
-- il est utilisable sur n'importe quelle distribution Linux (incontournable dans le milieu académique et sur les centres de calcul scientifique), sans pour autant entrer en concurrence avec les autres gestionnaires installés.
-- il est construit pour correspondre aux exigences de la reproductibilité scientifique, permettant d'assurer l'intégrité des exécutables bit-à-bit.
-- il facilite la gestion de l'environnement lorsqu'il faut utiliser des versions différentes de librairies, cas fréquent lorsque deux outils requièrent chacun une version spécifique d'une même librairie.
-- il s'agit d'un outil open-source, principalement développé au sein du milieu académique français.
+## Guix ou un conteneur ?
 
-En résumé, l'utilisation de paquets via le gestionnaire GNU Guix permet de faciliter la distribution de codes et d'outils réplicables et adaptés pour le calcul haute performance.
+| Vous voulez… | Utilisez |
+|---|---|
+| lancer un code tel quel | [Un conteneur]({{% ref "/documentation/apptainer/apptainer-image" %}}) |
+| réunir plusieurs codes ou bibliothèques dans un même environnement | Guix |
+| changer la version d'une dépendance ou les options d'un code | Guix |
+| reconstruire l'une de nos images depuis les sources | Guix |
 
+## Ce qu'il rend possible
+
+**Essayer un code sans l'installer.** L'environnement n'existe que le temps de son utilisation :
+
+```bash
+guix shell --pure quantum-espresso openmpi@4
+```
+
+**Remonter le temps.** Un fichier enregistre l'état exact de chaque paquet ; le même environnement peut ensuite être reconstruit :
+
+```bash
+guix time-machine -C channels-stable.scm -- shell --pure quantum-espresso openmpi@4
+```
+
+**Faire cohabiter des versions incompatibles.** Deux codes qui exigent deux versions d'une même bibliothèque ne se gênent pas, et ne perturbent pas les logiciels de votre système.
+
+Guix fonctionne sur toute distribution Linux. Il est open source, et une partie de son développement a lieu dans des instituts de recherche français.
+
+## Et ensuite ?
+
+- [Installer Guix]({{% ref "/documentation/guix/install-guix" %}})
+- [Utiliser les paquets DIAMOND]({{% ref "/documentation/guix/guix-package" %}}), nécessaires aux commandes ci-dessus

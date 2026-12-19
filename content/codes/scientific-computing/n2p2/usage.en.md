@@ -36,7 +36,7 @@ For more details on the input files and their format, refer to the [n2p2 trainin
 
 ## Quickstart
 
-For impatient folks, here is how to train a neural network potential for Cu2S and predict energies and forces using the container image in the case where the current directory contains the `n2p2.sif` container image and all necessary input files:
+Here is how to train a neural network potential for Cu2S and predict energies and forces using the container image in the case where the current directory contains the `n2p2.sif` container image and all necessary input files:
 
 ```bash
 cd train
@@ -232,3 +232,6 @@ For further reading, refer to the [n2p2 documentation](https://compphysvienna.gi
 
 The commands above use Apptainer "embedded" parallel mode. More information on using Apptainer containers in parallel, including usage on clusters and the difference between embedded and hybrid parallel modes, can be found on [this page]({{% ref "/documentation/apptainer/apptainer-hpc" %}}).
 
+### Before using the potential in molecular dynamics
+
+This tutorial trains on 20 structures, to keep it short. Low errors on such a small set do not make the potential reliable: in our test, a run at 300 K with this potential in LAMMPS was unstable and overheated within 2 ps. For real use, train on a larger and more varied set, then check that energy is conserved in a short constant-energy run.

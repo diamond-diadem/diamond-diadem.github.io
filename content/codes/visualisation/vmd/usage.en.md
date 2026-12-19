@@ -40,7 +40,7 @@ cd ./tutorial
 
 ## One-line command
 
-For those in a hurry, here's how to launch the VMD visualization tool using the container image (downloaded beforehand and located at `$HOME/apptainer-images/vmd.sif`). In case the current directory contains a file readable by VMD:
+Here is how to launch the VMD visualization tool using the container image (downloaded beforehand and located at `$HOME/apptainer-images/vmd.sif`). In case the current directory contains a file readable by VMD:
 
 ```bash
 apptainer run $HOME/apptainer-images/vmd.sif <input.file>
@@ -193,15 +193,3 @@ Examples of possible answers:
 
 - `apptainer exec $HOME/apptainer-images/vmd.sif vmd tutorial-ubiquitin.psf tutorial-pulling.dcd`
 - or `apptainer run --containall --env DISPLAY=$DISPLAY --bind $PWD:$HOME $HOME/apptainer-images/vmd.sif tutorial-ubiquitin.psf tutorial-pulling.dcd`
-
-<!-- ## Frequently encountered issues with the VMD image
-
-### Issue Lorem ipsum
-**Issue description** Lorem ipsum
-**Solution**
-This issue is caused by lorem ipsum
-```bash
-lorem-ipsum
-``` -->
-
-</div>

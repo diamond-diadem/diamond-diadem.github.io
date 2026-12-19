@@ -40,7 +40,7 @@ cd ./tutorial
 
 ## One liner command
 
-For those in a hurry, here's how to launch the Ovito visualization tool using the container image (previously downloaded and located at `$HOME/apptainer-images/ovito.sif`). In case the current directory contains an input file readable by Ovito:
+Here is how to launch the Ovito visualization tool using the container image (previously downloaded and located at `$HOME/apptainer-images/ovito.sif`). In case the current directory contains an input file readable by Ovito:
 
 ```bash
 apptainer run $HOME/apptainer-images/ovito.sif <input.file>
@@ -188,15 +188,3 @@ Examples of possible answers:
 
 - `apptainer exec $HOME/apptainer-images/ovito.sif ovito MD/SiC.00*.lmp`
 - or `apptainer run --containall --env DISPLAY=$DISPLAY --bind $PWD:$HOME $HOME/apptainer-images/ovito.sif MD/SiC.00*.lmp`
-
-<!-- ## Frequently encountered issues with the Ovito image
-
-### Issue Lorem ipsum
-**Issue description** Lorem ipsum
-**Solution**
-This issue is caused by lorem ipsum
-```bash
-lorem-ipsum
-``` -->
-
-</div>

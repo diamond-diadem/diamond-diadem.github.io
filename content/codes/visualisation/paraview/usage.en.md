@@ -39,7 +39,7 @@ cd ./tutorial
 
 ## One-line command
 
-For those in a hurry, here's how to launch the ParaView visualization tool using the container image (downloaded beforehand and located at `$HOME/apptainer-images/paraview.sif`). In case the current directory contains a file readable by ParaView:
+Here is how to launch the ParaView visualization tool using the container image (downloaded beforehand and located at `$HOME/apptainer-images/paraview.sif`). In case the current directory contains a file readable by ParaView:
 
 ```bash
 apptainer run $HOME/apptainer-images/paraview.sif <input.file>
@@ -193,15 +193,3 @@ Examples of possible answers:
 
 - `apptainer exec $HOME/apptainer-images/paraview.sif paraview tutorial-can.ex2`
 - or `apptainer run --containall --env DISPLAY=$DISPLAY --bind $PWD:$HOME $HOME/apptainer-images/paraview.sif tutorial-can.ex2`
-
-<!-- ## Frequently encountered issues with the ParaView image
-
-### Issue Lorem ipsum
-**Issue description** Lorem ipsum
-**Solution**
-This issue is caused by lorem ipsum
-```bash
-lorem-ipsum
-``` -->
-
-</div>

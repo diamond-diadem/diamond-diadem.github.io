@@ -29,7 +29,7 @@ tar -xzf opendis-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer un calcul OpenDiS multi-threadé, dans le cas où le répertoire courant contient l'image `opendis.sif` ainsi que tous les fichiers d'entrée nécessaires :
+Voici comment lancer un calcul OpenDiS multi-threadé, dans le cas où le répertoire courant contient l'image `opendis.sif` ainsi que tous les fichiers d'entrée nécessaires :
 
 ```bash
 apptainer exec opendis.sif python3 test_frank_read_src_exadis.py

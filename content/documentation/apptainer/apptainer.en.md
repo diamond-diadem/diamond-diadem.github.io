@@ -9,10 +9,29 @@ aliases:
   - /about/apptainer/
 ---
 
-Apptainer (formerly Singularity) is a container creation and management solution geared towards high-performance computing. By offering containers that package both a software tool and all necessary external dependencies for its application, it ensures their portability and reproducibility.
+Apptainer (formerly Singularity) runs containers on your computer and on clusters. It is free, open source and designed for high-performance computing, which is why DIAMOND distributes its codes in this format.
 
-Apptainer is a free and open-source software that facilitates the deployment of digital tools through containerization. The general idea is to include code or an application along with all dependencies (software environment, external libraries, etc.) necessary for its execution within an object called a container, autonomous and independent of the machine on which it is run. The main advantage of containers lies in their relative lightweight nature: they do not virtualize an entire operating system (which can be heavy), but only the essential elements for execution, delegating to the host machine's kernel (whatever it may be) the responsibility of communicating with its operating system and hardware.
+## Four commands to know
 
-In a sense, Apptainer is an alternative to Docker software. Whereas Docker is increasingly popular in the development and maintenance of containerized web-oriented and service-oriented applications, Apptainer offers a very interesting counterpoint for high-performance computing, with a strong emphasis on portability and result reproducibility.
+| Command | What it does |
+|---|---|
+| `apptainer pull` | Downloads an image: an ordinary `.sif` file that you can copy, rename or archive |
+| `apptainer exec <image>.sif <command>` | Runs a command in the container |
+| `apptainer shell <image>.sif` | Opens a terminal in the container, to explore it |
+| `apptainer inspect <image>.sif` | Shows what the image holds, including the version of the code |
 
-This way of working has great benefits for both those who use the code and those who develop it. By packaging everything needed to run an application in a single, immutable, easily portable file, it's very easy to distribute any tool without the need for cumbersome installations or library incompatibilities. The latter is particularly interesting from the point of view of reproducibility: because a container is immutable, we can be sure that the same application will run in exactly the same way over time and on different machines. In other words, you no longer have to worry that the slightest change (change of machine or cluster, updating of libraries, etc.) will affect the smooth running of your codes.
+[Practice them]({{% ref "/documentation/apptainer/apptainer-image" %}}), or go straight to [a first calculation]({{% ref "/documentation/getting-started/first-calculation" %}}).
+
+## Why Apptainer rather than Docker?
+
+- **No administrator rights**: containers run under your own account, as clusters require.
+- **Your files are there**: your home directory and the current directory are available in the container without any setup.
+- **It works with schedulers**: a container started by SLURM or OAR respects the cores, memory and time given to your job.
+- **It works with MPI**: the launcher of the cluster can start one container per process, [across several nodes]({{% ref "/documentation/apptainer/apptainer-hpc" %}}).
+
+Docker remains a good choice on your own computer, and most of our code pages also give its commands. [Read the full comparison]({{% ref "/faqs" %}}#why-not-docker).
+
+## What next?
+
+- [Install Apptainer]({{% ref "/documentation/apptainer/install-apptainer" %}})
+- [Choose a code]({{% ref "/codes" %}})

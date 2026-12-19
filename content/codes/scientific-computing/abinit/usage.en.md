@@ -37,7 +37,7 @@ tar -xzf abinit-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a parallel Abinit computation on `N` cores, in the case where the current directory contains all necessary Abinit input files:
+Here is how to launch a parallel Abinit computation on `N` cores, in the case where the current directory contains all necessary Abinit input files:
 
 {{< tabs "abinit-quickstart" >}}
 {{< tab "Apptainer" >}}

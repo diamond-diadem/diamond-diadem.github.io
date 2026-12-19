@@ -26,7 +26,7 @@ tar -xzf gmsh-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to run the input script in the case where the current directory contains the `gmsh.sif` container image and all necessary Gmsh input files:
+Here is how to run the input script in the case where the current directory contains the `gmsh.sif` container image and all necessary Gmsh input files:
 
 ```bash
 apptainer exec gmsh.sif gmsh t1.geo -2

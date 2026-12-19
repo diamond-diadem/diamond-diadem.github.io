@@ -628,3 +628,25 @@ embed, a storage key or changing a retention setting.
 `layouts/_partials/footer/nav-column.html`,
 `layouts/_shortcodes/cookie-preferences.html`,
 `assets/js/diamond/cookies-consent.js`, `assets/scss/diamond/_site-footer.scss`.
+
+## The documentation starts from results, not from tools
+
+**Decision.** The Documentation landing page opens with a calculation to run,
+then scientific goals, then a table of intentions ("I want to…"); the tools
+(Apptainer, Guix) come last. Two groups precede the technologies in the
+sidebar: *Get started* and *Tutorials by goal*. Every page shows its result
+early and ends with the next step.
+
+**Why.** A user reported in December 2026 that the design led them to the right
+page, but that the text there was vague and explanatory, and their momentum
+stopped. The pages described the tools at length and never showed what they
+produce. The tone stays institutional: the interest comes from real results,
+with their limits stated, not from enthusiastic wording.
+
+**One page for the computing centers.** Each has a few lines of its own, so
+separate pages would be nearly empty and harder to compare.
+
+**Doks components only.** Cards, callouts and tables; no new template or style.
+
+**Where in the code.** `content/documentation/_index.*.md`,
+`getting-started/`, `tutorials/`; writing rules in the `write-content` skill.

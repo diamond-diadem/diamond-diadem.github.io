@@ -1,6 +1,6 @@
 ---
 title: "Coût numérique de l'utilisation de conteneurs"
-weight: 8
+weight: 9
 description: "Analyse du coût numérique de l'utilisation des conteneurs Apptainer et des paquets Guix pour les simulations scientifiques sur DIAMOND."
 aliases:
   - /documentation/use/container-num-cost/

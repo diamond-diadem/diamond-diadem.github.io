@@ -39,7 +39,7 @@ L'archive contient les fichiers et répertoires suivants :
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment exécuter l'ensemble du workflow sur `<N>` processus MPI et `<nt>` threads par tâche, en partant du principe que le répertoire courant contient les répertoires `initialstructre`, `slakos` et `vibrations` issus de l'archive d'entrée :
+Voici comment exécuter l'ensemble du workflow sur `<N>` processus MPI et `<nt>` threads par tâche, en partant du principe que le répertoire courant contient les répertoires `initialstructre`, `slakos` et `vibrations` issus de l'archive d'entrée :
 
 {{< tabs "dftbplus-quickstart" >}}
 {{< tab "Apptainer" >}}

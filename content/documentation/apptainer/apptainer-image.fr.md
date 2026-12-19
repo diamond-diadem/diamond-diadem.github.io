@@ -140,11 +140,12 @@ Il est prévisible, en jouant avec cette option, que le répertoire contenant le
 # Création d'un fichier sur la machine hôte
 date > $PWD/test-host.txt
 
+# Montage du répertoire courant au /opt du conteneur, où le fichier est copié
 apptainer exec                          \
     --containall                        \
-    --bind $PWD:/opt                    \ # Montage du répertoire courant au /opt du conteneur
+    --bind $PWD:/opt                    \
     $HOME/apptainer-images/tutorial.sif \
-    cp /opt/test-host.txt /opt/test-container.txt # Création d'une copie dans le conteneur
+    cp /opt/test-host.txt /opt/test-container.txt
 
 # Vérification sur la machine hôte
 cat $PWD/test-host.txt $PWD/test-container.txt

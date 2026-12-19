@@ -4,28 +4,42 @@ seo:
   description: Scientific containers powering DIAMOND with portable HPC environments,
     reproducible simulations, and Apptainer-based workflows.
 weight: 1
-lead: "Lightweight, isolated environments that contain all the tools needed to run applications. They have become essential in the field of computing due to their flexibility and efficiency."
+lead: "One file that holds a scientific code and everything it needs, ready to run on your laptop as on a supercomputer."
 aliases:
   - /documentation/use/containers/
   - /about/containers/
 ---
 
-### What is a container?
+## What it changes for you
 
-- A container is a self-contained execution unit that encapsulates an application, as well as external libraries and other dependencies necessary for its execution.
-- It provides an isolated environment, ensuring that embedded applications function identically regardless of the host on which they are deployed.
-- It is a lightweight object, as it only includes what is necessary for its execution. It does not burden itself with a complete operating system, and the container communicates directly with the host machine's kernel to access hardware resources.
+| Without a container | With a container |
+|---|---|
+| Find the right compiler, MPI and mathematical libraries, then build the code | Download one file |
+| Start again on every new machine | Copy the file |
+| A system update can change or break the code | The file never changes |
+| "Which version did I use?" | The version is written in the file |
 
-### What are the benefits?
+In practice, this command runs a parallel LAMMPS simulation on a machine where LAMMPS was never installed:
 
-- **Portability:** containers encapsulate everything an application needs to run, ensuring that its execution is identical regardless of the operating system. This characteristic facilitates portability between development, testing, and production environments.
-- **Isolation:** each container is isolated from others and from the host, avoiding conflicts between dependencies and ensuring the security of the application.
-- **Reproducibility:** by essence, a container is a self-sufficient and immutable object. It runs identically on the software environment of a desktop machine or a computing grid, and always operates the same over time, regardless of updates or changes in the host's library versions.
-- **Scalability and reversibility:** the lightweight and easy deployment of containers simplifies the implementation of updates and patches by creating new containers. At the same time, it is just as easy to revert to a previous version in case of issues, ensuring stability in the deployment and integration process.
-- **Resource management:** containers share the host's operating system kernel, making them lighter than virtual machines that require more system resources.
+```bash
+apptainer exec lammps.sif mpirun -np 4 lmp_mpi -in tensile.in
+```
 
-In summary, containers offer a powerful solution for application deployment, improving the flexibility, reproducibility, portability, and efficiency of development and deployment processes.
+[Try it: your first calculation takes 15 minutes]({{% ref "/documentation/getting-started/first-calculation" %}}).
 
-{{< figure src="images/cluster-map/cluster-map-light-en.png" alt="Cluster map" dark="images/cluster-map/cluster-map-dark-en.png" >}}
+## How it works
 
-In practice, you can choose the technical solution you want to use locally on your machine. For the DIAMOND project, we recommend using both [Apptainer](/documentation/apptainer/apptainer/) and [Guix](/documentation/guix/guix/). On the other hand, for clusters or data centers, the solution depends on what's available. Almost half of the French mesocenters and national data centers have a container system available as a standard command (enabling the use of containers). It should be noted, however, that the other half offers the possibility of loading a container system via the `module load` command (and thus of using containers). On the other hand, the use of Guix is limited to less than 30% of all French computing centers. It's worth noting that the [MESONET](https://www.mesonet.fr/) project, which aims to pool HPC computing resources across the country, has deployed a solution for using containers on its prototyping cluster. Although not all of the project's clusters are available yet, it is highly likely that they will all feature a container system.
+A container image holds the code, its libraries and its settings. Unlike a virtual machine, it does not include a whole operating system: programs talk directly to the kernel of your machine. The image is therefore lighter, and the code as fast: in [our measurements]({{% ref "/documentation/apptainer/container-num-cost" %}}), LAMMPS takes the same time with and without a container.
+
+Two limits are worth knowing:
+
+- An image is built for one type of processor: ours target 64-bit Intel and AMD processors (x86-64).
+- Containers need Linux. On Windows, [WSL2 provides it]({{% ref "/documentation/apptainer/apptainer-windows" %}}).
+
+## Where you can use one
+
+{{< figure src="images/cluster-map/cluster-map-light-en.png" alt="Map of container and Guix availability in French computing centers" dark="images/cluster-map/cluster-map-dark-en.png" >}}
+
+Almost half of the French mesocenters and national centers offer a container system as a standard command; the others provide one through `module load`. Guix, which we also use, is available in fewer than 30% of them. [MESONET](https://www.mesonet.fr/), which pools computing resources across the country, has deployed containers on its prototyping cluster.
+
+[See the instructions for your computing center]({{% ref "/documentation/getting-started/computing-centers" %}}).

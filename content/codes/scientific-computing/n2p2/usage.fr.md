@@ -36,7 +36,7 @@ Pour plus d'informations sur les fichiers d'entrée et leur format, consulter la
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment entraîner un réseau de neurones de potentiel pour le Cu2S, puis prédire les énergies et les forces sur une nouvelle configuration, dans le cas où le répertoire courant contient l'image `n2p2.sif` ainsi que tous les fichiers d'entrée nécessaires :
+Voici comment entraîner un réseau de neurones de potentiel pour le Cu2S, puis prédire les énergies et les forces sur une nouvelle configuration, dans le cas où le répertoire courant contient l'image `n2p2.sif` ainsi que tous les fichiers d'entrée nécessaires :
 
 ```bash
 cd train
@@ -232,3 +232,6 @@ Pour plus d’informations, consulter la [documentation n2p2](https://compphysvi
 
 Les commandes ci-dessus utilisent le mode parallèle « embarqué » d'Apptainer. Plus d'informations sur l'utilisation des conteneurs Apptainer en parallèle, y compris sur les clusters, sont disponibles sur [cette page](/documentation/apptainer/apptainer-hpc).
 
+### Avant d'utiliser le potentiel en dynamique moléculaire
+
+Ce tutoriel s'entraîne sur 20 structures, pour rester court. De faibles erreurs sur un si petit jeu ne rendent pas le potentiel fiable : dans notre test, un calcul à 300 K avec ce potentiel dans LAMMPS ne restait pas stable et surchauffait en 2 ps. Pour un usage réel, entraînez-le sur un jeu plus grand et plus varié, puis vérifiez la conservation de l'énergie lors d'un court calcul à énergie constante.

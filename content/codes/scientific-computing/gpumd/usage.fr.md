@@ -63,7 +63,7 @@ ls
 
 ## Execution en une ligne
 
-Pour les plus impatients, voici comment lancer l'exemple « GPUMD - Indium liquide » à l'aide de l'image de conteneur préalablement téléchargée et enregistrée dans `$HOME/apptainer-images/gpumd.sif`:
+Voici comment lancer l'exemple « GPUMD - Indium liquide » à l'aide de l'image de conteneur préalablement téléchargée et enregistrée dans `$HOME/apptainer-images/gpumd.sif`:
 
 ```bash
 apptainer exec --nv $HOME/apptainer-images/gpumd.sif gpumd
@@ -73,7 +73,7 @@ L'argument `--nv` partage avec le conteneur les bibliothèques et pilotes des GP
 
 ## Mode d'emploi du conteneur GPUMD
 
-Cette section présente différentes façons d'utiliser l'image GPUMD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer-crash-course).
+Cette section présente différentes façons d'utiliser l'image GPUMD. Pour plus de détails sur les commandes Apptainer, veuillez consulter [ce tutoriel](/documentation/apptainer/apptainer-image/#apptainer--cours-accéléré).
     
 ### Utilisation du conteneur GPUMD 
 

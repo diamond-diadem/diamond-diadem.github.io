@@ -63,9 +63,11 @@ Les commandes à lancer pour l'installation des paquets Debian sont les suivante
 sudo apt update
 sudo apt install -y wget
 cd /tmp
-wget https://github.com/apptainer/apptainer/releases/download/v1.2.5/apptainer_1.2.5_amd64.deb
-sudo apt install -y ./apptainer_1.2.5_amd64.deb
+wget https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer_1.6.1_amd64.deb
+sudo apt install -y ./apptainer_1.6.1_amd64.deb
 ```
+
+Ces commandes valent pour Debian 12. Sous Debian 13, utilisez le fichier `apptainer_1.6.1-trixie+_amd64.deb`. Les versions plus récentes figurent sur la [page des versions](https://github.com/apptainer/apptainer/releases).
 
 ### Détail des étapes
 
@@ -80,8 +82,8 @@ Une fois `wget` disponible, on récupère le paquet `.deb` avant de l'installer 
 
 ```bash
 cd /tmp
-wget https://github.com/apptainer/apptainer/releases/download/v1.2.5/apptainer_1.2.5_amd64.deb
-sudo apt install -y ./apptainer_1.2.5_amd64.deb
+wget https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer_1.6.1_amd64.deb
+sudo apt install -y ./apptainer_1.6.1_amd64.deb
 ```
 
 ## Installation RedHat, Fedora, CentOS
@@ -91,14 +93,6 @@ sudo apt install -y ./apptainer_1.2.5_amd64.deb
 
 
 {{< video-with-consent id="BQXcLOYe5Hw" >}}
-
-### Paquets RPMs depuis GitHub
-
-À l'arrivée de chaque nouvelle version, un paquet RPM (RedHat Package Manager) est disponible sur GitHub :
-
-```bash
-sudo yum install -y https://github.com/apptainer/apptainer/releases/download/v1.2.5/apptainer-1.2.5-1.x86_64.rpm
-```
 
 ### Paquets RPMs depuis EPEL ou Fedora
 
@@ -114,6 +108,16 @@ Dès lors, on peut installer les paquets ainsi :
 ```bash
 sudo yum install -y apptainer
 ```
+
+### Paquets RPMs depuis GitHub
+
+À l'arrivée de chaque nouvelle version, un paquet RPM (RedHat Package Manager) est disponible sur GitHub :
+
+```bash
+sudo yum install -y https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer-1.6.1-1.x86_64.rpm
+```
+
+Sous RedHat et ses dérivés, ce paquet nécessite les dépôts EPEL activés ci-dessus.
 
 ## Installation sans droits superutilisateur
 
@@ -137,3 +141,6 @@ Pour les utilisateurs et utilisatrices Windows, une page de documentation dédi�
 
 Pour les utilisateurs Mac, il est recommandé d'utiliser Lima via Homebrew sur la [documentation d'Apptainer](https://apptainer.org/docs/admin/main/installation.html#mac).
 
+## Et ensuite ?
+
+[Lancez votre premier calcul]({{% ref "/documentation/getting-started/first-calculation" %}}) : un essai de traction sur un cristal de cuivre, en 15 minutes environ.

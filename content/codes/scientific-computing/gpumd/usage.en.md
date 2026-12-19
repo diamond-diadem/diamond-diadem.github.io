@@ -63,7 +63,7 @@ ls
 
 ## One liner command
 
-For impatient folks, here is how to launch the GPUMD liquid Indium example using the container image, previously downloaded and stored in `$HOME/apptainer-images/gpumd.sif`:
+Here is how to launch the GPUMD liquid Indium example using the container image, previously downloaded and stored in `$HOME/apptainer-images/gpumd.sif`:
 
 ```bash
 apptainer exec --nv $HOME/apptainer-images/gpumd.sif gpumd
@@ -73,7 +73,7 @@ The `--nv` flag gives the container access to NVIDIA GPU devices and drivers fro
 
 ## Detailed usage for the GPUMD container
 
-This section presents different ways to use the GPUMD image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer-crash-course" %}}).
+This section presents different ways to use the GPUMD image. For more details about Apptainer commands, please look at [this tutorial]({{% ref "/documentation/apptainer/apptainer-image/#apptainer--crash-course" %}}).
 
 ### Using the GPUMD container
 

@@ -41,7 +41,7 @@ tar -xf wannier90-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch the Wannier90 computations using the container image in the case where the current directory contains the `wannier90.sif` container image and the extracted `tuto1` and `tuto2` directories:
+Here is how to launch the Wannier90 computations using the container image in the case where the current directory contains the `wannier90.sif` container image and the extracted `tuto1` and `tuto2` directories:
 
 ```bash
 cd tuto1
@@ -159,3 +159,7 @@ The following screenshots show the Wannier-interpolated Fermi surface of lead fo
 
 ![Wannier-interpolated Fermi surface of lead for band 1](images/tutorials/wannier90-tutorial/band2_lead.png)
 ![Wannier-interpolated Fermi surface of lead for band 3](images/tutorials/wannier90-tutorial/band3_lead.png)
+
+## What next?
+
+[Compute the band structure of silicon]({{% ref "/documentation/tutorials/silicon-band-structure" %}}) with Quantum ESPRESSO, the first-principles step that comes before Wannier90.

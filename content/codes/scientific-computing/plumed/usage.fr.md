@@ -32,7 +32,7 @@ tar -xzf plumed-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer une analyse avec PLUMED dans le cas où le répertoire courant contient l'image `plumed.sif` ainsi que tous les fichiers d'entrée nécessaires :
+Voici comment lancer une analyse avec PLUMED dans le cas où le répertoire courant contient l'image `plumed.sif` ainsi que tous les fichiers d'entrée nécessaires :
 
 ```bash
 apptainer exec plumed.sif plumed driver --mf_xtc 5-HT1B.xtc

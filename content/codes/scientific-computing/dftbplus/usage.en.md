@@ -39,7 +39,7 @@ The archive contains the following files and directories:
 
 ## Quickstart
 
-For impatient folks, here is how to run the full workflow on `<N>` MPI processes and `<nt>` threads per task, assuming the current directory contains the `initialstructre`, `slakos` and `vibrations` directories from the input archive:
+Here is how to run the full workflow on `<N>` MPI processes and `<nt>` threads per task, assuming the current directory contains the `initialstructre`, `slakos` and `vibrations` directories from the input archive:
 
 {{< tabs "dftbplus-quickstart" >}}
 {{< tab "Apptainer" >}}

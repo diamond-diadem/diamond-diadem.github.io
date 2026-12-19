@@ -32,7 +32,7 @@ tar -xzf fenics-tutorial-inputs.tar.gz
 
 ## Quickstart
 
-For impatient folks, here is how to launch a FEniCS computation using the container image in the case where the current directory contains all necessary FEniCS input files:
+Here is how to launch a FEniCS computation using the container image in the case where the current directory contains all necessary FEniCS input files:
 
 {{< tabs "fenics-quickstart" >}}
 {{< tab "Apptainer" >}}

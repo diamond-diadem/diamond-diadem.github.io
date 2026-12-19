@@ -8,30 +8,32 @@ seo:
     Apptainer, guides Guix et assistance sur les conteneurs scientifiques.
 ---
 
-Cette documentation a pour premier objectif de vous permettre de prendre en main les différents outils de la plateforme proposés par [DIAMOND](/about/diamond/).
+Étirer un cristal de cuivre jusqu'à ce qu'il cède, trouver le gap du silicium, prédire la rigidité d'un polycristal : chacun de ces calculs prend quelques minutes, sur votre ordinateur, sans rien compiler. Commencez par un résultat, puis revenez ici pour aller plus loin.
 
-Voici les liens pour accéder rapidement à la documentation des outils qui vous intéressent.
+{{< link-card title="Votre premier calcul en 15 minutes" description="De l'installation à une courbe contrainte-déformation" href="/documentation/getting-started/first-calculation" icon="tabler-icons/outline/rocket" >}}
 
-## Apptainer
+## Choisir un objectif
 
-- [Installation d'Apptainer]({{% ref "/documentation/apptainer/install-apptainer" %}})
-- [Utiliser une image Apptainer]({{% ref "/documentation/apptainer/apptainer-image" %}})
-- [Utiliser des conteneurs sur les clusters HPC]({{% ref "/documentation/apptainer/apptainer-hpc" %}})
+{{< card-grid >}}
+{{< link-card title="Calculer une structure de bandes" description="Le silicium, avec Quantum ESPRESSO" href="/documentation/tutorials/silicon-band-structure" icon="tabler-icons/outline/wave-sine" >}}
+{{< link-card title="Prédire la rigidité d'un polycristal" description="Le cuivre, avec Neper et AMITEX_FFTP" href="/documentation/tutorials/polycrystal-stiffness" icon="tabler-icons/outline/topology-star" >}}
+{{< /card-grid >}}
 
-## Guix
+Vous cherchez un code précis ? Son tutoriel, sous *Utilisation*, se trouve sur [sa page dans Codes]({{% ref "/codes" %}}).
 
-- [Installation de Guix]({{% ref "/documentation/guix/install-guix" %}})
-- [Utiliser un paquet Guix]({{% ref "/documentation/guix/guix-package" %}})
+## Aller plus loin
 
-## AiiDA
+| Je veux… | À lire |
+|---|---|
+| calculer sur un cluster | [De votre ordinateur au cluster]({{% ref "/documentation/getting-started/laptop-to-cluster" %}}) |
+| utiliser Jean Zay, Adastra, Irene ou les clusters du GRICAD | [Centres de calcul]({{% ref "/documentation/getting-started/computing-centers" %}}) |
+| utiliser un GPU | [Utiliser un GPU]({{% ref "/documentation/apptainer/apptainer-gpu" %}}) |
+| publier mes résultats | [Des résultats reproductibles et citables]({{% ref "/documentation/getting-started/reproducible-results" %}}) |
+| automatiser de nombreux calculs | [Utiliser AiiDA]({{% ref "/documentation/aiida/aiida" %}}) et [nos workflows]({{% ref "/workflows" %}}) |
+| appliquer l'apprentissage automatique à mes données | [Notebooks ML]({{% ref "/notebooks/ml-training" %}}) |
+| résoudre un problème | [Résoudre un problème]({{% ref "/documentation/getting-started/troubleshooting" %}}) et [FAQ]({{% ref "/faqs" %}}) |
 
-- [Utiliser AiiDA]({{% ref "/documentation/aiida/aiida" %}})
+## Apprendre les outils
 
-## Autres ressources
-
-- [Foire aux questions (FAQ)]({{% ref "/faqs" %}})
-- [Notebooks ML]({{% ref "/notebooks/ml-training" %}}) : le ML appliqué à la science des matériaux, de la qualité des données à l'optimisation bayésienne
-
-## Tutoriels par code
-
-Le tutoriel de chaque code, sous *Utilisation*, se trouve sur [sa page dans Codes]({{% ref "/codes" %}}).
+- **Apptainer**, pour lancer nos conteneurs : [installez-le]({{% ref "/documentation/apptainer/install-apptainer" %}}), puis [apprenez ses commandes principales]({{% ref "/documentation/apptainer/apptainer-image" %}})
+- **Guix**, pour construire et modifier des environnements logiciels : [installez-le]({{% ref "/documentation/guix/install-guix" %}}), puis [utilisez nos paquets]({{% ref "/documentation/guix/guix-package" %}})

@@ -9,30 +9,40 @@ aliases:
   - /about/guix/
 ---
 
-## About Packages
-
-A type of archive containing a computer program (in source or executable form) along with metadata. They are essential for easily installing applications on a machine through a package manager.
-
-### What are the benefits?
-
-- Using packages facilitates the installation of computer programs, libraries, or utilities.
-- For users, this choice automates the management of the software environment on a machine, allowing them to focus on using the installed tool.
-- For developers, this choice simplifies the distribution of the tools they produce.
-
-### The chosen solution for DIAMOND
-
-Many package managers exist: some, like `apt` or `rpm`, are specific to certain operating systems, while others, like `pip`, are specific to programming languages. It is also common to use several simultaneously, choosing one because it offers a wide range of solutions, another for security reasons as it is better maintained, etc.
-
-In the context of the DIAMOND project, which imposes stringent requirements related to scientific reproducibility and high-performance computing, we have chosen the [GNU Guix](https://guix.gnu.org) package manager for the following reasons:
+[GNU Guix](https://guix.gnu.org) is a package manager: like `apt` or `pip`, it installs software. Unlike them, it can also rebuild the same environment, identically, years later. DIAMOND uses it to build its containers.
 
 <a href="https://guix.gnu.org" target="_blank" rel="noopener noreferrer">
   <span class="logo-guix about" aria-hidden="true"></span>
 </a>
 
-- It can be used on any Linux distribution (essential in the academic field and on scientific computing centers), without competing with other installed managers.
-- It is built to meet the requirements of scientific reproducibility, ensuring bit-by-bit executable integrity.
-- It simplifies the management of different library versions, which is often encountered when two tools each require a specific version of a given library.
-- It is an open-source tool, primarily developed within the French academic community.
+## Guix or a container?
 
-In summary, using packages via the GNU Guix manager facilitates the distribution of replicable codes and tools suitable for high-performance computing.
+| You want to… | Use |
+|---|---|
+| run a code as it is | [A container]({{% ref "/documentation/apptainer/apptainer-image" %}}) |
+| combine several codes or libraries in one environment | Guix |
+| change the version of a dependency, or the options of a code | Guix |
+| rebuild one of our images from source | Guix |
 
+## What it makes possible
+
+**Try a code without installing it.** The environment exists only while you use it:
+
+```bash
+guix shell --pure quantum-espresso openmpi@4
+```
+
+**Go back in time.** A file records the exact state of every package; the same environment can then be rebuilt from it:
+
+```bash
+guix time-machine -C channels-stable.scm -- shell --pure quantum-espresso openmpi@4
+```
+
+**Keep conflicting versions side by side.** Two codes that need two versions of the same library do not disturb each other, or the software of your system.
+
+Guix works on any Linux distribution. It is open source, and part of its development takes place in French research institutions.
+
+## What next?
+
+- [Install Guix]({{% ref "/documentation/guix/install-guix" %}})
+- [Use the DIAMOND packages]({{% ref "/documentation/guix/guix-package" %}}), which the commands above need

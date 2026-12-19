@@ -31,7 +31,7 @@ tar -xzf opencalphad-tutorial-inputs.tar.gz
 
 ## Guide de démarrage rapide
 
-Pour les plus impatients, voici comment lancer un calcul OpenCalphad dans le cas où le répertoire courant contient l'image `opencalphad.sif` ainsi que tous les fichiers d'entrée OpenCalphad nécessaires :
+Voici comment lancer un calcul OpenCalphad dans le cas où le répertoire courant contient l'image `opencalphad.sif` ainsi que tous les fichiers d'entrée OpenCalphad nécessaires :
 
 ```bash
 apptainer exec opencalphad.sif oc6P input.OCM
