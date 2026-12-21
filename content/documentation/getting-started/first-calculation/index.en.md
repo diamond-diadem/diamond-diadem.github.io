@@ -3,6 +3,16 @@ title: Your first calculation in 15 minutes
 linkTitle: Your first calculation
 weight: 1
 description: "Pull a DIAMOND container and stretch a copper crystal until it yields: stress-strain curve, defect pictures and Young's modulus in 15 minutes."
+example:
+  group: textbook
+  weight: 1
+  start: true
+  summary: Stretch a copper crystal until it yields, and read its stiffness on the curve.
+  codes: [lammps]
+  runtime: 1 min
+  check: "A stiffness of 67 GPa, from the measured elastic constants of copper"
+  image: crystal.png
+  anchor: Right
 ---
 
 In this tutorial, you stretch a copper crystal, atom by atom, until it gives way. You end up with its stress-strain curve, its stiffness and pictures of the defects that form, without compiling anything.
@@ -92,4 +102,5 @@ Open `tensile.in`: its 35 lines are commented. Each of these changes answers a d
 {{< card-grid >}}
 {{< link-card title="Run it on a cluster" description="The same file, on more cores" href="/documentation/getting-started/laptop-to-cluster" icon="tabler-icons/outline/server" >}}
 {{< link-card title="Predict the stiffness of a polycrystal" description="From grains to an engineering value" href="/documentation/tutorials/polycrystal-stiffness" icon="tabler-icons/outline/topology-star" >}}
+{{< link-card title="Compute the band structure of silicon" description="Find the gap of a semiconductor" href="/documentation/tutorials/silicon-band-structure" icon="tabler-icons/outline/chart-line" >}}
 {{< /card-grid >}}

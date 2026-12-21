@@ -3,6 +3,14 @@ title: Calculer la structure de bandes du silicium
 linkTitle: Structure de bandes du silicium
 weight: 1
 description: "Calculez la structure de bandes du silicium avec Quantum ESPRESSO en conteneur, trouvez son gap indirect et adaptez le calcul à votre matériau."
+example:
+  group: textbook
+  weight: 2
+  summary: Découvrez si le gap du silicium est direct, et quelle est sa largeur.
+  codes: [quantum-espresso]
+  runtime: 30 s
+  check: "Un gap indirect, de 0,5 eV en LDA contre 1,17 eV mesuré : un écart connu"
+  image: bands.png
 ---
 
 Ce matériau est-il un métal ou un semi-conducteur ? Son gap est-il direct ? La structure de bandes répond aux deux questions. Vous calculez ici celle du silicium avec Quantum ESPRESSO, en trois étapes : environ 30 secondes en tout sur un ordinateur portable.

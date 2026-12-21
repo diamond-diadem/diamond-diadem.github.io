@@ -1,0 +1,28 @@
+{{- /*
+  The thumbnail of an example card: the result figure of its page, cropped to
+  the card's 16:10 frame. A "-dark" sibling of the figure, when the page has
+  one, is used in dark mode (see _themed-image.scss). Decorative: the card's
+  title says what the example is.
+
+  @param {page}   page   The example's page, which holds the figure.
+  @param {string} image  The figure's file name in the page bundle.
+  @param {string} [anchor] Which part of the figure to keep when cropping
+                           (Hugo's anchors: Center, Left, Right…). Center by
+                           default.
+*/ -}}
+{{- $light := .page.Resources.Get .image -}}
+{{- if not $light -}}
+  {{- warnf "docs: example image %q not found in %s" .image .page.File.Path -}}
+{{- else -}}
+  {{- $ext := path.Ext .image -}}
+  {{- $dark := .page.Resources.Get (printf "%s-dark%s" (strings.TrimSuffix $ext .image) $ext) -}}
+  {{- $spec := printf "640x400 %s webp q80" (.anchor | default "Center") -}}
+  {{- $variants := slice (dict "resource" $light "class" (cond (not $dark) "" "themed-image--light")) -}}
+  {{- with $dark -}}
+    {{- $variants = $variants | append (dict "resource" . "class" "themed-image--dark") -}}
+  {{- end -}}
+  {{- range $variants -}}
+    {{- $thumb := .resource.Fill $spec }}
+<img class="example-card__image{{ with .class }} {{ . }}{{ end }}" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" decoding="async">
+  {{- end -}}
+{{- end -}}

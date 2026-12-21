@@ -3,6 +3,15 @@ title: Predict the stiffness of a polycrystal
 linkTitle: Stiffness of a polycrystal
 weight: 2
 description: "Generate a copper polycrystal with Neper, compute its Young's modulus and stress map with AMITEX_FFTP, and compare the result with known bounds."
+example:
+  group: textbook
+  weight: 3
+  summary: Go from a copper crystal, stiffer in some directions, to the single modulus of a part.
+  codes: [neper, amitex-fftp]
+  runtime: a few seconds
+  check: "The Voigt and Reuss bounds, 109 and 145 GPa, which the result must lie between"
+  image: stress-map.png
+  anchor: Right
 ---
 
 A copper crystal is almost three times stiffer along one direction than along another. A copper part, made of many crystals, has a single Young's modulus. Here you go from one to the other: Neper generates the grains, AMITEX_FFTP loads them, and the modulus comes out in a few seconds.

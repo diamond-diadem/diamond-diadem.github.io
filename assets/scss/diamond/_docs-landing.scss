@@ -1,0 +1,584 @@
+// Documentation landing page (content/documentation/_index): the map of the
+// platform's three topics, the cards of the worked examples and the grid of
+// next steps. Built from the home page's pieces and tokens (see _home.scss),
+// so both modes and the AA contrast of the palette carry over: no colour is
+// defined here.
+//
+// All three keep to the text's measure, as images do: the column holding
+// them is wider than the text, so at full width they would stick out on the
+// right only. The map measures its own width (container query), not the
+// viewport's: from lg the page's sidebar and rail take room the viewport
+// does not show.
+
+$docs-map-wide: 40rem; // the map lays its topics side by side from here
+$docs-flow-dash: 0.25rem;
+$docs-carousel-fade: 2.5rem; // the row fades out on the sides it hides cards
+$docs-carousel-lift: 1.75rem; // room for a card's hover lift and shadow
+
+// ---------------------------------------------------------------------------
+// Map of the platform
+
+.platform-map,
+.example-carousel,
+.next-steps {
+    max-width: $content-measure;
+}
+
+.platform-map {
+    container-type: inline-size;
+    margin: 1.5rem 0 3.5rem;
+    font-family: $font-family-ui;
+}
+
+// One column on narrow screens, arrows pointing down; three topics in a row
+// once there is room, arrows pointing right and the loop drawn underneath
+.platform-map__diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.platform-map__pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-radius: $home-radius-small;
+
+    p {
+        margin: 0;
+    }
+}
+
+.platform-map__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--home-accent);
+    background-color: var(--home-accent-soft);
+    border-radius: $home-radius-small;
+}
+
+.platform-map__icon-svg {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+.platform-map__name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.platform-map__text {
+    color: var(--home-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.platform-map__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: auto 0 0;
+    padding: 0.25rem 0 0;
+    list-style: none;
+}
+
+// Above the card's own link, which covers the card (.home-card__link::after)
+.platform-map__link {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 0.1875rem 0.625rem;
+    color: var(--home-text);
+    background-color: var(--home-page);
+    border: 1px solid var(--home-border);
+    border-radius: 99rem;
+    font-size: 0.8125rem;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--home-accent);
+        border-color: var(--home-accent);
+        text-decoration: none;
+    }
+}
+
+.platform-map__flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.375rem 0;
+    color: var(--home-muted);
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+// A dashed shaft and a chevron, pointing down, then right in a row. The
+// dashes drift along it, as results flowing from one topic to the next.
+.platform-map__arrow {
+    --flow-direction: to bottom;
+
+    position: relative;
+    width: 1px;
+    height: 1.5rem;
+    background: repeating-linear-gradient(var(--flow-direction), currentColor 0 $docs-flow-dash, transparent $docs-flow-dash $docs-flow-dash * 2);
+    background-size: 100% $docs-flow-dash * 2;
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-right: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        transform: translateX(-50%) rotate(45deg);
+    }
+}
+
+// Narrow screens: the loop back is its symbol, under the last topic
+.platform-map__loop {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.75rem;
+    color: var(--home-muted);
+}
+
+.platform-map__loop-arm {
+    display: none;
+}
+
+.platform-map__loop-label {
+    display: inline-flex;
+    align-items: center;
+}
+
+.platform-map__loop-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+@container (min-width: #{$docs-map-wide}) {
+    .platform-map__diagram {
+        grid-template-columns: minmax(0, 1fr) minmax(4.5rem, auto) minmax(0, 1fr) minmax(4.5rem, auto) minmax(0, 1fr);
+    }
+
+    .platform-map__flow {
+        padding: 0 0.5rem;
+    }
+
+    .platform-map__arrow {
+        --flow-direction: to right;
+
+        width: 100%;
+        height: 1px;
+        background-size: $docs-flow-dash * 2 100%;
+
+        &::after {
+            top: 50%;
+            right: 0;
+            bottom: auto;
+            left: auto;
+            transform: translateY(-50%) rotate(-45deg);
+        }
+    }
+
+    // The loop runs under the row, from the last topic back up to the first,
+    // its corners aligned on the columns of the topics (hence subgrid)
+    @supports (grid-template-columns: subgrid) {
+        .platform-map__loop {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: subgrid;
+            margin-top: 0;
+        }
+
+        .platform-map__loop-arm {
+            display: block;
+            position: relative;
+            width: 50%;
+            height: 1.75rem;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .platform-map__loop-arm--start {
+            justify-self: end;
+            grid-column: 1;
+            border-left: 1px solid currentColor;
+            border-bottom-left-radius: $home-radius-small;
+
+            // Arrowhead pointing up, into the first topic
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -1px;
+                width: 0.5rem;
+                height: 0.5rem;
+                border-top: 1px solid currentColor;
+                border-left: 1px solid currentColor;
+                transform: translateX(-50%) rotate(45deg);
+            }
+        }
+
+        .platform-map__loop-arm--end {
+            justify-self: start;
+            grid-column: 5;
+            border-right: 1px solid currentColor;
+            border-bottom-right-radius: $home-radius-small;
+        }
+
+        .platform-map__loop-middle {
+            display: flex;
+            grid-column: 2 / 5;
+            justify-content: center;
+            height: 1.75rem;
+            border-bottom: 1px solid currentColor;
+        }
+
+        // The symbol sits on the line, which it hides behind its own background
+        .platform-map__loop-label {
+            align-self: flex-end;
+            padding: 0 0.5rem;
+            background-color: var(--home-page);
+            transform: translateY(50%);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Example cards
+
+.example-carousel {
+    position: relative;
+    margin: 1.25rem 0 3rem;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: $font-family-ui;
+
+    p {
+        margin: 0;
+    }
+}
+
+.example-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.example-card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--home-tinted);
+    border-bottom: 1px solid var(--home-border);
+}
+
+.example-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+// themed-image shows the dark variant inline; a cover image must stay a block
+@include color-mode(dark) {
+    .example-card__image.themed-image--dark {
+        display: block;
+    }
+}
+
+.example-card__badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 99rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.example-card__badge--start {
+    color: var(--home-on-accent);
+    background-color: var(--home-accent);
+}
+
+.example-card__badge-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.example-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.example-card__codes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    color: var(--home-muted);
+    font-size: 0.8125rem;
+}
+
+.example-card__code {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    color: var(--home-text);
+    font-weight: 600;
+}
+
+.example-card__code-icon {
+    width: auto;
+    height: 1.125rem;
+}
+
+// The article's heading styles would otherwise reach the card titles
+.article-body .example-card__title {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.example-card__text {
+    font-size: 0.9375rem;
+}
+
+.example-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--home-muted);
+    font-size: 0.8125rem;
+
+    li {
+        display: inline-flex;
+        gap: 0.375rem;
+        align-items: center;
+        margin: 0;
+    }
+}
+
+.example-card__fact-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+// What the result is checked against: the reason to trust it, at the foot
+.example-card__check {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin-top: auto !important; // over .example-grid p, to sit at the foot
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--home-border);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.example-card__check-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--home-accent);
+}
+
+// ---------------------------------------------------------------------------
+// Example row, once example-carousel.js runs: one line of cards, the next one
+// peeking in, slid by two round buttons over its edges. The scrollbar is
+// hidden, as the buttons and the fading edges say there is more.
+
+.example-carousel--ready {
+    --fade-start: #{$docs-carousel-fade};
+    --fade-end: #{$docs-carousel-fade};
+
+    &[data-at-start] {
+        --fade-start: 0px;
+    }
+
+    &[data-at-end] {
+        --fade-end: 0px;
+    }
+
+    .example-grid {
+        grid-auto-columns: min(82%, 17.5rem);
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        // A scroller clips what overflows it: padding keeps the lift and the
+        // shadow of a hovered card, the negative margin the page's spacing
+        margin-block: -0.25rem (-$docs-carousel-lift);
+        padding-block: 0.25rem $docs-carousel-lift;
+        mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .example-card {
+        scroll-snap-align: start;
+    }
+}
+
+.example-carousel__button {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: var(--home-text);
+    background-color: var(--home-raised);
+    border: 1px solid var(--home-border);
+    border-radius: 50%;
+    box-shadow: 0 0.75rem 1.5rem -0.75rem var(--home-shadow);
+    transform: translateY(-50%);
+    cursor: pointer;
+
+    &:hover {
+        color: var(--home-accent);
+        border-color: var(--home-border-strong);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--home-accent);
+        outline-offset: 2px;
+    }
+
+    // At an end, the button for that side has nothing to show
+    &:disabled {
+        visibility: hidden;
+        opacity: 0;
+    }
+}
+
+.example-carousel__button--previous {
+    left: 0.5rem;
+}
+
+.example-carousel__button--next {
+    right: 0.5rem;
+}
+
+.example-carousel__icon {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+// ---------------------------------------------------------------------------
+// Next steps
+
+.next-steps {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+    margin: 1.25rem 0 3rem;
+    font-family: $font-family-ui;
+}
+
+.next-steps__cell {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+
+    p {
+        margin: 0;
+    }
+}
+
+.next-steps__icon {
+    flex-shrink: 0;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.125rem;
+    color: var(--home-accent);
+}
+
+.article-body .next-steps__title {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+}
+
+.next-steps__text {
+    color: var(--home-muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+// ---------------------------------------------------------------------------
+// Motion, only for visitors who have not asked for less
+
+@media (prefers-reduced-motion: no-preference) {
+    .platform-map__arrow {
+        animation: platform-map-flow 1.2s linear infinite;
+    }
+
+    .example-card__image {
+        transition: transform 0.4s ease-out;
+    }
+
+    .example-card:hover .example-card__image {
+        transform: scale(1.04);
+    }
+
+    .example-carousel__button {
+        transition:
+            color 0.2s ease-out,
+            border-color 0.2s ease-out,
+            opacity 0.2s ease-out,
+            visibility 0.2s,
+            transform 0.2s ease-out;
+
+        &:hover {
+            transform: translateY(-50%) scale(1.06);
+        }
+    }
+}
+
+@keyframes platform-map-flow {
+    to {
+        background-position: $docs-flow-dash * 2 $docs-flow-dash * 2;
+    }
+}
+
+// The home cards lift on hover; those of this page stay put for visitors who
+// ask for reduced motion
+@media (prefers-reduced-motion: reduce) {
+    .platform-map__pillar,
+    .example-card {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{{- /*
+  Card of an example the reader can run now: the result it gives, the codes
+  it uses, how long it runs and what its result is checked against. All of
+  it comes from the "example" front matter of the example's page.
+
+  @param {page} page  The example's page.
+  @param {int}  level Heading level of the title.
+*/ -}}
+{{- $example := .page.Params.example -}}
+<li class="home-card example-card scroll-fade">
+  <div class="example-card__media">
+    {{- partial "docs/example-picture.html" (dict "page" .page "image" $example.image "anchor" $example.anchor) }}
+    {{- if $example.start }}
+    <span class="example-card__badge example-card__badge--start">{{ partial "home/icon.html" (dict "name" "tabler-icons/outline/player-play" "class" "example-card__badge-icon") }}{{ T "docs_example_start" }}</span>
+    {{- end }}
+  </div>
+  <div class="example-card__body">
+    {{ partial "docs/example-codes.html" (dict "codes" $example.codes) }}
+    <h{{ .level }} class="home-card__title example-card__title">
+      <a class="home-card__link" href="{{ .page.RelPermalink }}">{{ partial "main/french-spacing.html" (dict "text" (.page.Title | htmlEscape) "lang" .page.Language.Lang) }}</a>
+    </h{{ .level }}>
+    {{ with $example.summary }}<p class="home-card__text example-card__text">{{ . }}</p>{{ end }}
+    <ul class="example-card__facts" role="list">
+      <li>{{ partial "home/icon.html" (dict "name" "tabler-icons/outline/clock" "class" "example-card__fact-icon") }}<span class="visually-hidden">{{ T "docs_example_runtime" }}</span>{{ $example.runtime }}</li>
+      <li>{{ partial "home/icon.html" (dict "name" "tabler-icons/outline/device-laptop" "class" "example-card__fact-icon") }}{{ T "docs_example_laptop" }}</li>
+    </ul>
+    <p class="example-card__check">
+      {{ partial "home/icon.html" (dict "name" "tabler-icons/outline/circle-check" "class" "example-card__check-icon") }}
+      <span><b>{{ T "docs_example_check" }}</b> {{ $example.check }}</span>
+    </p>
+  </div>
+</li>

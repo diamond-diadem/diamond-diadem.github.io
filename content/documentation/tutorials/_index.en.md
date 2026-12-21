@@ -1,5 +1,5 @@
 ---
-title: Tutorials by goal
+title: End-to-end tutorials
 weight: 2
 exclude_search: true
 build:

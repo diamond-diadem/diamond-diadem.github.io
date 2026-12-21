@@ -1,0 +1,18 @@
+{{- /*
+  Returns the code pages named by their folder (the code's slug, such as
+  "quantum-espresso"), in the order given, in the current language. A slug
+  with no code page is left out, with a build warning.
+
+  @param {slice} . Code slugs.
+  @returns {slice} The code pages.
+*/ -}}
+{{- $codes := where (where site.Pages "Section" "codes") "Params.scale" "ne" nil -}}
+{{- $pages := slice -}}
+{{- range . -}}
+  {{- with where $codes "File.ContentBaseName" . -}}
+    {{- $pages = $pages | append (index . 0) -}}
+  {{- else -}}
+    {{- warnf "docs: no code page named %q" . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

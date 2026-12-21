@@ -3,6 +3,16 @@ title: Votre premier calcul en 15 minutes
 linkTitle: Votre premier calcul
 weight: 1
 description: "Téléchargez un conteneur DIAMOND et étirez un cristal de cuivre jusqu'à sa limite : courbe contrainte-déformation, défauts et rigidité en 15 minutes."
+example:
+  group: textbook
+  weight: 1
+  start: true
+  summary: Étirez un cristal de cuivre jusqu'à ce qu'il cède, et lisez sa rigidité sur la courbe.
+  codes: [lammps]
+  runtime: 1 min
+  check: "Une rigidité de 67 GPa, d'après les constantes élastiques mesurées du cuivre"
+  image: crystal.png
+  anchor: Right
 ---
 
 Dans ce tutoriel, vous étirez un cristal de cuivre, atome par atome, jusqu'à ce qu'il cède. Vous obtenez sa courbe contrainte-déformation, sa rigidité et des images des défauts qui s'y forment, sans rien compiler.
@@ -92,4 +102,5 @@ Ouvrez `tensile.in` : ses 35 lignes sont commentées. Chacune de ces modificatio
 {{< card-grid >}}
 {{< link-card title="Le lancer sur un cluster" description="Le même fichier, sur davantage de cœurs" href="/documentation/getting-started/laptop-to-cluster" icon="tabler-icons/outline/server" >}}
 {{< link-card title="Prédire la rigidité d'un polycristal" description="Des grains à une valeur d'ingénieur" href="/documentation/tutorials/polycrystal-stiffness" icon="tabler-icons/outline/topology-star" >}}
+{{< link-card title="Calculer la structure de bandes du silicium" description="Trouver le gap d'un semi-conducteur" href="/documentation/tutorials/silicon-band-structure" icon="tabler-icons/outline/chart-line" >}}
 {{< /card-grid >}}

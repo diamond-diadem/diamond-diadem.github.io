@@ -26,6 +26,9 @@
 {{ if .IsHome -}}
   {{ partial "footer/esbuild" (dict "src" "js/diamond/hero-lattice.js" "load" "defer" "transpile" false) -}}
 {{ end -}}
+{{ if .HasShortcode "examples" -}}
+  {{ partial "footer/esbuild" (dict "src" "js/diamond/example-carousel.js" "load" "defer" "transpile" false) -}}
+{{ end -}}
 {{ if or (.HasShortcode "codes-catalog") (.HasShortcode "documentation-catalog") -}}
   {{ partial "footer/esbuild" (dict "src" "js/diamond/catalog-filter.js" "load" "defer" "transpile" false) -}}
 {{ end -}}

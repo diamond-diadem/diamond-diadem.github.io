@@ -4,36 +4,102 @@ sidebar_expanded: true
 aliases:
   - /documentation/home/
 seo:
-  description: Page d'accueil de la documentation DIAMOND avec aide utilisateurs, tutoriels
-    Apptainer, guides Guix et assistance sur les conteneurs scientifiques.
+  description: "Lancez un premier calcul en quelques minutes, essayez des exemples classiques, puis passez au cluster, au GPU ou à AiiDA."
+
+# The map opening the page: the platform's three topics, as the research loop
+# joining them. Its introduction is the paragraph before it, in the body.
+platform:
+  summary: >-
+    Les calculs donnent des résultats, les résultats entraînent des modèles,
+    et leurs prédictions orientent les calculs suivants.
+  flows: [résultats, données d'entraînement]
+  pillars:
+    - title: Codes et workflows
+      text: Simulez les matériaux, de l'électron à la pièce, avec des codes prêts à l'emploi et des chaînes de calculs automatisées.
+      icon: tabler-icons/outline/box
+      href: "#codes-and-workflows"
+      links:
+        - label: Codes
+          href: /codes
+        - label: Workflows
+          href: /workflows
+    - title: Données et bases de données
+      text: Conservez les fichiers bruts et les valeurs qui en sont extraites, puis cherchez-les, filtrez-les et téléchargez-les.
+      icon: tabler-icons/outline/database
+      href: /data
+      links:
+        - label: Plateforme de données
+          href: /data
+        - label: Créer votre base de données
+          href: /data#création-de-votre-base-de-données
+    - title: Apprentissage automatique
+      text: Appliquez l'apprentissage automatique aux données des matériaux, avec des notebooks prêts à lancer et à adapter.
+      icon: tabler-icons/outline/brain
+      href: /notebooks
+      links:
+        - label: Formation ML
+          href: /notebooks/ml-training
+        - label: Débruitage Raman
+          href: /notebooks/raman-denoising
+
+next_steps:
+  - title: Calculer sur un cluster
+    text: Le même conteneur, sur plus de cœurs
+    icon: tabler-icons/outline/server
+    href: /documentation/getting-started/laptop-to-cluster
+  - title: Utiliser un centre de calcul
+    text: Jean Zay, Adastra, Irene et les clusters du GRICAD
+    icon: tabler-icons/outline/building
+    href: /documentation/getting-started/computing-centers
+  - title: Utiliser un GPU
+    text: Donner accès à la carte graphique depuis un conteneur
+    icon: tabler-icons/outline/cpu
+    href: /documentation/apptainer/apptainer-gpu
+  - title: Publier mes résultats
+    text: Les rendre reproductibles et citables
+    icon: tabler-icons/outline/certificate
+    href: /documentation/getting-started/reproducible-results
+  - title: Automatiser de nombreux calculs
+    text: Les enchaîner et les tracer avec AiiDA
+    icon: tabler-icons/outline/route
+    href: /documentation/aiida/aiida
+  - title: Réutiliser un workflow
+    text: Des chaînes de calculs toutes prêtes
+    icon: tabler-icons/outline/git-branch
+    href: /workflows
+  - title: Résoudre un problème
+    text: Les erreurs les plus fréquentes, et leurs solutions
+    icon: tabler-icons/outline/lifebuoy
+    href: /documentation/getting-started/troubleshooting
+  - title: Trouver une réponse
+    text: Les questions qu'on nous pose le plus souvent
+    icon: tabler-icons/outline/help-circle
+    href: /faqs
 ---
 
-Étirer un cristal de cuivre jusqu'à ce qu'il cède, trouver le gap du silicium, prédire la rigidité d'un polycristal : chacun de ces calculs prend quelques minutes, sur votre ordinateur, sans rien compiler. Commencez par un résultat, puis revenez ici pour aller plus loin.
+DIAMOND couvre trois thèmes pour la communauté des matériaux, qui s'alimentent l'un l'autre : les codes et workflows, les données et bases de données, et l'apprentissage automatique. Cette documentation porte sur le premier ; les deux autres ont leurs propres pages.
 
-{{< link-card title="Votre premier calcul en 15 minutes" description="De l'installation à une courbe contrainte-déformation" href="/documentation/getting-started/first-calculation" icon="tabler-icons/outline/rocket" >}}
+{{< platform-map >}}
 
-## Choisir un objectif
+## Codes et workflows {#codes-and-workflows}
 
-{{< card-grid >}}
-{{< link-card title="Calculer une structure de bandes" description="Le silicium, avec Quantum ESPRESSO" href="/documentation/tutorials/silicon-band-structure" icon="tabler-icons/outline/wave-sine" >}}
-{{< link-card title="Prédire la rigidité d'un polycristal" description="Le cuivre, avec Neper et AMITEX_FFTP" href="/documentation/tutorials/polycrystal-stiffness" icon="tabler-icons/outline/topology-star" >}}
-{{< /card-grid >}}
+Nous proposons les codes qu'utilise la communauté, [dans des conteneurs]({{% ref "/documentation/apptainer/containers" %}}). Un conteneur réunit un code avec tout son environnement et sa configuration : le code est prêt à lancer, sans rien installer ni compiler. Voyez-le comme un ordinateur à part, déjà configuré pour vous, que vous pouvez ouvrir depuis n'importe où.
 
-Vous cherchez un code précis ? Son tutoriel, sous *Utilisation*, se trouve sur [sa page dans Codes]({{% ref "/codes" %}}).
+Les sections suivantes montrent comment mener des analyses avec les solutions que nous proposons. Choisissez un exemple, et laissez-vous guider : chacun montre son résultat, et ce à quoi ce résultat est comparé.
+
+### Exemples classiques
+
+Des calculs classiques aux réponses bien connues : de quoi apprendre un code, et constater qu'il donne ce que disent les manuels.
+
+{{< examples group="textbook" >}}
+
+Vous cherchez un code précis ? Son tutoriel, sous *Utilisation*, se trouve sur [sa page dans Codes]({{% ref "/codes" %}}).
 
 ## Aller plus loin
 
-| Je veux… | À lire |
-|---|---|
-| calculer sur un cluster | [De votre ordinateur au cluster]({{% ref "/documentation/getting-started/laptop-to-cluster" %}}) |
-| utiliser Jean Zay, Adastra, Irene ou les clusters du GRICAD | [Centres de calcul]({{% ref "/documentation/getting-started/computing-centers" %}}) |
-| utiliser un GPU | [Utiliser un GPU]({{% ref "/documentation/apptainer/apptainer-gpu" %}}) |
-| publier mes résultats | [Des résultats reproductibles et citables]({{% ref "/documentation/getting-started/reproducible-results" %}}) |
-| automatiser de nombreux calculs | [Utiliser AiiDA]({{% ref "/documentation/aiida/aiida" %}}) et [nos workflows]({{% ref "/workflows" %}}) |
-| appliquer l'apprentissage automatique à mes données | [Notebooks ML]({{% ref "/notebooks/ml-training" %}}) |
-| résoudre un problème | [Résoudre un problème]({{% ref "/documentation/getting-started/troubleshooting" %}}) et [FAQ]({{% ref "/faqs" %}}) |
+{{< next-steps >}}
 
 ## Apprendre les outils
 
-- **Apptainer**, pour lancer nos conteneurs : [installez-le]({{% ref "/documentation/apptainer/install-apptainer" %}}), puis [apprenez ses commandes principales]({{% ref "/documentation/apptainer/apptainer-image" %}})
-- **Guix**, pour construire et modifier des environnements logiciels : [installez-le]({{% ref "/documentation/guix/install-guix" %}}), puis [utilisez nos paquets]({{% ref "/documentation/guix/guix-package" %}})
+- **Apptainer**, pour lancer nos conteneurs : [installez-le]({{% ref "/documentation/apptainer/install-apptainer" %}}), puis [apprenez ses commandes principales]({{% ref "/documentation/apptainer/apptainer-image" %}})
+- **Guix**, pour construire et modifier des environnements logiciels : [installez-le]({{% ref "/documentation/guix/install-guix" %}}), puis [utilisez nos paquets]({{% ref "/documentation/guix/guix-package" %}})

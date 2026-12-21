@@ -4,33 +4,100 @@ sidebar_expanded: true
 aliases:
   - /documentation/home/
 seo:
-  description: "Start here for DIAMOND user documentation: Apptainer tutorials, Guix package guides, and help for using scientific containers on HPC clusters."
+  description: "Run a first calculation in minutes, try textbook examples, then take it further on clusters, with GPUs or AiiDA."
+
+# The map opening the page: the platform's three topics, as the research loop
+# joining them. Its introduction is the paragraph before it, in the body.
+platform:
+  summary: >-
+    Calculations give results, results train models, and their predictions
+    point to the next calculations.
+  flows: [results, training data]
+  pillars:
+    - title: Codes and workflows
+      text: Simulate materials, from the electron to the part, with ready-to-use codes and automated chains of calculations.
+      icon: tabler-icons/outline/box
+      href: "#codes-and-workflows"
+      links:
+        - label: Codes
+          href: /codes
+        - label: Workflows
+          href: /workflows
+    - title: Data and databases
+      text: Keep raw files and the values extracted from them, then search, filter and download them.
+      icon: tabler-icons/outline/database
+      href: /data
+      links:
+        - label: Data platform
+          href: /data
+        - label: Create your database
+          href: /data#creating-your-database
+    - title: Machine learning
+      text: Apply machine learning to materials data, with notebooks ready to run and to adapt.
+      icon: tabler-icons/outline/brain
+      href: /notebooks
+      links:
+        - label: ML training
+          href: /notebooks/ml-training
+        - label: Raman denoising
+          href: /notebooks/raman-denoising
+
+next_steps:
+  - title: Run on a cluster
+    text: The same container, on more cores
+    icon: tabler-icons/outline/server
+    href: /documentation/getting-started/laptop-to-cluster
+  - title: Use a computing center
+    text: Jean Zay, Adastra, Irene and the GRICAD clusters
+    icon: tabler-icons/outline/building
+    href: /documentation/getting-started/computing-centers
+  - title: Use a GPU
+    text: Give a container access to the graphics card
+    icon: tabler-icons/outline/cpu
+    href: /documentation/apptainer/apptainer-gpu
+  - title: Publish my results
+    text: Make them reproducible and citable
+    icon: tabler-icons/outline/certificate
+    href: /documentation/getting-started/reproducible-results
+  - title: Automate many calculations
+    text: Chain them and trace them with AiiDA
+    icon: tabler-icons/outline/route
+    href: /documentation/aiida/aiida
+  - title: Reuse a workflow
+    text: Ready-made chains of calculations
+    icon: tabler-icons/outline/git-branch
+    href: /workflows
+  - title: Solve a problem
+    text: The errors seen most often, and their fixes
+    icon: tabler-icons/outline/lifebuoy
+    href: /documentation/getting-started/troubleshooting
+  - title: Find an answer
+    text: The questions we hear most often
+    icon: tabler-icons/outline/help-circle
+    href: /faqs
 ---
 
-Stretch a copper crystal until it yields, find the gap of silicon, predict the stiffness of a polycrystal: each takes a few minutes, on your own computer, without compiling anything. Start with a result, then come back here to take it further.
+DIAMOND solves three high-friction issues the materials community finds on its every-day research tasks, which feed one another: codes and workflows, data and databases, and machine learning.
 
-{{< link-card title="Your first calculation in 15 minutes" description="From installation to a stress-strain curve" href="/documentation/getting-started/first-calculation" icon="tabler-icons/outline/rocket" >}}
+{{< platform-map >}}
 
-## Choose a goal
+## Codes and workflows {#codes-and-workflows}
 
-{{< card-grid >}}
-{{< link-card title="Compute a band structure" description="Silicon, with Quantum ESPRESSO" href="/documentation/tutorials/silicon-band-structure" icon="tabler-icons/outline/wave-sine" >}}
-{{< link-card title="Predict the stiffness of a polycrystal" description="Copper, with Neper and AMITEX_FFTP" href="/documentation/tutorials/polycrystal-stiffness" icon="tabler-icons/outline/topology-star" >}}
-{{< /card-grid >}}
+We provide the codes the community uses, [inside containers]({{% ref "/documentation/apptainer/containers" %}}). A container holds a code together with its whole environment and configuration, so the code is ready to run, with nothing to install or compile. Think of it as a separate computer, already set up for you, that you can open from anywhere.
+
+The following sections show how to carry out analyses with the solutions we provide. Pick an example, and let it guide you: each one shows its result, and what that result is checked against.
+
+### Textbook examples
+
+Classic calculations with well-known answers: the place to learn a code, and to see that it gives what the textbooks say.
+
+{{< examples group="textbook" >}}
 
 Looking for a given code? Its tutorial, under *Usage*, is on [its page in Codes]({{% ref "/codes" %}}).
 
 ## Take it further
 
-| I want to… | Read |
-|---|---|
-| run on a cluster | [From your laptop to a cluster]({{% ref "/documentation/getting-started/laptop-to-cluster" %}}) |
-| use Jean Zay, Adastra, Irene or the GRICAD clusters | [Computing centers]({{% ref "/documentation/getting-started/computing-centers" %}}) |
-| use a GPU | [Using a GPU]({{% ref "/documentation/apptainer/apptainer-gpu" %}}) |
-| publish my results | [Make your results reproducible and citable]({{% ref "/documentation/getting-started/reproducible-results" %}}) |
-| automate many calculations | [Using AiiDA]({{% ref "/documentation/aiida/aiida" %}}) and [our workflows]({{% ref "/workflows" %}}) |
-| apply machine learning to my data | [ML notebooks]({{% ref "/notebooks/ml-training" %}}) |
-| solve a problem | [Troubleshooting]({{% ref "/documentation/getting-started/troubleshooting" %}}) and [FAQ]({{% ref "/faqs" %}}) |
+{{< next-steps >}}
 
 ## Learn the tools
 

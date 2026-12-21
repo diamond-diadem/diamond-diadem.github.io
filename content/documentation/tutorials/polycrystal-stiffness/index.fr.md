@@ -3,6 +3,15 @@ title: Prédire la rigidité d'un polycristal
 linkTitle: Rigidité d'un polycristal
 weight: 2
 description: "Générez un polycristal de cuivre avec Neper, calculez son module d'Young et ses contraintes avec AMITEX_FFTP, puis comparez-les aux bornes connues."
+example:
+  group: textbook
+  weight: 3
+  summary: Passez d'un cristal de cuivre, plus rigide dans certaines directions, au module unique d'une pièce.
+  codes: [neper, amitex-fftp]
+  runtime: quelques secondes
+  check: "Les bornes de Voigt et de Reuss, 109 et 145 GPa, entre lesquelles le résultat doit se trouver"
+  image: stress-map.png
+  anchor: Right
 ---
 
 Un cristal de cuivre est presque trois fois plus rigide dans une direction que dans une autre. Une pièce en cuivre, faite de nombreux cristaux, a un seul module d'Young. Vous passez ici de l'un à l'autre : Neper génère les grains, AMITEX_FFTP les sollicite et le module est obtenu en quelques secondes.

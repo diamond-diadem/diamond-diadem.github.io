@@ -1,0 +1,31 @@
+{{- /*
+  Grid of next steps, one cell per intention ("Run on a cluster"), each
+  linking to the page that answers it. Cells share their borders, as the
+  site's indexes do (see .home-grid--table in _home.scss).
+
+  Comes from the page's "next_steps" front matter, a list of: title, text,
+  icon and href (a content path, without language prefix).
+
+  @param {int} [level] Heading level of the cell titles (default 3).
+*/ -}}
+{{- $page := .Page -}}
+{{- $level := .Get "level" | default 3 -}}
+{{- with $page.Params.next_steps }}
+<ul class="home-grid home-grid--table next-steps" role="list">
+  {{- range . }}
+  <li class="home-card home-card--cell next-steps__cell">
+    {{ partial "home/icon.html" (dict "name" .icon "class" "next-steps__icon") }}
+    <div>
+      <h{{ $level }} class="home-card__title next-steps__title">
+        <a class="home-card__link" href="{{ partial "main/resolve-link.html" (dict "page" $page "destination" .href) }}">
+          {{- partial "main/french-spacing.html" (dict "text" (.title | htmlEscape) "lang" $page.Language.Lang) -}}
+        </a>
+      </h{{ $level }}>
+      <p class="next-steps__text">{{ .text }}</p>
+    </div>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+  {{- warnf "next-steps: no \"next_steps\" front matter in %s" $page.File.Path }}
+{{- end -}}

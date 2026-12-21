@@ -1,0 +1,59 @@
+{{- /*
+  Map of the platform's three topics (codes and workflows, data, machine
+  learning), drawn as the research loop that joins them: calculations give
+  results, results feed learning, and predictions point to the next
+  calculations. Each topic is a card linking to its documentation. HTML and CSS only: without the stylesheet it
+  reads as three linked paragraphs. Its introduction is the page's own text,
+  in the Markdown before the shortcode.
+
+  The flow labels and the loop are drawn for the eye; the "summary" says the
+  same to screen readers.
+
+  Everything comes from the page's "platform" front matter:
+    summary  What the arrows and the loop show, visually hidden.
+    pillars  Each: title, text, icon, href and links (label, href).
+    flows    Labels of the arrows between the pillars, in order.
+*/ -}}
+{{- with .Page.Params.platform -}}
+{{- $page := $.Page -}}
+{{- $lang := $page.Language.Lang -}}
+<div class="platform-map">
+  {{ with .summary }}<p class="visually-hidden">{{ . | markdownify }}</p>{{ end }}
+  <div class="platform-map__diagram">
+    {{- $flows := .flows | default slice }}
+    {{- range $i, $pillar := .pillars }}
+    {{- if $i }}
+    <div class="platform-map__flow" aria-hidden="true">
+      {{ with index $flows (sub $i 1) }}<span class="platform-map__flow-label">{{ . }}</span>{{ end }}
+      <span class="platform-map__arrow"></span>
+    </div>
+    {{- end }}
+    <div class="home-card platform-map__pillar">
+      <span class="platform-map__icon">{{ partial "home/icon.html" (dict "name" .icon "class" "platform-map__icon-svg") }}</span>
+      <p class="platform-map__name">
+        <a class="home-card__link" href="{{ partial "main/resolve-link.html" (dict "page" $page "destination" .href) }}">
+          {{- partial "main/french-spacing.html" (dict "text" (.title | htmlEscape) "lang" $lang) -}}
+        </a>
+      </p>
+      <p class="platform-map__text">{{ .text }}</p>
+      {{ with .links }}
+      <ul class="platform-map__links" role="list">
+        {{- range . }}
+        <li><a class="platform-map__link" href="{{ partial "main/resolve-link.html" (dict "page" $page "destination" .href) }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+      {{ end }}
+    </div>
+    {{- end }}
+    <div class="platform-map__loop" aria-hidden="true">
+      <span class="platform-map__loop-arm platform-map__loop-arm--start"></span>
+      <span class="platform-map__loop-middle">
+        <span class="platform-map__loop-label">{{ partial "home/icon.html" (dict "name" "tabler-icons/outline/refresh" "class" "platform-map__loop-icon") }}</span>
+      </span>
+      <span class="platform-map__loop-arm platform-map__loop-arm--end"></span>
+    </div>
+  </div>
+</div>
+{{- else -}}
+  {{- warnf "platform-map: no \"platform\" front matter in %s" .Page.File.Path -}}
+{{- end -}}

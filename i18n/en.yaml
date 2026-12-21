@@ -181,3 +181,11 @@ contact_form_privacy: How we handle your message is explained in our <a href="%s
 # not the page's: whoever switches reads it. One key per target language
 # (available_in_<lang>); the link itself is only the language's name.
 available_in_fr: Disponible en
+
+# Documentation landing: map of the platform and example cards
+docs_example_start: Start here
+docs_example_runtime: "Run time:"
+docs_example_laptop: On a laptop
+docs_example_check: "Checked against:"
+docs_examples_previous: Previous examples
+docs_examples_next: Next examples

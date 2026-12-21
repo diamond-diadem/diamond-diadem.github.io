@@ -1,0 +1,36 @@
+{{- /*
+  Cards of one group of worked examples, for the Documentation landing page.
+  The group's heading and introduction stay in the Markdown, so they reach
+  the contents rail.
+
+  Examples the reader can run are pages: each one declares itself in its own
+  "example" front matter (group, weight, summary, codes, runtime, check,
+  image, anchor, start), so a new example appears here on its own.
+
+  The cards form a grid. example-carousel.js turns it into one row the reader
+  slides with the arrow buttons, which stay hidden until it runs: without it,
+  every card is in view.
+
+  @param {string} group The group to list, such as "textbook".
+  @param {int}    [level] Heading level of the card titles (default 4).
+*/ -}}
+{{- $group := .Get "group" -}}
+{{- $level := .Get "level" | default 4 -}}
+{{- $pages := sort (where site.Pages "Params.example.group" $group) "Params.example.weight" -}}
+{{- if not $pages -}}
+  {{- warnf "examples: no example in group %q (%s)" $group .Position -}}
+{{- end -}}
+{{- $trackId := printf "examples-%s" ($group | anchorize) -}}
+<div class="example-carousel" data-example-carousel>
+  <ul class="example-grid" id="{{ $trackId }}" role="list">
+    {{- range $pages }}
+    {{ partial "docs/example-card.html" (dict "page" . "level" $level) }}
+    {{- end }}
+  </ul>
+  {{- range slice (dict "direction" "previous" "icon" "chevron-left") (dict "direction" "next" "icon" "chevron-right") }}
+  <button class="example-carousel__button example-carousel__button--{{ .direction }}" type="button" aria-controls="{{ $trackId }}" data-carousel-step="{{ cond (eq .direction "next") 1 -1 }}" hidden>
+    {{- partial "home/icon.html" (dict "name" (printf "tabler-icons/outline/%s" .icon) "class" "example-carousel__icon") -}}
+    <span class="visually-hidden">{{ T (printf "docs_examples_%s" .direction) }}</span>
+  </button>
+  {{- end }}
+</div>

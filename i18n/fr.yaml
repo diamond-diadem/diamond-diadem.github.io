@@ -182,3 +182,11 @@ contact_form_privacy: Le traitement de votre message est expliqué dans notre <a
 # not the page's: whoever switches reads it. One key per target language
 # (available_in_<lang>); the link itself is only the language's name.
 available_in_en: Available in
+
+# Documentation landing: map of the platform and example cards
+docs_example_start: Commencez ici
+docs_example_runtime: "Durée du calcul :"
+docs_example_laptop: Sur un ordinateur portable
+docs_example_check: "Vérifié par rapport à :"
+docs_examples_previous: Exemples précédents
+docs_examples_next: Exemples suivants

@@ -631,11 +631,20 @@ embed, a storage key or changing a retention setting.
 
 ## The documentation starts from results, not from tools
 
-**Decision.** The Documentation landing page opens with a calculation to run,
-then scientific goals, then a table of intentions ("I want to…"); the tools
-(Apptainer, Guix) come last. Two groups precede the technologies in the
-sidebar: *Get started* and *Tutorials by goal*. Every page shows its result
-early and ends with the next step.
+**Decision.** The Documentation landing page opens with calculations to run,
+then intentions ("I want to…"); the tools (Apptainer, Guix) come last. How
+the calculations are shown is the next section. Two groups precede the technologies in the
+sidebar: *Get started* (the first calculation, running on a cluster or at a
+computing center, reproducibility, troubleshooting) and *End-to-end
+tutorials* (the other textbook examples). Every page shows its result early
+and ends with the next step.
+
+**The first calculation sits in one place only.** It is a tutorial in form
+but onboarding in purpose, so it opens *Get started*, where a newcomer looks
+first. A second sidebar entry under *End-to-end tutorials* would show the
+reader the same page twice; the three tutorials meet instead on the landing
+page's example cards (the first marked "Start here"), and the first
+calculation's "What next?" leads into the other two.
 
 **Why.** A user reported in December 2026 that the design led them to the right
 page, but that the text there was vague and explanatory, and their momentum
@@ -646,7 +655,77 @@ with their limits stated, not from enthusiastic wording.
 **One page for the computing centers.** Each has a few lines of its own, so
 separate pages would be nearly empty and harder to compare.
 
-**Doks components only.** Cards, callouts and tables; no new template or style.
-
 **Where in the code.** `content/documentation/_index.*.md`,
 `getting-started/`, `tutorials/`; writing rules in the `write-content` skill.
+
+## The documentation opens with a map of the platform, and shows what checks each example
+
+**Decision.** In December 2026 the Documentation landing page took a design of
+its own, replacing its Doks link cards and table:
+
+- **A map of the platform** opens it, after a paragraph that says what it
+  shows: DIAMOND's three topics for the materials community (codes and
+  workflows, data and databases, machine learning) as three cards joined by
+  the research loop: results feed the data, data trains the models,
+  predictions point to the next calculations. The loop back carries only its
+  symbol: the paragraph and the arrows' labels already say it. Each card links to
+  its topic, with two or three shortcuts. The three are drawn alike, none
+  marked as the current one: the map shows the platform as a whole, and the
+  paragraph before it already says this page covers the first topic, whose
+  card leads to its section below.
+- **The page then focuses on codes and workflows**, opened by what a
+  container is and how the examples guide the reader. Its examples are cards
+  with the result figure, the codes, the run time and, at the foot, *what the
+  result is checked against*. They are **textbook examples**: classic
+  calculations whose answer is well known. The cards are listed by group, so
+  another kind of example can get its own heading later.
+- **The intentions** ("Run on a cluster", "Use a GPU"…) are a grid of cells.
+
+**Why.** The maintainer could not tell whether the first worked examples were
+right. Showing each one's reference answers that for every reader: the
+textbook value is on the card before they click. The map answers a second need: the landing page of the
+documentation is where newcomers arrive from the header, and it should say
+what the whole platform covers, not only the part documented here. A loop
+rather than three separate tiles shows why the three topics belong together.
+
+**No ReScience reproductions.** A second group, studies whose reproduction
+was published in ReScience C, was planned and dropped in December 2026: the
+journal has few articles near materials science, none uses a code DIAMOND
+packages, and of the three chosen one is about parallel speed-up, one is a
+failed reproduction with no numbers, and only one has a result we could
+check.
+
+**Cards for examples, cells for intentions.** The site's rule (see *Codes's
+catalog…*) holds: examples are varied content with pictures, so cards; the
+intentions are an index, so cells sharing borders.
+
+**Why not Doks.** Doks' link cards carry a title, a line and an icon. The map
+needs arrows and a loop, and the example cards a picture, code icons, facts
+and a reference: none of which a link card can hold.
+
+**Accessibility and progressive enhancement.** HTML and CSS only, from the
+home tokens (both colour modes, measured contrast). The map's arrows and loop
+are hidden from assistive technologies; a visually hidden sentence says the
+same. Without the stylesheet the map reads as a caption and three linked
+paragraphs. The introduction is body text, not part of the drawing, so it
+reads and translates as the rest of the page. The map and the grids keep to
+the text's width, like images: at the column's full width they stuck out on
+the right only. The map lays out by its own width (container query), as the
+page's sidebar and rail take room the viewport does not show; the loop under
+the row needs subgrid, and browsers without it show its label as a line under
+the last topic, as phones do. The drifting dashes and the picture zoom only
+run for visitors who have not asked for reduced motion.
+
+**Examples in a row.** Once a script runs, a group's cards line up in one
+row, the next card peeking in, slid by two round arrow buttons over its
+edges; the edges fade where cards are hidden, and the scrollbar is hidden,
+as these already say there is more. Touch, trackpad and Tab still scroll it,
+and cards snap into place. Without the script (or `ResizeObserver`) the
+cards stay a grid, all in view, and the buttons stay hidden. Not Bootstrap's
+carousel, which Doks bundles: it shows one slide at a time and hides the
+rest without its script, while this row shows several cards and needs none.
+
+**Where in the code.** Shortcodes `platform-map`, `examples` and `next-steps`;
+partials `docs/*.html`; `_docs-landing.scss`; `js/diamond/example-carousel.js`. The map and the intentions are in the front matter of
+`content/documentation/_index.*.md`; each runnable example declares itself in
+its own `example` front matter (see the `write-content` skill).

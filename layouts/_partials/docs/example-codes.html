@@ -1,0 +1,13 @@
+{{- /*
+  The codes an example uses, each with its small icon, as one line of a card.
+  The names are plain text, not links: the whole card is already a link.
+
+  @param {slice} codes  Code slugs (see docs/code-pages.html).
+*/ -}}
+{{- with partial "docs/code-pages.html" .codes }}
+<p class="example-card__codes">
+  {{- range . }}
+  <span class="example-card__code">{{ partial "main/code-icon.html" (dict "page" . "class" "example-card__code-icon") }}{{ .LinkTitle }}</span>
+  {{- end }}
+</p>
+{{- end -}}

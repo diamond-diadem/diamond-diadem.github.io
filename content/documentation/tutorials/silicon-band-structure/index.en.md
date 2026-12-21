@@ -3,6 +3,14 @@ title: Compute the band structure of silicon
 linkTitle: Band structure of silicon
 weight: 1
 description: "Compute the band structure of silicon with Quantum ESPRESSO in a DIAMOND container, find its indirect gap and learn to adapt it to your material."
+example:
+  group: textbook
+  weight: 2
+  summary: Find out whether the gap of silicon is direct, and how wide it is.
+  codes: [quantum-espresso]
+  runtime: 30 s
+  check: "An indirect gap, of 0.5 eV with LDA against 1.17 eV measured: a known gap"
+  image: bands.png
 ---
 
 Is this material a metal or a semiconductor? Is its gap direct? The band structure answers both questions. Here you compute that of silicon with Quantum ESPRESSO, in three short runs: about 30 seconds in total on a laptop.

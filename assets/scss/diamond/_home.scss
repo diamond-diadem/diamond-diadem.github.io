@@ -36,7 +36,10 @@ $home-footer-space: clamp(4.5rem, 2.5rem + 6vw, 9rem);
     .team-person,
     .codes-catalog,
     .catalog-request,
-    .cookie-consent {
+    .cookie-consent,
+    .platform-map,
+    .example-grid,
+    .next-steps {
         --home-page: #{$page};
         --home-text: #{$text};
         --home-muted: #{mix($text, $page, 72%)};
