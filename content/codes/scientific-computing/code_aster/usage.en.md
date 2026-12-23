@@ -1,5 +1,5 @@
 ---
-title: How to use the Code_Aster Apptainer image?
+title: How to use the Code_Aster Apptainer image ?
 linkTitle: Usage
 description: "Launch the Code_Aster Apptainer image and try the forma00a test case."
 ---
